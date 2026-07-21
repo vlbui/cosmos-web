@@ -58,7 +58,7 @@
     content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(760px 340px at 88% -20%, rgba(14,168,140,0.10), transparent 65%);
   }
-  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:center;padding:64px 28px 60px;}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:center;padding:44px 28px 42px;}
   .portrait{
     width:230px;height:280px;border-radius:18px;object-fit:cover;object-position:center 22%;
     border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,34,60,0.12);
@@ -87,11 +87,11 @@
   .links a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,34,60,0.10);}
 
   /* SECTIONS */
-  section{padding:70px 0;}
+  section{padding:46px 0;}
   section.alt{background:var(--soft);}
-  .kicker{color:var(--teal-dark);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
-  h2.sec-title{font-size:33px;margin:0 0 14px;color:var(--navy);font-weight:800;max-width:760px;line-height:1.2;letter-spacing:-.3px;}
-  p.sec-desc{color:var(--muted);font-size:17.5px;max-width:760px;margin:0 0 40px;}
+  .kicker{color:var(--teal-dark);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+  h2.sec-title{font-size:33px;margin:0 0 12px;color:var(--navy);font-weight:800;max-width:760px;line-height:1.2;letter-spacing:-.3px;}
+  p.sec-desc{color:var(--muted);font-size:17.5px;max-width:760px;margin:0 0 26px;}
 
   .bio p{font-size:18px;color:#3a4557;max-width:860px;margin:0 0 18px;}
   .bio b{color:var(--navy);font-weight:700;}
@@ -134,10 +134,19 @@
   .platforms a:hover{border-color:var(--teal);color:var(--teal-dark);}
 
   /* FOOTER */
-  footer{background:var(--soft);color:var(--muted);padding:48px 0 40px;border-top:1px solid var(--line);}
-  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;}
-  footer a{color:var(--teal-dark);text-decoration:none;font-weight:700;}
-  footer .small{font-size:13.5px;color:#8892a5;max-width:560px;}
+  footer{background:var(--soft);color:var(--muted);padding:44px 0 40px;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start;}
+  footer a{text-decoration:none;}
+  .foot-name{color:var(--navy);font-weight:800;font-size:18px;margin-bottom:8px;}
+  .foot-meta{font-size:14px;color:var(--muted);max-width:600px;line-height:1.6;}
+  .foot-note{font-size:12.5px;color:#98a1b3;max-width:600px;line-height:1.6;margin-top:12px;}
+  .foot-back{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    background:#fff;border:1px solid var(--line);border-radius:24px;
+    padding:10px 18px;font-size:14px;font-weight:700;color:var(--teal-dark);
+    transition:.18s;white-space:nowrap;
+  }
+  .foot-back:hover{border-color:var(--teal);box-shadow:0 8px 18px rgba(20,34,60,0.08);transform:translateY(-2px);}
 
   @media(max-width:820px){
     .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:26px;padding-top:44px;}
@@ -153,7 +162,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="cosmos-lab-intro.html"><span class="dot"></span>COSMOS&nbsp;·&nbsp;People</a>
+    <a class="brand" href="cosmos-lab-intro.html"><span class="dot"></span>COSMOS&nbsp;-&nbsp;People</a>
     <div class="navlinks">
       <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
       <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
@@ -175,7 +184,7 @@
          src="https://vinuni.edu.vn/wp-content/uploads/2024/09/Nguyen-Ngoc-Doanh-Faculty-CBM.jpg"
          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%23e9edf3%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%230ea88c%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ENND%3C/text%3E%3C/svg%3E';">
     <div>
-      <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory · VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory · VinUniversity</span></span>
+      <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory - VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory - VinUniversity</span></span>
       <h1>Nguyễn Ngọc Doanh</h1>
       <p class="role">
         <span class="lang-en"><b>Associate Professor of Mathematics</b> — College of Engineering &amp; Computer Science, VinUniversity</span>
@@ -259,17 +268,17 @@
       <button data-f="dt"><span class="lang-en">Digital Twins</span><span class="lang-vi">Digital Twin</span></button>
     </div>
     <div id="publist">
-      <div class="pub" data-f="bio"><div class="yr">2026</div><div><h4>Enhancing maximum sustainable yield in multisite single-species and predator–prey fisheries</h4><p class="meta">with P. Auger, A. Moussaoui, T. Nguyen-Huu · <span class="venue">Mathematical biosciences</span></p><span class="pill bio">Math Biology</span></div></div>
-      <div class="pub" data-f="dt"><div class="yr">2026</div><div><h4>A digital twin framework for electric-vehicle charging infrastructure optimization</h4><p class="meta">with L. Do-Bui-Khanh, T. H. Nguyen, H. Q. Nghi, L. El Ghaoui · <span class="venue">Computers, Environment and Urban Systems 127</span></p><span class="pill dt">Digital Twin</span></div></div>
-      <div class="pub" data-f="abm"><div class="yr">2026</div><div><h4>STC-Transfer algorithm for long-term multi-UAV coverage path planning</h4><p class="meta">with T. T. C. Giang · <span class="venue">Intelligent Service Robotics 19(3)</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
-      <div class="pub" data-f="bio"><div class="yr">2025</div><div><h4>On the impossibility of increasing the MSY in a multisite Schaefer fishing model</h4><p class="meta">with P. Auger, T. Nguyen-Huu · <span class="venue">Mathematical Biosciences and Engineering</span></p><span class="pill bio">Math Biology</span></div></div>
-      <div class="pub" data-f="abm"><div class="yr">2025</div><div><h4>RÁC: A serious agent-based simulation game to drive discussion on waste management</h4><p class="meta">with L. Biré, Q. N. Phung, P. Taillandier, D. A. Phung, A. Drogoul · <span class="venue">JASSS 28(2)</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
-      <div class="pub" data-f="dt"><div class="yr">2025</div><div><h4>Robust power scheduling for smart EV charging</h4><p class="meta">with G. C. Calafiore, L. Ambrosino, K. M. Nguyen, R. Zorgati, L. El Ghaoui · <span class="venue">European Control Conference (ECC)</span></p><span class="pill dt">Digital Twin</span></div></div>
-      <div class="pub" data-f="dt"><div class="yr">2025</div><div><h4>Robust optimization for cost-efficient electric-vehicle charging</h4><p class="meta">with T. D. Tran, H. T. M. Chu, L. El Ghaoui, L. Ambrosino, G. Calafiore · <span class="venue">arXiv:2502.04024</span></p><span class="pill dt">Digital Twin</span></div></div>
-      <div class="pub" data-f="bio"><div class="yr">2024</div><div><h4>Connectivity between two fishing sites can lead to an emergence phenomenon</h4><p class="meta">with T. Nguyen-Huu, P. Auger · <span class="venue">Mathematical Modelling of Natural Phenomena</span></p><span class="pill bio">Math Biology</span></div></div>
-      <div class="pub" data-f="dt"><div class="yr">2024</div><div><h4>Agent-based modeling for electric-vehicle charging stations</h4><p class="meta">with L. Ambrosino, L. Do-Bui-Khanh, K. M. Nguyen, G. Calafiore, L. El Ghaoui · <span class="venue">CSoNet 2024</span></p><span class="pill dt">Digital Twin</span></div></div>
-      <div class="pub" data-f="abm"><div class="yr">2022</div><div><h4>Handling multiple levels in agent-based models of complex systems</h4><p class="meta">with T. Nguyen-Huu, P. Auger, A. Drogoul et al. · <span class="venue">Frontiers in Applied Mathematics and Statistics 8</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
-      <div class="pub" data-f="abm"><div class="yr">2015</div><div><h4>Disk graph-based model: a graph-theoretical approach for linking agent-based models and dynamical systems</h4><p class="meta">with T. Nguyen-Huu, A. Drogoul et al. · <span class="venue">Ecological Informatics</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
+      <div class="pub" data-f="bio"><div class="yr">2026</div><div><h4>Enhancing maximum sustainable yield in multisite single-species and predator–prey fisheries</h4><p class="meta">with P. Auger, A. Moussaoui, T. Nguyen-Huu - <span class="venue">Mathematical biosciences</span></p><span class="pill bio">Math Biology</span></div></div>
+      <div class="pub" data-f="dt"><div class="yr">2026</div><div><h4>A digital twin framework for electric-vehicle charging infrastructure optimization</h4><p class="meta">with L. Do-Bui-Khanh, T. H. Nguyen, H. Q. Nghi, L. El Ghaoui - <span class="venue">Computers, Environment and Urban Systems 127</span></p><span class="pill dt">Digital Twin</span></div></div>
+      <div class="pub" data-f="abm"><div class="yr">2026</div><div><h4>STC-Transfer algorithm for long-term multi-UAV coverage path planning</h4><p class="meta">with T. T. C. Giang - <span class="venue">Intelligent Service Robotics 19(3)</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
+      <div class="pub" data-f="bio"><div class="yr">2025</div><div><h4>On the impossibility of increasing the MSY in a multisite Schaefer fishing model</h4><p class="meta">with P. Auger, T. Nguyen-Huu - <span class="venue">Mathematical Biosciences and Engineering</span></p><span class="pill bio">Math Biology</span></div></div>
+      <div class="pub" data-f="abm"><div class="yr">2025</div><div><h4>RÁC: A serious agent-based simulation game to drive discussion on waste management</h4><p class="meta">with L. Biré, Q. N. Phung, P. Taillandier, D. A. Phung, A. Drogoul - <span class="venue">JASSS 28(2)</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
+      <div class="pub" data-f="dt"><div class="yr">2025</div><div><h4>Robust power scheduling for smart EV charging</h4><p class="meta">with G. C. Calafiore, L. Ambrosino, K. M. Nguyen, R. Zorgati, L. El Ghaoui - <span class="venue">European Control Conference (ECC)</span></p><span class="pill dt">Digital Twin</span></div></div>
+      <div class="pub" data-f="dt"><div class="yr">2025</div><div><h4>Robust optimization for cost-efficient electric-vehicle charging</h4><p class="meta">with T. D. Tran, H. T. M. Chu, L. El Ghaoui, L. Ambrosino, G. Calafiore - <span class="venue">arXiv:2502.04024</span></p><span class="pill dt">Digital Twin</span></div></div>
+      <div class="pub" data-f="bio"><div class="yr">2024</div><div><h4>Connectivity between two fishing sites can lead to an emergence phenomenon</h4><p class="meta">with T. Nguyen-Huu, P. Auger - <span class="venue">Mathematical Modelling of Natural Phenomena</span></p><span class="pill bio">Math Biology</span></div></div>
+      <div class="pub" data-f="dt"><div class="yr">2024</div><div><h4>Agent-based modeling for electric-vehicle charging stations</h4><p class="meta">with L. Ambrosino, L. Do-Bui-Khanh, K. M. Nguyen, G. Calafiore, L. El Ghaoui - <span class="venue">CSoNet 2024</span></p><span class="pill dt">Digital Twin</span></div></div>
+      <div class="pub" data-f="abm"><div class="yr">2022</div><div><h4>Handling multiple levels in agent-based models of complex systems</h4><p class="meta">with T. Nguyen-Huu, P. Auger, A. Drogoul et al. - <span class="venue">Frontiers in Applied Mathematics and Statistics 8</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
+      <div class="pub" data-f="abm"><div class="yr">2015</div><div><h4>Disk graph-based model: a graph-theoretical approach for linking agent-based models and dynamical systems</h4><p class="meta">with T. Nguyen-Huu, A. Drogoul et al. - <span class="venue">Ecological Informatics</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
     </div>
   </div>
 </section>
@@ -289,42 +298,23 @@
         <span><i style="background:#182338;border:2px solid #0ea88c"></i><span class="lang-en">Doanh (center)</span><span class="lang-vi">Doanh (trung tâm)</span></span>
       </div>
     </div>
-    <div class="note">
-      <p style="margin:0 0 6px">
-        <span class="lang-en"><b>Yes — a co-authorship network can be generated automatically from papers.</b> This graph was assembled from dblp + ResearchGate records. For an always-updated, large-scale version you can pull directly from these free scholarly platforms:</span>
-        <span class="lang-vi"><b>Có — mạng đồng tác giả có thể tạo tự động từ các bài báo.</b> Đồ thị này dựng từ dữ liệu dblp + ResearchGate. Để có phiên bản tự cập nhật, quy mô lớn, bạn có thể lấy trực tiếp từ các nền tảng học thuật miễn phí sau:</span>
-      </p>
-      <div class="platforms">
-        <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex API</a>
-        <a href="https://www.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar API</a>
-        <a href="https://www.vosviewer.com" target="_blank" rel="noopener">VOSviewer</a>
-        <a href="https://www.connectedpapers.com" target="_blank" rel="noopener">Connected Papers</a>
-        <a href="https://www.researchrabbit.ai" target="_blank" rel="noopener">ResearchRabbit</a>
-        <a href="https://orcid.org" target="_blank" rel="noopener">ORCID</a>
-      </div>
-      <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">
-        <span class="lang-en">Recommended pipeline: query <b>OpenAlex</b> for his author ID → fetch all works &amp; co-authors → render with VOSviewer or <b>vis-network</b> (used here). This can be a scheduled job so the graph refreshes with every new paper.</span>
-        <span class="lang-vi">Quy trình gợi ý: truy vấn <b>OpenAlex</b> theo author ID → lấy toàn bộ công trình &amp; đồng tác giả → hiển thị bằng VOSviewer hoặc <b>vis-network</b> (đang dùng ở đây). Có thể đặt lịch tự động để đồ thị cập nhật theo mỗi bài báo mới.</span>
-      </p>
-    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>
-      <div style="color:#fff;font-weight:800;font-size:19px;margin-bottom:6px">Nguyễn Ngọc Doanh</div>
-      <div class="small">
-        <span class="lang-en">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hanoi, Vietnam</span>
-        <span class="lang-vi">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hà Nội, Việt Nam</span>
-        <br><br>
-        <span class="lang-en" style="color:#66709c">Data compiled from public scholarly sources (VinUni, dblp, ResearchGate, Google Scholar). Metrics are approximate. Please verify email &amp; figures before publishing.</span>
-        <span class="lang-vi" style="color:#66709c">Dữ liệu tổng hợp từ nguồn học thuật công khai (VinUni, dblp, ResearchGate, Google Scholar). Số liệu mang tính ước lượng. Vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
+    <div class="foot-main">
+      <div class="foot-name">Nguyễn Ngọc Doanh</div>
+      <div class="foot-meta">
+        <span class="lang-en">COSMOS Research Laboratory - Center for Environmental Intelligence - VinUniversity - Hanoi, Vietnam</span>
+        <span class="lang-vi">COSMOS Research Laboratory - Center for Environmental Intelligence - VinUniversity - Hà Nội, Việt Nam</span>
+      </div>
+      <div class="foot-note">
+        <span class="lang-en">Data compiled from public scholarly sources (VinUni, dblp, ResearchGate, Google Scholar). Metrics are approximate. Please verify email &amp; figures before publishing.</span>
+        <span class="lang-vi">Dữ liệu tổng hợp từ nguồn học thuật công khai (VinUni, dblp, ResearchGate, Google Scholar). Số liệu mang tính ước lượng. Vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
       </div>
     </div>
-    <div style="text-align:right">
-      <a href="cosmos-lab-intro.html">← <span class="lang-en">Back to COSMOS Lab</span><span class="lang-vi">Về COSMOS Lab</span></a>
-    </div>
+    <a class="foot-back" href="cosmos-lab-intro.html">← <span class="lang-en">Back to COSMOS Lab</span><span class="lang-vi">Về COSMOS Lab</span></a>
   </div>
 </footer>
 
