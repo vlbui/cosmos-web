@@ -121,9 +121,26 @@
   .pill.abm{background:rgba(89,116,196,0.14);color:#3f56a0;}
   .pill.dt{background:rgba(201,130,22,0.14);color:#a9701a;}
 
+  /* IMPACT */
+  .metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px;}
+  .metric{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .metric .n{color:var(--navy);font-size:30px;font-weight:800;line-height:1;}
+  .metric .l{color:var(--muted);font-size:12px;letter-spacing:.4px;text-transform:uppercase;margin-top:8px;}
+  .cited-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+  .cited-head h3{font-size:19px;color:var(--navy);font-weight:800;margin:0;}
+  .cited-head a{font-size:14px;font-weight:700;color:var(--teal-dark);text-decoration:none;}
+  .cited-head a:hover{text-decoration:underline;}
+  .cited{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .cited .c{font-weight:800;color:var(--teal-dark);font-size:23px;line-height:1;}
+  .cited .c span{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin-top:5px;}
+  .cited h4{margin:0 0 4px;font-size:17px;color:var(--navy);font-weight:700;line-height:1.4;}
+  .cited .meta{color:var(--muted);font-size:14px;margin:0;}
+  .cited .meta .venue{font-style:italic;}
+  .src-note{color:#98a1b3;font-size:12.5px;margin:16px 0 0;}
+
   /* NETWORK */
   .netcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(20,34,60,0.05);}
-  #network{height:560px;width:100%;border-radius:12px;background:linear-gradient(180deg,#fbfcfe,#f3f6fa);border:1px solid var(--line);}
+  #netgraph{height:560px;width:100%;border-radius:12px;background:linear-gradient(180deg,#fbfcfe,#f3f6fa);border:1px solid var(--line);}
   .legend{display:flex;gap:22px;flex-wrap:wrap;margin:16px 6px 4px;}
   .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600;}
   .legend i{width:13px;height:13px;border-radius:50%;display:inline-block;}
@@ -167,6 +184,7 @@
       <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
       <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
       <a href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
+      <a href="#impact"><span class="lang-en">Impact</span><span class="lang-vi">Ảnh hưởng</span></a>
       <a href="#network"><span class="lang-en">Network</span><span class="lang-vi">Mạng lưới</span></a>
       <a href="cosmos-lab-intro.html"><span class="lang-en">COSMOS Lab</span><span class="lang-vi">COSMOS Lab</span></a>
     </div>
@@ -195,8 +213,9 @@
         <span class="lang-vi">Nhà toán học và khoa học hệ phức hợp, làm việc ở giao điểm của mô hình dựa trên tác tử, sinh học toán học và digital twin cho đô thị bền vững, khỏe mạnh.</span>
       </p>
       <div class="stats">
-        <div class="stat"><div class="n">47+</div><div class="l"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></div></div>
-        <div class="stat"><div class="n">340+</div><div class="l"><span class="lang-en">Citations</span><span class="lang-vi">Trích dẫn</span></div></div>
+        <div class="stat"><div class="n">37</div><div class="l"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></div></div>
+        <div class="stat"><div class="n">250</div><div class="l"><span class="lang-en">Citations</span><span class="lang-vi">Trích dẫn</span></div></div>
+        <div class="stat"><div class="n">7</div><div class="l"><span class="lang-en">h-index</span><span class="lang-vi">h-index</span></div></div>
         <div class="stat"><div class="n">3</div><div class="l"><span class="lang-en">Research pillars</span><span class="lang-vi">Trụ cột NC</span></div></div>
       </div>
       <div class="links">
@@ -283,13 +302,70 @@
   </div>
 </section>
 
+<!-- IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Citations &amp; Impact</span><span class="lang-vi">Trích dẫn &amp; Ảnh hưởng</span></div>
+    <h2 class="sec-title"><span class="lang-en">Research impact at a glance</span><span class="lang-vi">Ảnh hưởng nghiên cứu</span></h2>
+    <div class="metrics">
+      <div class="metric"><div class="n">250</div><div class="l"><span class="lang-en">Total citations</span><span class="lang-vi">Tổng trích dẫn</span></div></div>
+      <div class="metric"><div class="n">37</div><div class="l"><span class="lang-en">Works indexed</span><span class="lang-vi">Công trình</span></div></div>
+      <div class="metric"><div class="n">7</div><div class="l">h-index</div></div>
+      <div class="metric"><div class="n">4</div><div class="l">i10-index</div></div>
+    </div>
+
+    <div class="cited-head">
+      <h3><span class="lang-en">Most cited publications</span><span class="lang-vi">Công bố được trích dẫn nhiều nhất</span></h3>
+      <a href="https://scholar.google.com/citations?user=IakvVIoAAAAJ" target="_blank" rel="noopener"><span class="lang-en">View on Google Scholar →</span><span class="lang-vi">Xem trên Google Scholar →</span></a>
+    </div>
+
+    <div class="cited">
+      <div class="c">151<span><span class="lang-en">cited</span><span class="lang-vi">trích dẫn</span></span></div>
+      <div>
+        <h4>Optimization of municipal solid waste transportation by integrating GIS analysis, equation-based, and agent-based model</h4>
+        <p class="meta">2016 - <span class="venue">Waste Management</span></p>
+      </div>
+    </div>
+    <div class="cited">
+      <div class="c">21<span><span class="lang-en">cited</span><span class="lang-vi">trích dẫn</span></span></div>
+      <div>
+        <h4>Handling multiple levels in agent-based models of complex socio-environmental systems: a comprehensive review</h4>
+        <p class="meta">2022 - <span class="venue">Frontiers in Applied Mathematics and Statistics</span></p>
+      </div>
+    </div>
+    <div class="cited">
+      <div class="c">15<span><span class="lang-en">cited</span><span class="lang-vi">trích dẫn</span></span></div>
+      <div>
+        <h4>Effects of fast density dependent dispersal on pre-emptive competition dynamics</h4>
+        <p class="meta">2012 - <span class="venue">Ecological Complexity</span></p>
+      </div>
+    </div>
+    <div class="cited">
+      <div class="c">13<span><span class="lang-en">cited</span><span class="lang-vi">trích dẫn</span></span></div>
+      <div>
+        <h4>Modeling microbial decomposition in real 3D soil structures using partial differential equations</h4>
+        <p class="meta">2013 - <span class="venue">International Journal of Geosciences</span></p>
+      </div>
+    </div>
+    <div class="cited">
+      <div class="c">8<span><span class="lang-en">cited</span><span class="lang-vi">trích dẫn</span></span></div>
+      <div>
+        <h4>Simulating biological dynamics using partial differential equations: application to decomposition of organic matter in 3D soil structure</h4>
+        <p class="meta">2015 - <span class="venue">Vietnam Journal of Mathematics</span></p>
+      </div>
+    </div>
+
+    <p class="src-note"><span class="lang-en">Source: OpenAlex (indexed), July 2026. Google Scholar totals may be higher.</span><span class="lang-vi">Nguồn: OpenAlex (đã lập chỉ mục), 07/2026. Số liệu trên Google Scholar có thể cao hơn.</span></p>
+  </div>
+</section>
+
 <!-- NETWORK -->
-<section id="network">
+<section id="network" class="alt">
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Collaboration Network</span><span class="lang-vi">Mạng lưới hợp tác</span></div>
     <h2 class="sec-title"><span class="lang-en">Co-authorship network from paper analysis</span><span class="lang-vi">Mạng đồng tác giả từ phân tích bài báo</span></h2>
     <div class="netcard">
-      <div id="network"></div>
+      <div id="netgraph"></div>
       <div class="legend">
         <span><i style="background:#0ea88c"></i><span class="lang-en">Math Biology &amp; Fisheries</span><span class="lang-vi">Sinh học toán &amp; Ngư nghiệp</span></span>
         <span><i style="background:#5974c4"></i><span class="lang-en">Agent-Based Modeling</span><span class="lang-vi">Mô hình tác tử</span></span>
@@ -393,7 +469,7 @@
   var l1=el('text',{x:cx,y:cy-4,'text-anchor':'middle',fill:'#fff','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l1.textContent='Nguyễn Ngọc';
   var l2=el('text',{x:cx,y:cy+14,'text-anchor':'middle',fill:'#4fd6bd','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l2.textContent='Doanh';
   cg.appendChild(l1);cg.appendChild(l2);ng.appendChild(cg);
-  document.getElementById('network').appendChild(svg);
+  document.getElementById('netgraph').appendChild(svg);
 </script>
 </body>
 </html>
