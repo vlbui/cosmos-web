@@ -96,6 +96,29 @@
   .bio p{font-size:18px;color:#3a4557;max-width:860px;margin:0 0 18px;}
   .bio b{color:var(--navy);font-weight:700;}
 
+  /* VISION */
+  .pullquote{
+    background:linear-gradient(180deg,rgba(14,168,140,0.07),rgba(14,168,140,0.02));
+    border:1px solid rgba(14,168,140,0.22);border-left:4px solid var(--teal);
+    border-radius:14px;padding:24px 28px;margin:0 0 30px;max-width:900px;
+    color:var(--navy);font-size:19px;line-height:1.6;font-weight:600;
+  }
+  .cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .cards4 .card{background:var(--soft);}
+  .subhead{font-size:21px;color:var(--navy);font-weight:800;margin:40px 0 6px;}
+  .subdesc{color:var(--muted);font-size:16.5px;max-width:800px;margin:0 0 20px;}
+  .grouplist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .gitem{
+    display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    transition:border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .gitem:hover{border-color:rgba(14,168,140,0.4);box-shadow:0 12px 24px rgba(20,34,60,0.07);transform:translateY(-2px);}
+  .gitem.wide{grid-column:1 / -1;}
+  .gitem .gi{width:38px;height:38px;border-radius:10px;background:rgba(14,168,140,0.10);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;}
+  .gitem h4{margin:0 0 5px;font-size:16.5px;color:var(--navy);font-weight:800;line-height:1.35;}
+  .gitem p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
+
   /* RESEARCH CARDS */
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:transform .2s, box-shadow .2s, border-color .2s;}
@@ -169,7 +192,8 @@
     .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:26px;padding-top:44px;}
     .hero h1{font-size:34px;}
     .links,.stats{justify-content:center;}
-    .cards3{grid-template-columns:1fr;}
+    .cards3,.cards4,.grouplist{grid-template-columns:1fr;}
+    .pullquote{font-size:17px;padding:20px 22px;}
     .navlinks{display:none;}
     h2.sec-title{font-size:27px;}
   }
@@ -182,6 +206,7 @@
     <a class="brand" href="cosmos-lab-intro.html"><span class="dot"></span>COSMOS&nbsp;-&nbsp;People</a>
     <div class="navlinks">
       <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
+      <a href="#vision"><span class="lang-en">Vision</span><span class="lang-vi">Tầm nhìn</span></a>
       <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
       <a href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
       <a href="#impact"><span class="lang-en">Impact</span><span class="lang-vi">Ảnh hưởng</span></a>
@@ -242,11 +267,104 @@
       <span class="lang-en">Before VinUniversity he held research positions at the Vietnam Institute for Advanced Study in Mathematics (VIASM) and at UMMISCO / IRD in France, and was a lecturer at Thuyloi University. He is a long-standing member of the <b>GAMA</b> agent-based modeling community and collaborates internationally on aggregation methods, metapopulation theory, and robust optimization.</span>
       <span class="lang-vi">Hành trình học thuật của ông đi qua Viện Nghiên cứu cao cấp về Toán (VIASM), phòng thí nghiệm UMMISCO / IRD (Pháp) và giảng đường Trường Đại học Thủy lợi. Là thành viên kỳ cựu của cộng đồng mô hình tác tử <b>GAMA</b>, ông cộng tác với nhiều nhóm nghiên cứu trên thế giới trong các bài toán gộp biến, lý thuyết siêu quần thể và tối ưu bền vững.</span>
     </p>
+    <p>
+      <span class="lang-en">Today his work is organised around a single long-term goal: <b>Computational Intelligence for Digital Twin-enabled Sustainable Systems</b>. This interdisciplinary programme brings artificial intelligence, digital twin technologies, multi-source sensing, simulation, optimization, Geographic Information Systems and data science together to support intelligent monitoring, prediction and decision-making for complex socio-environmental systems.</span>
+      <span class="lang-vi">Toàn bộ công việc hiện nay của ông xoay quanh một mục tiêu dài hạn: <b>Trí tuệ tính toán cho các hệ thống bền vững vận hành bằng digital twin</b>. Đây là một chương trình nghiên cứu liên ngành, kết hợp trí tuệ nhân tạo, công nghệ digital twin, quan trắc đa nguồn, mô phỏng, tối ưu hóa, hệ thông tin địa lý (GIS) và khoa học dữ liệu để phục vụ việc giám sát, dự báo và ra quyết định thông minh cho các hệ kinh tế - xã hội - môi trường phức tạp.</span>
+    </p>
+    <p>
+      <span class="lang-en">As principal investigator he is building the <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) at VinUniversity, a multidisciplinary laboratory organised around a shared computational platform rather than around isolated application areas. His ambition is for COSMOS to become a leading centre in Asia for computational intelligence and digital twin-enabled sustainable systems, and for VinUniversity to be internationally recognised as a hub for interdisciplinary AI research on complex societal challenges.</span>
+      <span class="lang-vi">Với vai trò nghiên cứu viên chính, ông đang xây dựng <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) tại VinUniversity - một phòng thí nghiệm liên ngành được tổ chức quanh một nền tảng tính toán dùng chung, thay vì tách rời theo từng lĩnh vực ứng dụng. Mục tiêu ông theo đuổi là đưa COSMOS trở thành một trung tâm hàng đầu châu Á về trí tuệ tính toán và digital twin cho phát triển bền vững, đồng thời đưa VinUniversity thành điểm đến quốc tế cho nghiên cứu AI liên ngành giải quyết các vấn đề lớn của xã hội.</span>
+    </p>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Research Vision</span><span class="lang-vi">Tầm nhìn nghiên cứu</span></div>
+    <h2 class="sec-title"><span class="lang-en">One computational foundation, many societal challenges</span><span class="lang-vi">Một nền tảng tính toán chung cho nhiều bài toán xã hội</span></h2>
+    <div class="pullquote">
+      <span class="lang-en">Sustainable transportation, climate resilience, disaster management, fisheries, public health, tourism and digital governance look very different in practice - yet they all demand the same four capabilities: continuous acquisition of heterogeneous data, a living digital representation of the physical system, predictive modeling of complex interactions, and intelligent decision support for adaptive management.</span>
+      <span class="lang-vi">Giao thông bền vững, thích ứng khí hậu, phòng chống thiên tai, ngư nghiệp, y tế công cộng, du lịch hay quản trị số - nhìn bề ngoài rất khác nhau, nhưng đều cần chung bốn năng lực: thu thập liên tục dữ liệu đa nguồn, dựng một bản sao số luôn cập nhật của hệ thống thực, mô hình hóa dự báo các tương tác phức tạp, và hỗ trợ ra quyết định thông minh để điều chỉnh kịp thời.</span>
+    </div>
+    <p class="sec-desc">
+      <span class="lang-en">Instead of building a separate solution for each domain, his research develops a general computational intelligence framework that lets digital twins stay synchronised with the physical world, learn from heterogeneous data streams, simulate future scenarios and recommend the best available intervention. This platform-oriented approach lets a methodological advance made in one domain transfer directly to the others.</span>
+      <span class="lang-vi">Thay vì xây một giải pháp riêng cho từng lĩnh vực, ông phát triển một khung trí tuệ tính toán tổng quát, cho phép digital twin luôn đồng bộ với thế giới thực, học từ các luồng dữ liệu đa nguồn, mô phỏng các kịch bản tương lai và đề xuất phương án can thiệp hợp lý nhất. Nhờ hướng tiếp cận nền tảng này, một tiến bộ phương pháp đạt được ở lĩnh vực này có thể chuyển ngay sang các lĩnh vực khác.</span>
+    </p>
+
+    <h3 class="subhead"><span class="lang-en">Four scientific thrusts</span><span class="lang-vi">Bốn trụ cột khoa học</span></h3>
+    <p class="subdesc"><span class="lang-en">From raw signals to decisions that are actually deployed.</span><span class="lang-vi">Từ tín hiệu thô đến những quyết định thực sự được triển khai.</span></p>
+    <div class="cards4">
+      <div class="card">
+        <div class="num">1</div>
+        <h3><span class="lang-en">Intelligent sensing &amp; data integration</span><span class="lang-vi">Quan trắc thông minh &amp; tích hợp dữ liệu</span></h3>
+        <p><span class="lang-en">Methods that fuse satellite imagery, UAVs, IoT sensors, computer vision, GIS and numerical simulation into digital twins that update continuously.</span><span class="lang-vi">Các phương pháp hợp nhất ảnh vệ tinh, UAV, cảm biến IoT, thị giác máy tính, GIS và mô phỏng số thành những digital twin được cập nhật liên tục.</span></p>
+        <div class="tags"><span class="tag">Remote sensing</span><span class="tag">IoT</span><span class="tag">GIS</span></div>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3><span class="lang-en">Modeling system dynamics</span><span class="lang-vi">Mô hình hóa động lực hệ thống</span></h3>
+        <p><span class="lang-en">Computational models combining AI, digital twins, agent-based modeling, optimization and physics-informed simulation to capture and predict system behavior.</span><span class="lang-vi">Các mô hình tính toán kết hợp AI, digital twin, mô hình tác tử, tối ưu hóa và mô phỏng gắn với quy luật vật lý để nắm bắt và dự báo hành vi của hệ thống.</span></p>
+        <div class="tags"><span class="tag">ABM</span><span class="tag">Physics-informed</span><span class="tag">Simulation</span></div>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3><span class="lang-en">Intelligence for decision-making</span><span class="lang-vi">Trí tuệ tính toán cho ra quyết định</span></h3>
+        <p><span class="lang-en">Algorithms for prediction, uncertainty quantification, optimization and adaptive decision-making - moving digital twins beyond visualization toward reasoning and autonomous decision support.</span><span class="lang-vi">Thuật toán dự báo, định lượng bất định, tối ưu hóa và ra quyết định thích ứng - đưa digital twin vượt khỏi vai trò trực quan hóa để trở thành công cụ suy luận và hỗ trợ quyết định tự động.</span></p>
+        <div class="tags"><span class="tag">Uncertainty</span><span class="tag">Optimization</span><span class="tag">Decision support</span></div>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3><span class="lang-en">Translation &amp; partnership</span><span class="lang-vi">Chuyển giao &amp; hợp tác</span></h3>
+        <p><span class="lang-en">Turning these methods into deployable systems with government agencies, industry partners and international research institutions, opening the way to technology transfer and joint funding.</span><span class="lang-vi">Biến các phương pháp trên thành hệ thống triển khai được cùng cơ quan nhà nước, doanh nghiệp và các viện nghiên cứu quốc tế, mở đường cho chuyển giao công nghệ và các đề tài hợp tác.</span></p>
+        <div class="tags"><span class="tag">Technology transfer</span><span class="tag">Policy</span><span class="tag">International</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">COSMOS Lab research groups</span><span class="lang-vi">Các nhóm nghiên cứu của COSMOS Lab</span></h3>
+    <p class="subdesc"><span class="lang-en">Five groups addressing different societal challenges on one shared methodological foundation - multi-source sensing, AI and machine learning, optimization, simulation, agent-based modeling, geospatial analytics and digital twins, developed as reusable building blocks.</span><span class="lang-vi">Năm nhóm giải quyết những bài toán xã hội khác nhau nhưng dùng chung một nền tảng phương pháp: quan trắc đa nguồn, AI và học máy, tối ưu hóa, mô phỏng, mô hình tác tử, phân tích không gian địa lý và digital twin - tất cả được xây dựng thành các khối dùng lại được.</span></p>
+    <div class="grouplist">
+      <div class="gitem">
+        <div class="gi">1</div>
+        <div>
+          <h4><span class="lang-en">Smart Mobility and Digital Cities</span><span class="lang-vi">Giao thông thông minh và đô thị số</span></h4>
+          <p><span class="lang-en">Intelligent transportation systems, sustainable mobility, urban digital twins and smart city infrastructure.</span><span class="lang-vi">Hệ thống giao thông thông minh, di chuyển bền vững, digital twin đô thị và hạ tầng thành phố thông minh.</span></p>
+        </div>
+      </div>
+      <div class="gitem">
+        <div class="gi">2</div>
+        <div>
+          <h4><span class="lang-en">Climate Resilience and Disaster Digital Twins</span><span class="lang-vi">Thích ứng khí hậu và digital twin phòng chống thiên tai</span></h4>
+          <p><span class="lang-en">Digital twins for flood forecasting, coastal monitoring, environmental sensing and disaster risk management.</span><span class="lang-vi">Digital twin cho dự báo lũ, giám sát vùng ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</span></p>
+        </div>
+      </div>
+      <div class="gitem">
+        <div class="gi">3</div>
+        <div>
+          <h4><span class="lang-en">Sustainable Fisheries and Ecosystem Intelligence</span><span class="lang-vi">Ngư nghiệp bền vững và trí tuệ hệ sinh thái</span></h4>
+          <p><span class="lang-en">Agent-based modeling, ecological simulation, optimization and digital twins for fisheries and natural resource management.</span><span class="lang-vi">Mô hình tác tử, mô phỏng sinh thái, tối ưu hóa và digital twin cho nghề cá và quản lý tài nguyên thiên nhiên.</span></p>
+        </div>
+      </div>
+      <div class="gitem">
+        <div class="gi">4</div>
+        <div>
+          <h4><span class="lang-en">Digital Epidemiology and Public Health Intelligence</span><span class="lang-vi">Dịch tễ học số và trí tuệ y tế công cộng</span></h4>
+          <p><span class="lang-en">Computational intelligence for disease surveillance, epidemiological modeling, population health and health system resilience.</span><span class="lang-vi">Trí tuệ tính toán cho giám sát dịch bệnh, mô hình dịch tễ, sức khỏe dân số và khả năng chống chịu của hệ thống y tế.</span></p>
+        </div>
+      </div>
+      <div class="gitem wide">
+        <div class="gi">5</div>
+        <div>
+          <h4><span class="lang-en">Digital Governance and Sustainable Development</span><span class="lang-vi">Quản trị số và phát triển bền vững</span></h4>
+          <p><span class="lang-en">Digital twin platforms for tourism, regional development, digital government, socio-economic monitoring and evidence-based policy support.</span><span class="lang-vi">Nền tảng digital twin cho du lịch, phát triển vùng, chính phủ số, giám sát kinh tế - xã hội và hỗ trợ hoạch định chính sách dựa trên bằng chứng.</span></p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- RESEARCH -->
-<section id="research">
+<section id="research" class="alt">
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Research Directions</span><span class="lang-vi">Hướng nghiên cứu</span></div>
     <h2 class="sec-title"><span class="lang-en">Three connected research pillars</span><span class="lang-vi">Ba trụ cột nghiên cứu liên kết</span></h2>
@@ -275,7 +393,7 @@
 </section>
 
 <!-- PUBLICATIONS -->
-<section id="publications" class="alt">
+<section id="publications">
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Selected Publications</span><span class="lang-vi">Công bố tiêu biểu</span></div>
     <h2 class="sec-title"><span class="lang-en">Recent &amp; representative work</span><span class="lang-vi">Công trình gần đây &amp; tiêu biểu</span></h2>
@@ -303,7 +421,7 @@
 </section>
 
 <!-- IMPACT -->
-<section id="impact">
+<section id="impact" class="alt">
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Citations &amp; Impact</span><span class="lang-vi">Trích dẫn &amp; Ảnh hưởng</span></div>
     <h2 class="sec-title"><span class="lang-en">Research impact at a glance</span><span class="lang-vi">Ảnh hưởng nghiên cứu</span></h2>
@@ -360,7 +478,7 @@
 </section>
 
 <!-- NETWORK -->
-<section id="network" class="alt">
+<section id="network">
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Collaboration Network</span><span class="lang-vi">Mạng lưới hợp tác</span></div>
     <h2 class="sec-title"><span class="lang-en">Co-authorship network from paper analysis</span><span class="lang-vi">Mạng đồng tác giả từ phân tích bài báo</span></h2>
