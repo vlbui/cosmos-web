@@ -161,8 +161,13 @@
   }
   .group h4{margin:0 0 6px;font-size:20px;color:var(--navy);font-weight:800;line-height:1.3;}
   .group p{margin:0;font-size:16px;color:var(--muted);}
+  .group p.theme{margin:0 0 9px;font-size:15px;line-height:1.55;}
+  .group p.theme b{color:var(--teal-dark);font-weight:800;}
+  .group p.members{font-size:15px;color:#8a94a8;}
   .group .more-hint{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--teal-dark);}
   .group.wide{grid-column:1 / -1;}
+  .group.forming{border-style:dashed;}
+  .group.forming .gi{background:rgba(14,168,140,0.14);color:var(--teal-dark);}
 
   /* GROUP SPOTLIGHT */
   .spotlight-box{
@@ -417,12 +422,12 @@
     <div class="lang-en">
       <div class="kicker">Team</div>
       <h2 class="sec-title">COSMOS: Research Groups</h2>
-      <p class="sec-desc">Five specialized research groups, each tackling a distinct digital twin problem.</p>
+      <p class="sec-desc">Six research groups, each tackling a distinct digital twin problem within one of the lab's research themes. The themes differ, the methodological foundation is shared.</p>
     </div>
     <div class="lang-vi">
       <div class="kicker">Đội ngũ</div>
       <h2 class="sec-title">COSMOS: Research Groups</h2>
-      <p class="sec-desc">5 nhóm nghiên cứu chuyên sâu, mỗi nhóm gắn với một bài toán digital twin cụ thể.</p>
+      <p class="sec-desc">6 nhóm nghiên cứu, mỗi nhóm gắn với một bài toán digital twin cụ thể thuộc một định hướng nghiên cứu của lab. Định hướng khác nhau, nhưng nền tảng phương pháp là dùng chung.</p>
     </div>
     <div class="groups">
 
@@ -430,14 +435,16 @@
         <div class="gi">1</div>
         <div>
           <h4>Digital Twin for Smart Charging Problems</h4>
-          <p>TTC Giang, TT Duc, Luca, DBK Linh and interns</p>
+          <p class="theme"><b>Smart Mobility and Digital Cities</b> - charging infrastructure, grid load and smart city infrastructure for sustainable mobility.</p>
+          <p class="members">TTC Giang, TT Duc, Luca, DBK Linh and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
         <div class="gi">1</div>
         <div>
           <h4>Digital Twin for Smart Charging Problems</h4>
-          <p>TTC Giang, TT Duc, Luca, DBK Linh và các thực tập sinh</p>
+          <p class="theme"><b>Giao thông thông minh và đô thị số</b> - hạ tầng sạc, phụ tải lưới điện và hạ tầng thành phố thông minh cho di chuyển bền vững.</p>
+          <p class="members">TTC Giang, TT Duc, Luca, DBK Linh và các thực tập sinh</p>
         </div>
       </div>
 
@@ -445,14 +452,16 @@
         <div class="gi">2</div>
         <div>
           <h4>Digital Twin for Green Transportation</h4>
-          <p>AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui and interns</p>
+          <p class="theme"><b>Smart Mobility and Digital Cities</b> - intelligent transportation systems, low-emission mobility and urban digital twins.</p>
+          <p class="members">AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
         <div class="gi">2</div>
         <div>
           <h4>Digital Twin for Green Transportation</h4>
-          <p>AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui và các thực tập sinh</p>
+          <p class="theme"><b>Giao thông thông minh và đô thị số</b> - hệ thống giao thông thông minh, di chuyển phát thải thấp và digital twin đô thị.</p>
+          <p class="members">AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui và các thực tập sinh</p>
         </div>
       </div>
 
@@ -460,14 +469,16 @@
         <div class="gi">3</div>
         <div>
           <h4>Digital Twin for Fishery Management</h4>
-          <p>NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen and interns</p>
+          <p class="theme"><b>Sustainable Fisheries and Ecosystem Intelligence</b> - agent-based modeling, ecological simulation and optimization for natural resource management.</p>
+          <p class="members">NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
         <div class="gi">3</div>
         <div>
           <h4>Digital Twin for Fishery Management</h4>
-          <p>NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen và các thực tập sinh</p>
+          <p class="theme"><b>Ngư nghiệp bền vững và trí tuệ hệ sinh thái</b> - mô hình tác tử, mô phỏng sinh thái và tối ưu hóa cho quản lý tài nguyên thiên nhiên.</p>
+          <p class="members">NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen và các thực tập sinh</p>
         </div>
       </div>
 
@@ -475,29 +486,50 @@
         <div class="gi">4</div>
         <div>
           <h4>Digital Twin for Public Health &amp; Environmental Health</h4>
-          <p>Bui Viet Long, Nguyen Quang Huy, Nguyen Ha Ninh and interns</p>
+          <p class="theme"><b>Digital Epidemiology and Public Health Intelligence</b> - disease surveillance, epidemiological modeling, population health and health system resilience.</p>
+          <p class="members">Bui Viet Long, Nguyen Quang Huy, Nguyen Ha Ninh and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
         <div class="gi">4</div>
         <div>
           <h4>Digital Twin for Public Health &amp; Environmental Health</h4>
-          <p>Bùi Việt Long, Nguyễn Quang Huy, Nguyễn Hà Ninh và các thực tập sinh</p>
+          <p class="theme"><b>Dịch tễ học số và trí tuệ y tế công cộng</b> - giám sát dịch bệnh, mô hình dịch tễ, sức khỏe dân số và khả năng chống chịu của hệ thống y tế.</p>
+          <p class="members">Bùi Việt Long, Nguyễn Quang Huy, Nguyễn Hà Ninh và các thực tập sinh</p>
         </div>
       </div>
 
-      <div class="group wide lang-en">
+      <div class="group lang-en">
         <div class="gi">5</div>
         <div>
-          <h4>Digital Twin for Flooding</h4>
-          <p>DN Quang, TTH Phuong, Issac and interns</p>
+          <h4>Digital Twin for Disaster Management &amp; Readiness</h4>
+          <p class="theme"><b>Climate Resilience and Disaster Digital Twins</b> - flooding, erosion, coastal monitoring, environmental sensing and disaster risk management.</p>
+          <p class="members">DN Quang, TTH Phuong, Issac and interns</p>
         </div>
       </div>
-      <div class="group wide lang-vi">
+      <div class="group lang-vi">
         <div class="gi">5</div>
         <div>
-          <h4>Digital Twin for Flooding</h4>
-          <p>DN Quang, TTH Phuong, Issac và các thực tập sinh</p>
+          <h4>Digital Twin for Disaster Management &amp; Readiness</h4>
+          <p class="theme"><b>Thích ứng khí hậu và digital twin phòng chống thiên tai</b> - ngập lụt, xói lở, giám sát vùng ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</p>
+          <p class="members">DN Quang, TTH Phuong, Issac và các thực tập sinh</p>
+        </div>
+      </div>
+
+      <div class="group forming lang-en">
+        <div class="gi">6</div>
+        <div>
+          <h4>Digital Twin for Governance &amp; Sustainable Development</h4>
+          <p class="theme"><b>Digital Governance and Sustainable Development</b> - tourism, regional development, digital government, socio-economic monitoring and evidence-based policy support.</p>
+          <p class="members">Forming - open to collaborators and interns</p>
+        </div>
+      </div>
+      <div class="group forming lang-vi">
+        <div class="gi">6</div>
+        <div>
+          <h4>Digital Twin for Governance &amp; Sustainable Development</h4>
+          <p class="theme"><b>Quản trị số và phát triển bền vững</b> - du lịch, phát triển vùng, chính phủ số, giám sát kinh tế - xã hội và hỗ trợ hoạch định chính sách dựa trên bằng chứng.</p>
+          <p class="members">Đang hình thành - chào đón cộng tác viên và thực tập sinh</p>
         </div>
       </div>
 
@@ -682,9 +714,14 @@
         vi:{ desc:"Điều kiện môi trường và sức khỏe cộng đồng gắn bó chặt chẽ - chất lượng không khí, an toàn nước, nắng nóng và mật độ đô thị đều tác động đến sức khỏe. Nhóm kết hợp cảm biến môi trường với dữ liệu y tế để biến các tín hiệu rời rạc thành cảnh báo sớm và bằng chứng cho chính sách.", people:"Bùi Việt Long, Nguyễn Quang Huy, Nguyễn Hà Ninh và các thực tập sinh" }
       },
       '5': {
-        title:'Digital Twin for Flooding',
-        en:{ desc:"This group builds digital twin models of urban flooding - simulating rainfall, drainage, and water flow to provide early warnings and help the city plan for climate resilience.", people:"DN Quang, TTH Phuong, Issac and interns" },
-        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho ngập lụt đô thị - mô phỏng mưa, thoát nước và dòng chảy để đưa ra cảnh báo sớm và giúp thành phố quy hoạch thích ứng với biến đổi khí hậu.", people:"DN Quang, TTH Phuong, Issac và các thực tập sinh" }
+        title:'Digital Twin for Disaster Management & Readiness',
+        en:{ desc:"This group builds digital twin models of natural hazards - urban and river flooding, riverbank and coastal erosion, and the environmental conditions behind them - simulating rainfall, drainage, water flow and sediment transport to provide early warnings and help cities and provinces prepare for climate risk rather than react to it.", people:"DN Quang, TTH Phuong, Issac and interns" },
+        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho các loại hình thiên tai - ngập lụt đô thị và lũ sông, xói lở bờ sông và bờ biển, cùng các điều kiện môi trường đứng sau - mô phỏng mưa, thoát nước, dòng chảy và vận chuyển bùn cát để đưa ra cảnh báo sớm, giúp địa phương chủ động chuẩn bị trước rủi ro khí hậu thay vì chỉ ứng phó khi sự việc đã xảy ra.", people:"DN Quang, TTH Phuong, Issac và các thực tập sinh" }
+      },
+      '6': {
+        title:'Digital Twin for Governance & Sustainable Development',
+        en:{ desc:"A group now taking shape around digital twin platforms for tourism, regional development, digital government and socio-economic monitoring - turning scattered administrative and economic data into evidence that policy makers can act on.", people:"Forming - open to collaborators and interns" },
+        vi:{ desc:"Nhóm đang hình thành, tập trung vào nền tảng digital twin cho du lịch, phát triển vùng, chính phủ số và giám sát kinh tế - xã hội - biến dữ liệu hành chính, kinh tế rời rạc thành bằng chứng để hoạch định chính sách.", people:"Đang hình thành - chào đón cộng tác viên và thực tập sinh" }
       }
     };
     var LBL = {

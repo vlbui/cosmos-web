@@ -107,18 +107,6 @@
   .cards4 .card{background:var(--soft);}
   .subhead{font-size:21px;color:var(--navy);font-weight:800;margin:40px 0 6px;}
   .subdesc{color:var(--muted);font-size:16.5px;max-width:800px;margin:0 0 20px;}
-  .grouplist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-  .gitem{
-    display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-    transition:border-color .2s, box-shadow .2s, transform .2s;
-  }
-  .gitem:hover{border-color:rgba(14,168,140,0.4);box-shadow:0 12px 24px rgba(20,34,60,0.07);transform:translateY(-2px);}
-  .gitem.wide{grid-column:1 / -1;}
-  .gitem .gi{width:38px;height:38px;border-radius:10px;background:rgba(14,168,140,0.10);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;}
-  .gitem h4{margin:0 0 5px;font-size:16.5px;color:var(--navy);font-weight:800;line-height:1.35;}
-  .gitem p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
-
   /* RESEARCH CARDS */
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:transform .2s, box-shadow .2s, border-color .2s;}
@@ -169,6 +157,8 @@
   .legend i{width:13px;height:13px;border-radius:50%;display:inline-block;}
   .note{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:20px 24px;margin-top:26px;color:#3a4557;font-size:15.5px;}
   .note b{color:var(--navy);}
+  .note a{color:var(--teal-dark);font-weight:700;text-decoration:none;}
+  .note a:hover{text-decoration:underline;}
   .platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .platforms a{text-decoration:none;font-size:13px;font-weight:700;color:var(--navy-2);background:#fff;border:1px solid var(--line);padding:6px 13px;border-radius:18px;transition:.15s;}
   .platforms a:hover{border-color:var(--teal);color:var(--teal-dark);}
@@ -192,7 +182,7 @@
     .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:26px;padding-top:44px;}
     .hero h1{font-size:34px;}
     .links,.stats{justify-content:center;}
-    .cards3,.cards4,.grouplist{grid-template-columns:1fr;}
+    .cards3,.cards4{grid-template-columns:1fr;}
     .pullquote{font-size:17px;padding:20px 22px;}
     .navlinks{display:none;}
     h2.sec-title{font-size:27px;}
@@ -321,45 +311,10 @@
       </div>
     </div>
 
-    <h3 class="subhead"><span class="lang-en">COSMOS Lab research groups</span><span class="lang-vi">Các nhóm nghiên cứu của COSMOS Lab</span></h3>
-    <p class="subdesc"><span class="lang-en">Five groups addressing different societal challenges on one shared methodological foundation - multi-source sensing, AI and machine learning, optimization, simulation, agent-based modeling, geospatial analytics and digital twins, developed as reusable building blocks.</span><span class="lang-vi">Năm nhóm giải quyết những bài toán xã hội khác nhau nhưng dùng chung một nền tảng phương pháp: quan trắc đa nguồn, AI và học máy, tối ưu hóa, mô phỏng, mô hình tác tử, phân tích không gian địa lý và digital twin - tất cả được xây dựng thành các khối dùng lại được.</span></p>
-    <div class="grouplist">
-      <div class="gitem">
-        <div class="gi">1</div>
-        <div>
-          <h4><span class="lang-en">Smart Mobility and Digital Cities</span><span class="lang-vi">Giao thông thông minh và đô thị số</span></h4>
-          <p><span class="lang-en">Intelligent transportation systems, sustainable mobility, urban digital twins and smart city infrastructure.</span><span class="lang-vi">Hệ thống giao thông thông minh, di chuyển bền vững, digital twin đô thị và hạ tầng thành phố thông minh.</span></p>
-        </div>
-      </div>
-      <div class="gitem">
-        <div class="gi">2</div>
-        <div>
-          <h4><span class="lang-en">Climate Resilience and Disaster Digital Twins</span><span class="lang-vi">Thích ứng khí hậu và digital twin phòng chống thiên tai</span></h4>
-          <p><span class="lang-en">Digital twins for flood forecasting, coastal monitoring, environmental sensing and disaster risk management.</span><span class="lang-vi">Digital twin cho dự báo lũ, giám sát vùng ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</span></p>
-        </div>
-      </div>
-      <div class="gitem">
-        <div class="gi">3</div>
-        <div>
-          <h4><span class="lang-en">Sustainable Fisheries and Ecosystem Intelligence</span><span class="lang-vi">Ngư nghiệp bền vững và trí tuệ hệ sinh thái</span></h4>
-          <p><span class="lang-en">Agent-based modeling, ecological simulation, optimization and digital twins for fisheries and natural resource management.</span><span class="lang-vi">Mô hình tác tử, mô phỏng sinh thái, tối ưu hóa và digital twin cho nghề cá và quản lý tài nguyên thiên nhiên.</span></p>
-        </div>
-      </div>
-      <div class="gitem">
-        <div class="gi">4</div>
-        <div>
-          <h4><span class="lang-en">Digital Epidemiology and Public Health Intelligence</span><span class="lang-vi">Dịch tễ học số và trí tuệ y tế công cộng</span></h4>
-          <p><span class="lang-en">Computational intelligence for disease surveillance, epidemiological modeling, population health and health system resilience.</span><span class="lang-vi">Trí tuệ tính toán cho giám sát dịch bệnh, mô hình dịch tễ, sức khỏe dân số và khả năng chống chịu của hệ thống y tế.</span></p>
-        </div>
-      </div>
-      <div class="gitem wide">
-        <div class="gi">5</div>
-        <div>
-          <h4><span class="lang-en">Digital Governance and Sustainable Development</span><span class="lang-vi">Quản trị số và phát triển bền vững</span></h4>
-          <p><span class="lang-en">Digital twin platforms for tourism, regional development, digital government, socio-economic monitoring and evidence-based policy support.</span><span class="lang-vi">Nền tảng digital twin cho du lịch, phát triển vùng, chính phủ số, giám sát kinh tế - xã hội và hỗ trợ hoạch định chính sách dựa trên bằng chứng.</span></p>
-        </div>
-      </div>
-    </div>
+    <p class="note">
+      <span class="lang-en">These thrusts are carried out by the research groups of COSMOS Lab, each addressing a different societal challenge on the same methodological foundation - multi-source sensing, AI and machine learning, optimization, simulation, agent-based modeling, geospatial analytics and digital twins, developed as reusable building blocks. <a href="cosmos-lab-intro.html#groups">See the research groups &rarr;</a></span>
+      <span class="lang-vi">Các trụ cột này được triển khai bởi các nhóm nghiên cứu của COSMOS Lab - mỗi nhóm một bài toán xã hội khác nhau nhưng dùng chung một nền tảng phương pháp: quan trắc đa nguồn, AI và học máy, tối ưu hóa, mô phỏng, mô hình tác tử, phân tích không gian địa lý và digital twin, được xây dựng thành các khối dùng lại được. <a href="cosmos-lab-intro.html#groups">Xem các nhóm nghiên cứu &rarr;</a></span>
+    </p>
   </div>
 </section>
 
@@ -385,7 +340,7 @@
       <div class="card">
         <div class="num">3</div>
         <h3><span class="lang-en">Digital Twins for Sustainable Cities</span><span class="lang-vi">Digital Twin cho đô thị bền vững</span></h3>
-        <p><span class="lang-en">Digital-twin frameworks and robust optimization for EV charging infrastructure, waste management, flood modeling, and environment-health coupling.</span><span class="lang-vi">Khung digital twin và tối ưu bền vững cho hạ tầng sạc xe điện, quản lý rác thải, mô hình lũ và gắn kết môi trường - sức khỏe.</span></p>
+        <p><span class="lang-en">Digital-twin frameworks and robust optimization for EV charging infrastructure, waste management, flood and erosion modeling, and environment-health coupling.</span><span class="lang-vi">Khung digital twin và tối ưu bền vững cho hạ tầng sạc xe điện, quản lý rác thải, mô hình ngập lụt - xói lở và gắn kết môi trường - sức khỏe.</span></p>
         <div class="tags"><span class="tag">Digital twin</span><span class="tag">EV charging</span><span class="tag">Robust optimization</span></div>
       </div>
     </div>
