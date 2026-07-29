@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assoc. Prof. Nguyễn Ngọc Doanh — COSMOS Lab, VinUniversity</title>
+<title>Assoc. Prof. Nguyễn Ngọc Doanh - COSMOS Lab, VinUniversity</title>
 <style>
   :root{
     --navy:#10225c;
@@ -105,6 +105,20 @@
   .card .tags{display:flex;flex-wrap:wrap;gap:7px;}
   .card .tag{font-size:13px;font-weight:700;color:var(--teal-dark);background:rgba(23,184,153,0.1);padding:5px 11px;border-radius:20px;}
 
+  /* VISION */
+  .vision-text p{font-size:19px;color:#37414f;max-width:900px;margin:0 0 18px;}
+  .vision-text b{color:var(--navy);}
+  .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .grouplist{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .grouprow{display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+  .grouprow .gi{width:40px;height:40px;border-radius:10px;background:rgba(23,184,153,0.12);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;}
+  .grouprow h4{margin:0 0 4px;font-size:17px;color:var(--navy);font-weight:800;line-height:1.35;}
+  .grouprow p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.5;}
+  .lab-link{display:inline-block;margin-top:18px;font-weight:700;color:var(--teal-dark);text-decoration:none;font-size:16px;}
+  .lab-link:hover{text-decoration:underline;}
+  .vision-goal{background:var(--navy);color:#cfd6ee;border-radius:18px;padding:30px 34px;margin-top:40px;font-size:18px;max-width:900px;}
+  .vision-goal b{color:var(--teal);}
+
   /* PUBLICATIONS */
   .pubfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
   .pubfilter button{border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:22px;cursor:pointer;transition:.15s;}
@@ -135,11 +149,6 @@
   .legend{display:flex;gap:22px;flex-wrap:wrap;margin:16px 6px 4px;}
   .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:600;}
   .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;}
-  .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:20px 24px;margin-top:26px;color:#37414f;font-size:16px;}
-  .note b{color:var(--navy);}
-  .platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
-  .platforms a{text-decoration:none;font-size:13.5px;font-weight:700;color:var(--navy-2);background:rgba(27,46,112,0.08);padding:6px 13px;border-radius:18px;}
-  .platforms a:hover{background:rgba(27,46,112,0.16);}
 
   /* FOOTER */
   footer{background:var(--navy);color:#c9cfe8;padding:52px 0 40px;}
@@ -151,7 +160,7 @@
     .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:26px;padding-top:48px;}
     .hero h1{font-size:36px;}
     .links,.stats{justify-content:center;}
-    .cards3{grid-template-columns:1fr;}
+    .cards3,.cards2,.grouplist{grid-template-columns:1fr;}
     .navlinks{display:none;}
     h2.sec-title{font-size:29px;}
   }
@@ -164,6 +173,7 @@
     <a class="brand" href="cosmos-lab-intro.html"><span class="dot"></span>COSMOS&nbsp;·&nbsp;People</a>
     <div class="navlinks">
       <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
+      <a href="#vision"><span class="lang-en">Vision</span><span class="lang-vi">Tầm nhìn</span></a>
       <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
       <a href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
       <a href="#network"><span class="lang-en">Network</span><span class="lang-vi">Mạng lưới</span></a>
@@ -186,8 +196,8 @@
       <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory · VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory · VinUniversity</span></span>
       <h1>Nguyễn Ngọc Doanh</h1>
       <p class="role">
-        <span class="lang-en"><b>Associate Professor of Mathematics</b> — College of Engineering &amp; Computer Science, VinUniversity</span>
-        <span class="lang-vi"><b>Phó Giáo sư Toán học</b> — Viện Kỹ thuật &amp; Khoa học Máy tính, VinUniversity</span>
+        <span class="lang-en"><b>Associate Professor of Mathematics</b> - College of Engineering &amp; Computer Science, VinUniversity</span>
+        <span class="lang-vi"><b>Phó Giáo sư Toán học</b> - Viện Kỹ thuật &amp; Khoa học Máy tính, VinUniversity</span>
       </p>
       <p class="lead">
         <span class="lang-en">Mathematician and complex-systems scientist working at the intersection of agent-based modeling, mathematical biology, and digital twins for sustainable, healthy cities.</span>
@@ -210,18 +220,127 @@
 </header>
 
 <!-- ABOUT -->
-<section id="about" class="alt">
+<section id="about">
   <div class="wrap bio">
     <div class="kicker"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></div>
     <h2 class="sec-title"><span class="lang-en">Modeling the coupling between people, environment and economy</span><span class="lang-vi">Mô hình hóa sự gắn kết giữa con người, môi trường và kinh tế</span></h2>
     <p>
-      <span class="lang-en">Doanh Nguyen-Ngoc is an Associate Professor of Mathematics at VinUniversity and a principal investigator at the <b>COSMOS Research Laboratory</b>, hosted by the Center for Environmental Intelligence. His work builds <b>digital twins</b> of socio-environmental systems — connecting individual-level agent behavior to population-level mathematical dynamics.</span>
-      <span class="lang-vi">Nguyễn Ngọc Doanh là Phó Giáo sư Toán học tại VinUniversity và là nghiên cứu viên chính tại <b>COSMOS Research Laboratory</b>, thuộc Center for Environmental Intelligence. Nghiên cứu của ông xây dựng <b>digital twin</b> cho các hệ kinh tế – xã hội – môi trường, kết nối hành vi của từng tác tử với động lực học toán học ở cấp quần thể.</span>
+      <span class="lang-en">Doanh Nguyen-Ngoc is an Associate Professor of Mathematics at VinUniversity and a principal investigator at the <b>COSMOS Research Laboratory</b>, hosted by the Center for Environmental Intelligence. His work builds <b>digital twins</b> of socio-environmental systems - connecting individual-level agent behavior to population-level mathematical dynamics.</span>
+      <span class="lang-vi">Nguyễn Ngọc Doanh là Phó Giáo sư Toán học tại VinUniversity và là nghiên cứu viên chính tại <b>COSMOS Research Laboratory</b>, thuộc Center for Environmental Intelligence. Nghiên cứu của ông xây dựng <b>digital twin</b> cho các hệ kinh tế - xã hội - môi trường, kết nối hành vi của từng tác tử với động lực học toán học ở cấp quần thể.</span>
     </p>
     <p>
       <span class="lang-en">Before VinUniversity he held research positions at the Vietnam Institute for Advanced Study in Mathematics (VIASM) and at UMMISCO / IRD in France, and was a lecturer at Thuyloi University. He is a long-standing member of the <b>GAMA</b> agent-based modeling community and collaborates internationally on aggregation methods, metapopulation theory, and robust optimization.</span>
       <span class="lang-vi">Trước khi về VinUniversity, ông từng nghiên cứu tại Viện Nghiên cứu cao cấp về Toán (VIASM) và tại UMMISCO / IRD (Pháp), và là giảng viên Trường Đại học Thủy lợi. Ông là thành viên lâu năm của cộng đồng mô hình tác tử <b>GAMA</b>, hợp tác quốc tế về phương pháp gộp biến, lý thuyết siêu quần thể và tối ưu bền vững.</span>
     </p>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision" class="alt">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Research Vision</span><span class="lang-vi">Tầm nhìn nghiên cứu</span></div>
+    <h2 class="sec-title"><span class="lang-en">Computational Intelligence for Digital Twin-enabled Sustainable Systems</span><span class="lang-vi">Trí tuệ tính toán cho các hệ thống bền vững vận hành bằng Digital Twin</span></h2>
+    <p class="sec-desc"><span class="lang-en">One computational platform, many societal challenges - a long-term interdisciplinary research program.</span><span class="lang-vi">Một nền tảng tính toán chung cho nhiều thách thức xã hội - một chương trình nghiên cứu liên ngành dài hạn.</span></p>
+
+    <div class="vision-text">
+      <p>
+        <span class="lang-en">His long-term research vision is to establish <b>Computational Intelligence for Digital Twin-enabled Sustainable Systems</b>, an interdisciplinary program that integrates artificial intelligence, digital twin technologies, multi-source sensing, simulation, optimization, Geographic Information Systems (GIS) and data science to support intelligent monitoring, prediction and decision-making for complex socio-environmental systems.</span>
+        <span class="lang-vi">Tầm nhìn nghiên cứu dài hạn của ông là xây dựng chương trình liên ngành <b>Trí tuệ tính toán cho các hệ thống bền vững vận hành bằng Digital Twin</b>, tích hợp trí tuệ nhân tạo, công nghệ digital twin, cảm biến đa nguồn, mô phỏng, tối ưu hóa, hệ thông tin địa lý (GIS) và khoa học dữ liệu nhằm hỗ trợ giám sát, dự báo và ra quyết định thông minh cho các hệ kinh tế - xã hội - môi trường phức hợp.</span>
+      </p>
+      <p>
+        <span class="lang-en">The central premise is that many of today's grand societal challenges - sustainable transportation, climate resilience, disaster management, fisheries sustainability, public health, tourism and digital governance - share a common computational foundation. Although these systems differ in their operational contexts, they all require the same scientific capabilities: continuous acquisition of heterogeneous data, dynamic digital representation of physical systems, predictive modeling of complex interactions, and intelligent decision support for adaptive management.</span>
+        <span class="lang-vi">Tiền đề trung tâm là phần lớn các thách thức xã hội lớn hiện nay - giao thông bền vững, thích ứng khí hậu, quản lý thiên tai, ngư nghiệp bền vững, y tế công cộng, du lịch và quản trị số - đều chia sẻ một nền tảng tính toán chung. Dù khác nhau về bối cảnh vận hành, các hệ này đều đòi hỏi cùng những năng lực khoa học: thu nhận liên tục dữ liệu không đồng nhất, biểu diễn số động của hệ vật lý, mô hình hóa dự báo các tương tác phức hợp, và hỗ trợ ra quyết định thông minh cho quản lý thích ứng.</span>
+      </p>
+      <p>
+        <span class="lang-en">Rather than developing isolated solutions for individual application domains, his research focuses on building a general computational intelligence framework that enables digital twin systems to <b>continuously synchronize with the physical world, learn from heterogeneous data streams, simulate future scenarios and recommend optimal interventions</b>. This platform-oriented perspective allows methodological advances to be transferred across domains while maintaining a coherent and scalable research agenda.</span>
+        <span class="lang-vi">Thay vì phát triển các giải pháp riêng lẻ cho từng lĩnh vực ứng dụng, nghiên cứu của ông tập trung xây dựng một khung trí tuệ tính toán tổng quát, cho phép hệ digital twin <b>đồng bộ liên tục với thế giới thực, học từ các luồng dữ liệu không đồng nhất, mô phỏng kịch bản tương lai và đề xuất can thiệp tối ưu</b>. Cách tiếp cận lấy nền tảng làm trung tâm giúp chuyển giao tiến bộ phương pháp giữa nhiều lĩnh vực mà vẫn giữ một chương trình nghiên cứu mạch lạc và mở rộng được.</span>
+      </p>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Four interconnected scientific thrusts</span><span class="lang-vi">Bốn hướng khoa học liên kết</span></h3>
+    <div class="cards2">
+      <div class="card">
+        <div class="num">1</div>
+        <h3><span class="lang-en">Intelligent sensing &amp; data integration</span><span class="lang-vi">Cảm biến thông minh &amp; tích hợp dữ liệu</span></h3>
+        <p><span class="lang-en">Methodologies that combine satellite imagery, UAVs, IoT sensors, computer vision, GIS and numerical simulation into continuously updated digital twins.</span><span class="lang-vi">Phương pháp kết hợp ảnh vệ tinh, UAV, cảm biến IoT, thị giác máy tính, GIS và mô phỏng số thành các digital twin cập nhật liên tục.</span></p>
+        <div class="tags"><span class="tag">Remote sensing</span><span class="tag">UAV</span><span class="tag">IoT</span><span class="tag">GIS</span></div>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3><span class="lang-en">Computational models of system dynamics</span><span class="lang-vi">Mô hình tính toán cho động lực hệ thống</span></h3>
+        <p><span class="lang-en">Models that integrate AI, digital twins, agent-based modeling, optimization and physics-informed simulation to capture system dynamics and predict future behavior.</span><span class="lang-vi">Mô hình tích hợp AI, digital twin, mô hình tác tử, tối ưu hóa và mô phỏng gắn với quy luật vật lý để nắm bắt động lực hệ thống và dự báo hành vi tương lai.</span></p>
+        <div class="tags"><span class="tag">Agent-based modeling</span><span class="tag">Physics-informed</span></div>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3><span class="lang-en">Intelligence for decision-making</span><span class="lang-vi">Trí tuệ cho ra quyết định</span></h3>
+        <p><span class="lang-en">Algorithms for prediction, uncertainty quantification, optimization and adaptive decision-making, moving digital twins beyond visualization toward intelligent reasoning and autonomous decision support.</span><span class="lang-vi">Thuật toán cho dự báo, định lượng bất định, tối ưu hóa và ra quyết định thích ứng, đưa digital twin vượt khỏi mức trực quan hóa để tiến tới suy luận thông minh và hỗ trợ quyết định tự động.</span></p>
+        <div class="tags"><span class="tag">Uncertainty</span><span class="tag">Optimization</span><span class="tag">Decision support</span></div>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3><span class="lang-en">Translation into deployable solutions</span><span class="lang-vi">Chuyển giao thành giải pháp triển khai được</span></h3>
+        <p><span class="lang-en">Close collaboration with government agencies, industry partners and international research institutions, so that scientific advances generate tangible societal impact, technology transfer and interdisciplinary funding.</span><span class="lang-vi">Hợp tác chặt chẽ với cơ quan nhà nước, đối tác doanh nghiệp và viện nghiên cứu quốc tế, để tiến bộ khoa học tạo tác động xã hội cụ thể, chuyển giao công nghệ và tài trợ nghiên cứu liên ngành.</span></p>
+        <div class="tags"><span class="tag">Technology transfer</span><span class="tag">Policy impact</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">COSMOS Lab - a shared computational platform</span><span class="lang-vi">COSMOS Lab - một nền tảng tính toán dùng chung</span></h3>
+    <div class="vision-text">
+      <p>
+        <span class="lang-en">To realize this vision he is establishing the <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) as a multidisciplinary laboratory dedicated to AI-enabled digital twin technologies. Rather than organizing research around isolated application areas, the lab is structured around a shared computational platform where methodological innovations are jointly developed and then translated into domain-specific applications.</span>
+        <span class="lang-vi">Để hiện thực hóa tầm nhìn này, ông đang xây dựng <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) như một phòng thí nghiệm đa ngành về công nghệ digital twin dựa trên AI. Thay vì tổ chức nghiên cứu theo từng lĩnh vực ứng dụng riêng lẻ, phòng thí nghiệm được tổ chức quanh một nền tảng tính toán dùng chung, nơi các đổi mới về phương pháp được phát triển chung rồi chuyển thành ứng dụng cho từng lĩnh vực.</span>
+      </p>
+    </div>
+    <div class="grouplist">
+      <div class="grouprow">
+        <div class="gi">1</div>
+        <div>
+          <h4>Smart Mobility and Digital Cities</h4>
+          <p><span class="lang-en">Intelligent transportation systems, sustainable mobility, urban digital twins and smart city infrastructure.</span><span class="lang-vi">Hệ thống giao thông thông minh, di chuyển bền vững, digital twin đô thị và hạ tầng thành phố thông minh.</span></p>
+        </div>
+      </div>
+      <div class="grouprow">
+        <div class="gi">2</div>
+        <div>
+          <h4>Climate Resilience and Disaster Digital Twins</h4>
+          <p><span class="lang-en">Digital twins for flood forecasting, coastal monitoring, environmental sensing and disaster risk management.</span><span class="lang-vi">Digital twin cho dự báo lũ, giám sát ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</span></p>
+        </div>
+      </div>
+      <div class="grouprow">
+        <div class="gi">3</div>
+        <div>
+          <h4>Sustainable Fisheries and Ecosystem Intelligence</h4>
+          <p><span class="lang-en">Agent-based modeling, ecological simulation, optimization and digital twins for fisheries and natural resource management.</span><span class="lang-vi">Mô hình tác tử, mô phỏng sinh thái, tối ưu hóa và digital twin cho ngư nghiệp và quản lý tài nguyên thiên nhiên.</span></p>
+        </div>
+      </div>
+      <div class="grouprow">
+        <div class="gi">4</div>
+        <div>
+          <h4>Digital Epidemiology and Public Health Intelligence</h4>
+          <p><span class="lang-en">Computational intelligence for disease surveillance, epidemiological modeling, population health and health system resilience.</span><span class="lang-vi">Trí tuệ tính toán cho giám sát dịch bệnh, mô hình dịch tễ, sức khỏe dân số và khả năng chống chịu của hệ thống y tế.</span></p>
+        </div>
+      </div>
+      <div class="grouprow">
+        <div class="gi">5</div>
+        <div>
+          <h4>Digital Governance and Sustainable Development</h4>
+          <p><span class="lang-en">Digital twin platforms for tourism, regional development, digital government, socio-economic monitoring and evidence-based policy support.</span><span class="lang-vi">Nền tảng digital twin cho du lịch, phát triển vùng, chính phủ số, giám sát kinh tế - xã hội và hỗ trợ chính sách dựa trên bằng chứng.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="vision-text" style="margin-top:22px">
+      <p>
+        <span class="lang-en">Although these groups address different societal challenges, they rest on a common scientific foundation. Multi-source sensing, machine learning, optimization, simulation, agent-based modeling, geospatial analytics and digital twin technologies are developed as <b>reusable computational building blocks</b> that can be adapted across domains, enabling knowledge transfer between groups and accelerating scalable solutions for sustainable development.</span>
+        <span class="lang-vi">Dù giải quyết những thách thức xã hội khác nhau, các nhóm đều dựa trên một nền tảng khoa học chung. Cảm biến đa nguồn, học máy, tối ưu hóa, mô phỏng, mô hình tác tử, phân tích không gian địa lý và công nghệ digital twin được phát triển thành <b>các khối tính toán dùng lại được</b>, có thể thích ứng cho nhiều lĩnh vực, giúp chuyển giao tri thức giữa các nhóm và đẩy nhanh những giải pháp mở rộng được cho phát triển bền vững.</span>
+      </p>
+      <a class="lab-link" href="cosmos-lab-intro.html"><span class="lang-en">See the full COSMOS Lab programme →</span><span class="lang-vi">Xem toàn bộ chương trình COSMOS Lab →</span></a>
+    </div>
+
+    <div class="vision-goal">
+      <span class="lang-en">The long-term objective is to establish COSMOS Lab as a <b>leading research center in Asia for computational intelligence and digital twin-enabled sustainable systems</b>, positioning VinUniversity as an internationally recognized hub for interdisciplinary AI research addressing complex societal challenges through scalable computational technologies.</span>
+      <span class="lang-vi">Mục tiêu dài hạn là đưa COSMOS Lab trở thành <b>trung tâm nghiên cứu hàng đầu châu Á về trí tuệ tính toán và các hệ thống bền vững vận hành bằng digital twin</b>, đưa VinUniversity thành điểm đến được quốc tế công nhận cho nghiên cứu AI liên ngành, giải quyết các thách thức xã hội phức hợp bằng công nghệ tính toán mở rộng được.</span>
+    </div>
   </div>
 </section>
 
@@ -241,13 +360,13 @@
       <div class="card">
         <div class="num">2</div>
         <h3><span class="lang-en">Mathematical Biology &amp; Fisheries</span><span class="lang-vi">Sinh học toán học &amp; Ngư nghiệp</span></h3>
-        <p><span class="lang-en">Metapopulation dynamics, aggregation of variables, emergence, and maximum sustainable yield in spatially connected predator–prey and fishing systems.</span><span class="lang-vi">Động lực siêu quần thể, gộp biến, hiện tượng trồi, và sản lượng bền vững tối đa trong hệ thú–mồi và đánh bắt liên kết không gian.</span></p>
+        <p><span class="lang-en">Metapopulation dynamics, aggregation of variables, emergence, and maximum sustainable yield in spatially connected predator-prey and fishing systems.</span><span class="lang-vi">Động lực siêu quần thể, gộp biến, hiện tượng trồi, và sản lượng bền vững tối đa trong hệ thú-mồi và đánh bắt liên kết không gian.</span></p>
         <div class="tags"><span class="tag">Metapopulations</span><span class="tag">MSY</span><span class="tag">Emergence</span></div>
       </div>
       <div class="card">
         <div class="num">3</div>
         <h3><span class="lang-en">Digital Twins for Sustainable Cities</span><span class="lang-vi">Digital Twin cho đô thị bền vững</span></h3>
-        <p><span class="lang-en">Digital-twin frameworks and robust optimization for EV charging infrastructure, waste management, flood modeling, and environment–health coupling.</span><span class="lang-vi">Khung digital twin và tối ưu bền vững cho hạ tầng sạc xe điện, quản lý rác thải, mô hình lũ và gắn kết môi trường – sức khỏe.</span></p>
+        <p><span class="lang-en">Digital-twin frameworks and robust optimization for EV charging infrastructure, waste management, flood modeling, and environment-health coupling.</span><span class="lang-vi">Khung digital twin và tối ưu bền vững cho hạ tầng sạc xe điện, quản lý rác thải, mô hình lũ và gắn kết môi trường - sức khỏe.</span></p>
         <div class="tags"><span class="tag">Digital twin</span><span class="tag">EV charging</span><span class="tag">Robust optimization</span></div>
       </div>
     </div>
@@ -259,7 +378,7 @@
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Selected Publications</span><span class="lang-vi">Công bố tiêu biểu</span></div>
     <h2 class="sec-title"><span class="lang-en">Recent &amp; representative work</span><span class="lang-vi">Công trình gần đây &amp; tiêu biểu</span></h2>
-    <p class="sec-desc"><span class="lang-en">A selection — the full list is on Google Scholar and dblp. Filter by theme:</span><span class="lang-vi">Danh sách chọn lọc — đầy đủ trên Google Scholar và dblp. Lọc theo chủ đề:</span></p>
+    <p class="sec-desc"><span class="lang-en">A selection - the full list is on Google Scholar and dblp. Filter by theme:</span><span class="lang-vi">Danh sách chọn lọc - đầy đủ trên Google Scholar và dblp. Lọc theo chủ đề:</span></p>
     <div class="pubfilter">
       <button data-f="all" class="active"><span class="lang-en">All</span><span class="lang-vi">Tất cả</span></button>
       <button data-f="bio"><span class="lang-en">Math Biology</span><span class="lang-vi">Sinh học toán</span></button>
@@ -267,7 +386,7 @@
       <button data-f="dt"><span class="lang-en">Digital Twins</span><span class="lang-vi">Digital Twin</span></button>
     </div>
     <div id="publist">
-      <div class="pub" data-f="bio"><div class="yr">2026</div><div><h4>Enhancing maximum sustainable yield in multisite single-species and predator–prey fisheries</h4><p class="meta">with P. Auger, A. Moussaoui, T. Nguyen-Huu · <span class="venue">Mathematical biosciences</span></p><span class="pill bio">Math Biology</span></div></div>
+      <div class="pub" data-f="bio"><div class="yr">2026</div><div><h4>Enhancing maximum sustainable yield in multisite single-species and predator-prey fisheries</h4><p class="meta">with P. Auger, A. Moussaoui, T. Nguyen-Huu · <span class="venue">Mathematical biosciences</span></p><span class="pill bio">Math Biology</span></div></div>
       <div class="pub" data-f="dt"><div class="yr">2026</div><div><h4>A digital twin framework for electric-vehicle charging infrastructure optimization</h4><p class="meta">with L. Do-Bui-Khanh, T. H. Nguyen, H. Q. Nghi, L. El Ghaoui · <span class="venue">Computers, Environment and Urban Systems 127</span></p><span class="pill dt">Digital Twin</span></div></div>
       <div class="pub" data-f="abm"><div class="yr">2026</div><div><h4>STC-Transfer algorithm for long-term multi-UAV coverage path planning</h4><p class="meta">with T. T. C. Giang · <span class="venue">Intelligent Service Robotics 19(3)</span></p><span class="pill abm">Agent-Based Modeling</span></div></div>
       <div class="pub" data-f="bio"><div class="yr">2025</div><div><h4>On the impossibility of increasing the MSY in a multisite Schaefer fishing model</h4><p class="meta">with P. Auger, T. Nguyen-Huu · <span class="venue">Mathematical Biosciences and Engineering</span></p><span class="pill bio">Math Biology</span></div></div>
@@ -287,15 +406,15 @@
   <div class="wrap">
     <div class="kicker"><span class="lang-en">Collaboration Network</span><span class="lang-vi">Mạng lưới hợp tác</span></div>
     <h2 class="sec-title"><span class="lang-en">International collaboration, mapped from OpenAlex</span><span class="lang-vi">Hợp tác quốc tế, dựng từ OpenAlex</span></h2>
-    <p class="sec-desc"><span class="lang-en">Built live from <b>54 indexed works (2008–2026)</b> spanning <b>16 countries</b> and <b>40+ institutions</b>, aggregated from the OpenAlex catalog across his career (Thuyloi → IRD France → VinUniversity).</span><span class="lang-vi">Dựng trực tiếp từ <b>54 công trình (2008–2026)</b> trải trên <b>16 quốc gia</b> và hơn <b>40 cơ quan</b>, tổng hợp từ danh mục OpenAlex qua suốt sự nghiệp (Thủy lợi → IRD Pháp → VinUniversity).</span></p>
+    <p class="sec-desc"><span class="lang-en">Built live from <b>54 indexed works (2008-2026)</b> spanning <b>16 countries</b> and <b>40+ institutions</b>, aggregated from the OpenAlex catalog across his career (Thuyloi → IRD France → VinUniversity).</span><span class="lang-vi">Dựng trực tiếp từ <b>54 công trình (2008-2026)</b> trải trên <b>16 quốc gia</b> và hơn <b>40 cơ quan</b>, tổng hợp từ danh mục OpenAlex qua suốt sự nghiệp (Thủy lợi → IRD Pháp → VinUniversity).</span></p>
 
-    <h3 class="subhead"><span class="lang-en">① Collaboration map — by country</span><span class="lang-vi">① Bản đồ hợp tác — theo quốc gia</span></h3>
+    <h3 class="subhead"><span class="lang-en">① Collaboration map - by country</span><span class="lang-vi">① Bản đồ hợp tác - theo quốc gia</span></h3>
     <div class="netcard">
       <div id="worldmap"></div>
       <div class="legend" id="maplegend"></div>
     </div>
 
-    <h3 class="subhead"><span class="lang-en">② Top collaborating institutions — by affiliation</span><span class="lang-vi">② Cơ quan hợp tác hàng đầu — theo affiliation</span></h3>
+    <h3 class="subhead"><span class="lang-en">② Top collaborating institutions - by affiliation</span><span class="lang-vi">② Cơ quan hợp tác hàng đầu - theo affiliation</span></h3>
     <div class="netcard light">
       <div id="affbars"></div>
       <div class="legend" id="afflegend"></div>
@@ -312,24 +431,6 @@
       </div>
     </div>
 
-    <div class="note">
-      <p style="margin:0 0 6px">
-        <span class="lang-en"><b>The map and affiliation chart are built from live OpenAlex data</b> (his works and each co-author's institution + country). The co-author graph below is illustrative, from dblp records. All of it can be refreshed automatically from these free scholarly platforms:</span>
-        <span class="lang-vi"><b>Bản đồ và biểu đồ affiliation được dựng từ dữ liệu OpenAlex trực tiếp</b> (các công trình và cơ quan + quốc gia của từng đồng tác giả). Mạng đồng tác giả bên dưới mang tính minh họa, lấy từ dblp. Tất cả có thể tự cập nhật từ các nền tảng học thuật miễn phí sau:</span>
-      </p>
-      <div class="platforms">
-        <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex API</a>
-        <a href="https://www.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar API</a>
-        <a href="https://www.vosviewer.com" target="_blank" rel="noopener">VOSviewer</a>
-        <a href="https://www.connectedpapers.com" target="_blank" rel="noopener">Connected Papers</a>
-        <a href="https://www.researchrabbit.ai" target="_blank" rel="noopener">ResearchRabbit</a>
-        <a href="https://orcid.org" target="_blank" rel="noopener">ORCID</a>
-      </div>
-      <p style="margin:12px 0 0;font-size:14.5px;color:var(--muted)">
-        <span class="lang-en">Recommended pipeline: query <b>OpenAlex</b> for his author ID → fetch all works &amp; co-authors → render with VOSviewer or <b>vis-network</b> (used here). This can be a scheduled job so the graph refreshes with every new paper.</span>
-        <span class="lang-vi">Quy trình gợi ý: truy vấn <b>OpenAlex</b> theo author ID → lấy toàn bộ công trình &amp; đồng tác giả → hiển thị bằng VOSviewer hoặc <b>vis-network</b> (đang dùng ở đây). Có thể đặt lịch tự động để đồ thị cập nhật theo mỗi bài báo mới.</span>
-      </p>
-    </div>
   </div>
 </section>
 
@@ -341,8 +442,8 @@
         <span class="lang-en">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hanoi, Vietnam</span>
         <span class="lang-vi">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hà Nội, Việt Nam</span>
         <br><br>
-        <span class="lang-en" style="color:#66709c">Country map &amp; affiliation chart from OpenAlex (54 works, author IDs merged across career); other data from VinUni, dblp, ResearchGate, Google Scholar. Metrics are approximate — please verify email &amp; figures before publishing.</span>
-        <span class="lang-vi" style="color:#66709c">Bản đồ quốc gia &amp; biểu đồ affiliation lấy từ OpenAlex (54 công trình, gộp các author ID qua sự nghiệp); dữ liệu khác từ VinUni, dblp, ResearchGate, Google Scholar. Số liệu mang tính ước lượng — vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
+        <span class="lang-en" style="color:#66709c">Country map &amp; affiliation chart from OpenAlex (54 works, author IDs merged across career); other data from VinUni, dblp, ResearchGate, Google Scholar. Metrics are approximate - please verify email &amp; figures before publishing.</span>
+        <span class="lang-vi" style="color:#66709c">Bản đồ quốc gia &amp; biểu đồ affiliation lấy từ OpenAlex (54 công trình, gộp các author ID qua sự nghiệp); dữ liệu khác từ VinUni, dblp, ResearchGate, Google Scholar. Số liệu mang tính ước lượng - vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
       </div>
     </div>
     <div style="text-align:right">
@@ -375,7 +476,7 @@
     });
   });
 
-  // Co-authorship network — dependency-free SVG (no external library)
+  // Co-authorship network - dependency-free SVG (no external library)
   var C={bio:'#17b899', abm:'#6f8cff', dt:'#e8a23d'};
   var authors=[
     // [name, group, jointPapers]
@@ -409,7 +510,7 @@
     var rad=7+p.a[2]*2.1, right=Math.cos(p.ang)>=-0.15;
     var g=el('g',{}); g.style.cursor='default';
     var c=el('circle',{cx:p.x,cy:p.y,r:rad,fill:C[p.a[1]],stroke:'#0a0f30','stroke-width':2});
-    var ti=el('title',{}); ti.textContent=p.a[0]+' — '+p.a[2]+' joint paper(s)'; c.appendChild(ti);
+    var ti=el('title',{}); ti.textContent=p.a[0]+' - '+p.a[2]+' joint paper(s)'; c.appendChild(ti);
     var lbl=el('text',{x:p.x+(right?rad+6:-(rad+6)),y:p.y+4,'text-anchor':right?'start':'end',
       fill:'#dfe4f7','font-size':13,'font-family':"'Segoe UI',Arial,sans-serif"});
     lbl.textContent=p.a[0];
@@ -472,7 +573,7 @@
       var g=el('g',{});
       var circ=el('circle',{cx:x,cy:y,r:r,fill:CC[c[0]]||'#8a93bd','fill-opacity':0.9,
         stroke:home?'#ffffff':'#0a0f30','stroke-width':home?3:1.2});
-      var ti=el('title',{});ti.textContent=c[1]+' — '+c[4]+(c[4]>1?' works':' work')+' involving a local institution';
+      var ti=el('title',{});ti.textContent=c[1]+' - '+c[4]+(c[4]>1?' works':' work')+' involving a local institution';
       circ.appendChild(ti);g.appendChild(circ);
       if(c[4]>=4 || c[0]==='US'){
         var lx=x, ly=y - r - 4;
@@ -495,10 +596,10 @@
   // ===== Top institutions by affiliation (OpenAlex) =====
   (function(){
     var insts=[
-      ['UMMISCO — IRD / Sorbonne','FR',31],['Institut de Recherche pour le Développement (IRD)','FR',29],
+      ['UMMISCO - IRD / Sorbonne','FR',31],['Institut de Recherche pour le Développement (IRD)','FR',29],
       ['Hanoi Univ. of Science &amp; Technology','VN',21],['Thuyloi University','VN',21],
       ['Sorbonne Université','FR',18],['VinUniversity','VN',12],
-      ['Université Toulouse III — Paul Sabatier','FR',6],['IRIT — Toulouse','FR',6],
+      ['Université Toulouse III - Paul Sabatier','FR',6],['IRIT - Toulouse','FR',6],
       ['Institut Polytechnique de Bordeaux','FR',6],['CNRS','FR',4],['INRAE','FR',4],
       ['Vietnam Academy of Science &amp; Technology','VN',4],['Ritsumeikan University','JP',3],
       ['Cadi Ayyad University','MA',3],['Can Tho University','VN',3],['RMIT Vietnam','VN',3]
