@@ -62,39 +62,47 @@
   /* HERO */
   .hero{
     position:relative;
-    min-height:440px;
+    min-height:500px;
     display:flex;
     align-items:center;
     overflow:hidden;
-    background:linear-gradient(180deg,#f7faf9 0%,#ffffff 100%);
-    border-bottom:1px solid var(--line);
+    background:#0c1524;
+    border-bottom:1px solid rgba(255,255,255,0.07);
   }
   .hero img.bg{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:.34;filter:grayscale(.4) saturate(.7) contrast(1.04) brightness(.92);
   }
+  /* darken + tint so the photo stays a texture, never competes with the text */
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,.45) 70%, rgba(255,255,255,.22) 100%),
-               linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,.65) 90%, #fff 100%);
+    background:linear-gradient(90deg, rgba(9,18,33,.93) 0%, rgba(9,18,33,.84) 44%, rgba(9,18,33,.52) 74%, rgba(9,18,33,.34) 100%),
+               linear-gradient(180deg, rgba(9,18,33,.5) 0%, rgba(9,18,33,0) 42%, rgba(9,18,33,.72) 100%);
   }
-  .hero-content{position:relative;z-index:2;padding:60px 0 52px;}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(700px 400px at 10% 16%, rgba(14,168,140,.20), transparent 68%);
+  }
+  .hero-content{position:relative;z-index:2;padding:78px 0 70px;}
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;
-    color:var(--teal-dark);font-weight:700;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;
-    background:rgba(14,168,140,0.09);border:1px solid rgba(14,168,140,0.25);
-    padding:6px 13px;border-radius:30px;margin-bottom:24px;
+    color:#7fecd2;font-weight:700;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;
+    background:rgba(14,168,140,0.14);border:1px solid rgba(120,232,205,0.32);
+    padding:7px 14px;border-radius:30px;margin-bottom:26px;
+    backdrop-filter:blur(6px);
   }
   .hero h1{
-    color:var(--navy);font-size:52px;line-height:1.16;max-width:880px;margin:0 0 22px;font-weight:800;
-    letter-spacing:-.5px;
+    color:#ffffff;font-size:54px;line-height:1.14;max-width:900px;margin:0 0 22px;font-weight:800;
+    letter-spacing:-.8px;text-shadow:0 2px 24px rgba(4,10,20,0.35);
   }
-  .hero h1 .hl{color:var(--teal-dark);}
+  .hero h1 .hl{color:#5fe3c4;}
   .hero p.lead{
-    color:var(--muted);font-size:20px;max-width:700px;margin:0 0 32px;
+    color:rgba(232,240,250,0.84);font-size:20px;max-width:700px;margin:0 0 34px;
   }
   .hero-logos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
   .hero-logos .logo-chip{
-    background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,34,60,0.06);
+    background:rgba(255,255,255,0.95);border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 12px 28px rgba(4,10,20,0.3);
     border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:10px;
   }
   .hero-logos img{height:34px;width:auto;display:block;border-radius:4px;}
@@ -166,8 +174,6 @@
   .group p.members{font-size:15px;color:#8a94a8;}
   .group .more-hint{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--teal-dark);}
   .group.wide{grid-column:1 / -1;}
-  .group.forming{border-style:dashed;}
-  .group.forming .gi{background:rgba(14,168,140,0.14);color:var(--teal-dark);}
 
   /* GROUP SPOTLIGHT */
   .spotlight-box{
@@ -516,7 +522,7 @@
         </div>
       </div>
 
-      <div class="group forming lang-en">
+      <div class="group lang-en">
         <div class="gi">6</div>
         <div>
           <h4>Digital Twin for Governance &amp; Sustainable Development</h4>
@@ -524,7 +530,7 @@
           <p class="members">Forming - open to collaborators and interns</p>
         </div>
       </div>
-      <div class="group forming lang-vi">
+      <div class="group lang-vi">
         <div class="gi">6</div>
         <div>
           <h4>Digital Twin for Governance &amp; Sustainable Development</h4>
