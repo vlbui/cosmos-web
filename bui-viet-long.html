@@ -142,6 +142,13 @@
 
   /* NETWORK */
   .netcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(16,34,92,0.06);}
+  #worldmap{width:100%;border-radius:12px;background:#0a0f30;overflow:hidden;}
+  #worldmap svg{display:block;width:100%;height:auto;}
+  #maplegend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;margin:16px 6px 4px;}
+  .mapitem{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;}
+  .mapitem i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-top:5px;}
+  .mapitem .city{font-size:15px;font-weight:800;color:var(--navy);}
+  .mapitem .inst{font-size:14px;color:var(--muted);line-height:1.45;}
   #coauthorNet{height:560px;width:100%;border-radius:12px;background:#0a0f30;}
   .legend{display:flex;gap:22px;flex-wrap:wrap;margin:16px 6px 4px;}
   .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:600;}
@@ -160,6 +167,7 @@
     .links,.stats{justify-content:center;}
     .cards3,.cards2{grid-template-columns:1fr;}
     .talk{grid-template-columns:1fr;gap:8px;}
+    #maplegend{grid-template-columns:1fr;}
     .navlinks{display:none;}
     h2.sec-title{font-size:29px;}
   }
@@ -382,6 +390,13 @@
     <h2 class="sec-title"><span class="lang-en">A research network across three countries</span><span class="lang-vi">Mạng lưới nghiên cứu qua ba quốc gia</span></h2>
     <p class="sec-desc"><span class="lang-en">Built from the <b>13 works indexed on Google Scholar (2018-2026)</b>: a Vietnamese research base, a TB modelling network in Australia, and an epidemiology network in Israel.</span><span class="lang-vi">Dựng từ <b>13 công trình được lập chỉ mục trên Google Scholar (2018-2026)</b>: nền tảng nghiên cứu tại Việt Nam, mạng lưới mô hình bệnh lao tại Úc và mạng lưới dịch tễ học tại Israel.</span></p>
 
+    <h3 class="subhead"><span class="lang-en">① Collaboration map - by institution</span><span class="lang-vi">① Bản đồ hợp tác - theo cơ quan</span></h3>
+    <div class="netcard">
+      <div id="worldmap"></div>
+      <div id="maplegend"></div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">② Co-author network</span><span class="lang-vi">② Mạng đồng tác giả</span></h3>
     <div class="netcard">
       <div id="coauthorNet"></div>
       <div class="legend">
@@ -500,6 +515,81 @@
   var l2=el('text',{x:cx,y:cy+14,'text-anchor':'middle',fill:'#17b899','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l2.textContent='Long';
   cg.appendChild(l1);cg.appendChild(l2);ng.appendChild(cg);
   document.getElementById('coauthorNet').appendChild(svg);
+
+  // ===== Collaboration map - institutions behind the 13 indexed works =====
+  // Equirectangular world outline drawn in a 1000x500 space; the viewBox crops it
+  // to the region that actually carries data (25E-175E, 42N-50S).
+  var WORLD="M0,485L10,484L19,484L44,486L95,487L73,482L69,476L91,474L74,470L61,464L83,464L94,459L114,458L133,456L156,457L177,456L191,457L213,458L215,456L221,452L240,454L258,453L276,454L292,455L311,452L310,446L313,439L318,433L329,429L341,426L330,429L326,435L319,440L327,446L331,453L321,459L299,463L294,465L283,470L306,475L337,480L362,477L394,476L419,472L400,470L417,464L438,461L456,457L463,452L476,449L488,449L505,448L522,444L534,445L551,444L566,446L583,444L597,441L610,443L625,439L639,436L651,433L663,437L678,437L694,442L692,446L697,450L705,444L718,441L730,437L744,434L757,437L772,437L786,432L800,436L816,433L829,437L845,435L860,435L875,433L882,436L901,436L913,440L931,441L947,445L965,447L974,451L961,457L954,463L964,469L945,474L959,480L981,484ZM639,288L638,294L635,307L625,320L621,309L622,301L627,294L634,288L639,288ZM899,288L904,295L910,304L917,311L925,320L926,332L920,344L917,354L904,357L895,357L886,349L882,346L878,347L869,339L850,339L839,344L829,347L820,343L820,335L817,326L817,323L816,315L821,310L830,306L838,302L844,297L848,291L853,288L861,288L868,284L873,283L880,284L876,291L885,297L892,296L893,286L896,280L899,287ZM873,253L887,256L905,264L911,272L919,279L909,276L898,275L886,273L878,263L869,259L866,254L873,253ZM892,147L877,157L867,158L859,158L877,151L889,137L892,147ZM0,58L23,64L17,71L3,67L996,71L998,77L973,84L953,86L949,96L936,108L936,89L953,76L931,86L904,85L884,101L890,111L875,129L862,133L857,138L857,143L854,154L850,145L846,144L846,140L837,140L828,141L836,145L832,151L839,164L836,172L819,187L807,193L796,193L802,208L792,226L785,216L776,220L781,231L787,238L790,246L779,237L775,228L773,220L771,205L763,202L756,191L751,189L745,190L731,201L722,208L719,223L711,221L704,206L696,192L687,181L663,179L649,176L636,166L636,173L640,179L642,177L644,183L656,178L658,183L666,187L661,193L657,198L652,203L645,207L632,212L625,215L620,211L619,205L614,196L607,184L602,178L597,170L594,173L593,173L599,186L604,198L614,210L620,217L624,221L636,218L642,217L637,231L620,249L612,257L608,268L610,275L613,289L604,299L598,309L599,316L591,323L588,331L578,341L569,344L556,347L551,344L547,333L541,321L536,305L534,291L538,281L537,274L533,264L525,251L526,240L520,238L510,233L495,237L482,237L470,233L463,225L459,220L454,216L452,209L455,197L453,189L458,182L465,172L474,161L484,151L497,151L515,148L528,147L530,151L532,158L546,163L556,160L566,161L580,164L589,163L597,161L600,154L596,148L582,150L573,140L593,133L615,135L607,127L609,119L597,121L594,127L592,122L582,125L578,133L573,138L568,139L565,141L565,146L559,144L554,138L552,133L543,127L538,124L534,126L545,134L551,139L546,142L544,140L536,135L525,127L509,130L500,139L494,148L483,149L476,145L475,138L474,130L495,129L487,115L505,108L519,101L524,97L527,90L530,94L530,100L545,99L559,97L567,92L568,85L573,82L558,76L566,67L548,80L544,94L531,87L514,78L546,60L578,52L601,58L594,65L603,71L617,65L621,60L633,64L652,61L667,57L689,58L690,50L701,53L701,66L708,58L707,48L715,49L735,45L758,40L781,36L798,38L813,42L815,46L842,45L860,52L884,51L925,53L951,57L972,57ZM248,57L260,61L274,59L262,65L248,73L237,86L255,93L271,99L280,100L285,89L290,77L307,80L319,84L332,95L345,102L329,111L306,117L322,115L332,119L318,129L314,126L303,132L304,135L299,136L295,138L291,142L290,145L288,145L285,154L275,161L276,172L275,180L270,171L262,166L252,167L248,169L234,170L230,178L228,188L234,198L246,198L254,190L257,195L255,199L255,203L254,206L257,206L263,206L267,207L268,211L267,217L269,222L274,226L280,224L289,224L294,219L302,216L300,223L305,218L311,221L321,220L331,224L338,231L347,233L357,238L360,250L377,256L397,263L402,275L392,288L387,308L374,316L365,328L354,342L341,346L342,351L327,360L319,364L319,371L315,381L308,391L303,397L291,393L290,380L295,370L296,353L302,334L305,305L289,291L279,272L275,261L276,255L279,247L284,243L285,234L282,227L277,227L275,228L270,227L268,225L264,223L262,220L258,215L256,213L250,212L239,206L228,205L215,200L207,193L205,187L196,177L188,170L183,162L184,169L188,174L193,183L194,187L188,178L180,173L179,168L172,157L165,154L156,142L155,129L158,117L153,111L141,101L129,91L109,84L89,83L79,81L74,86L60,94L42,99L55,93L61,87L52,87L43,83L43,75L53,72L46,71L43,65L43,62L47,56L69,52L84,54L108,56L131,57L146,55L163,56L180,61L198,60L213,61L233,60L232,55L243,56ZM183,47L199,51L209,51L216,58L189,59L176,55L172,54L173,48ZM260,47L281,49L302,53L320,62L315,66L320,74L316,78L292,70L295,68L292,60L279,56L254,52L260,47ZM310,19L315,23L297,29L288,33L284,37L251,36L256,32L266,27L249,24L263,20L288,19ZM425,18L423,22L456,22L451,27L440,37L443,45L433,48L432,53L430,58L399,67L386,74L371,81L355,69L358,58L348,55L347,52L337,41L306,38L297,32L323,24L353,23L370,20Z";
+  (function(){
+    // [city, lat, lon, works, colour, labelSide, institutions EN, institutions VI]
+    var sites=[
+      ['Hanoi',21.03,105.85,13,'#17b899','up',
+        'National TB Programme · National Lung Hospital · Hanoi Medical University · VinUniversity',
+        'Chương trình Chống lao Quốc gia · Bệnh viện Phổi Trung ương · Đại học Y Hà Nội · VinUniversity'],
+      ['Melbourne',-37.81,144.96,4,'#6f8cff','left',
+        'Monash University - School of Public Health and Preventive Medicine',
+        'Đại học Monash - School of Public Health and Preventive Medicine'],
+      ['Townsville',-19.26,146.82,3,'#6f8cff','right',
+        'James Cook University - Australian Institute of Tropical Health &amp; Medicine',
+        'Đại học James Cook - Australian Institute of Tropical Health &amp; Medicine'],
+      ['Sydney',-33.87,151.21,2,'#6f8cff','left',
+        'The University of Sydney · Woolcock Institute of Medical Research',
+        'Đại học Sydney · Viện Nghiên cứu Y học Woolcock'],
+      ['Jerusalem',31.78,35.22,2,'#e8a23d','right',
+        'Hebrew University-Hadassah School of Public Health · Israel Ministry of Health',
+        'Trường Y tế Công cộng Hebrew University-Hadassah · Bộ Y tế Israel']
+    ];
+    var mx=function(lon){return (lon+180)/360*1000;}, my=function(lat){return (90-lat)/180*500;};
+    var x0=mx(25), x1=mx(175), y0=my(40), y1=my(-46);
+    var VW=x1-x0, VH=y1-y0, k=VW/1000;   // k scales strokes and text to the crop
+    var svg=el('svg',{viewBox:x0+' '+y0+' '+VW+' '+VH});
+    var defs=el('defs',{});
+    defs.innerHTML='<radialGradient id="oc" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#12224f"/><stop offset="100%" stop-color="#0a0f30"/></radialGradient>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect',{x:x0,y:y0,width:VW,height:VH,fill:'url(#oc)'}));
+    for(var gy=-45;gy<=45;gy+=15){svg.appendChild(el('line',{x1:x0,y1:my(gy),x2:x1,y2:my(gy),stroke:'#ffffff','stroke-opacity':0.05,'stroke-width':0.5*k}));}
+    for(var gx=30;gx<=180;gx+=15){svg.appendChild(el('line',{x1:mx(gx),y1:y0,x2:mx(gx),y2:y1,stroke:'#ffffff','stroke-opacity':0.05,'stroke-width':0.5*k}));}
+    svg.appendChild(el('path',{d:WORLD,fill:'#1c2c5c',stroke:'#33477f','stroke-width':0.7*k}));
+
+    var home=sites[0], hx=mx(home[2]), hy=my(home[1]);
+    sites.slice(1).forEach(function(s){
+      var x=mx(s[2]), y=my(s[1]);
+      var qx=(hx+x)/2 + (y-hy)*0.10, qy=(hy+y)/2 - Math.abs(x-hx)*0.10 - 14;
+      svg.appendChild(el('path',{d:'M'+hx+','+hy+'Q'+qx+','+qy+' '+x+','+y,fill:'none',
+        stroke:s[4],'stroke-opacity':0.55,'stroke-width':(0.9+Math.sqrt(s[3])*0.7)*k}));
+    });
+
+    sites.forEach(function(s){
+      var x=mx(s[2]), y=my(s[1]), isHome=(s[0]==='Hanoi');
+      var r=(3.4+Math.sqrt(s[3])*1.9);
+      var g=el('g',{});
+      g.appendChild(el('circle',{cx:x,cy:y,r:r*2.4,fill:s[4],'fill-opacity':0.12}));
+      var c=el('circle',{cx:x,cy:y,r:r,fill:s[4],'fill-opacity':0.95,
+        stroke:isHome?'#ffffff':'#0a0f30','stroke-width':(isHome?2.4:1.4)*k});
+      var ti=el('title',{});
+      ti.textContent=s[0]+' - '+s[3]+(s[3]>1?' works':' work')+' · '+s[6].replace(/&amp;/g,'&');
+      c.appendChild(ti);g.appendChild(c);
+      var side=s[5], tx, ty, anchor;
+      if(side==='up'){ tx=x; ty=y-r-5; anchor='middle'; }
+      else if(side==='left'){ tx=x-r-4; ty=y+2.4; anchor='end'; }
+      else { tx=x+r+4; ty=y+2.4; anchor='start'; }
+      var t=el('text',{x:tx,y:ty,'text-anchor':anchor,fill:'#eef1ff','font-size':7,'font-weight':700,
+        'font-family':"'Segoe UI',Arial,sans-serif"});
+      t.textContent=s[0]+' · '+s[3];
+      g.appendChild(t);
+      svg.appendChild(g);
+    });
+    document.getElementById('worldmap').appendChild(svg);
+
+    var host=document.getElementById('maplegend');
+    sites.forEach(function(s){
+      var d=document.createElement('div'); d.className='mapitem';
+      d.innerHTML='<i style="background:'+s[4]+'"></i>'+
+        '<div><div class="city">'+s[0]+' · '+s[3]+'</div>'+
+        '<div class="inst"><span class="lang-en">'+s[6]+'</span><span class="lang-vi">'+s[7]+'</span></div></div>';
+      host.appendChild(d);
+    });
+  })();
 </script>
 </body>
 </html>
