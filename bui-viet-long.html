@@ -113,6 +113,18 @@
   .lab-link:hover{text-decoration:underline;}
   .vision-goal{background:var(--navy);color:#cfd6ee;border-radius:18px;padding:30px 34px;margin-top:40px;font-size:18px;max-width:900px;}
   .vision-goal b{color:var(--teal);}
+
+  /* DEMO PANEL */
+  .demo{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;
+    background:#0a0f30;border:1px solid rgba(23,184,153,0.35);border-radius:18px;padding:28px 32px;margin-top:26px;}
+  .demo .eb{display:inline-block;color:var(--teal);font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px;}
+  .demo h4{margin:0 0 10px;color:#fff;font-size:23px;font-weight:800;line-height:1.25;}
+  .demo p{margin:0 0 16px;font-size:16.5px;color:#c3c9e4;}
+  .demo .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .demo .tag{font-size:13px;font-weight:700;color:#8fe8d4;background:rgba(23,184,153,0.14);padding:5px 11px;border-radius:20px;}
+  .demo a.cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04231d;
+    font-weight:800;font-size:15.5px;padding:13px 24px;border-radius:26px;text-decoration:none;white-space:nowrap;transition:.2s;}
+  .demo a.cta:hover{transform:translateY(-2px);}
   .subhead{font-size:20px;color:var(--navy);font-weight:800;margin:38px 0 14px;}
 
 
@@ -167,6 +179,7 @@
     .links,.stats{justify-content:center;}
     .cards3,.cards2{grid-template-columns:1fr;}
     .talk{grid-template-columns:1fr;gap:8px;}
+    .demo{grid-template-columns:1fr;gap:20px;padding:24px;}
     #maplegend{grid-template-columns:1fr;}
     .navlinks{display:none;}
     h2.sec-title{font-size:29px;}
@@ -218,6 +231,7 @@
       </div>
       <div class="links">
         <a href="https://scholar.google.com/citations?user=6wWPwMYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://longbv-dt-cosmos.hf.space/" target="_blank" rel="noopener">DT-COSMOS <span class="lang-en">demo</span><span class="lang-vi">demo</span> ↗</a>
         <a class="ghost" href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
         <a class="ghost" href="#research"><span class="lang-en">Research directions</span><span class="lang-vi">Hướng nghiên cứu</span></a>
         <a class="ghost" href="cosmos-lab-intro.html">COSMOS Lab</a>
@@ -289,6 +303,24 @@
         <p><span class="lang-en">Commercial business models for an AI veterinary platform connecting farmers to digital vet services - subscriptions, partnerships and supply-chain integration.</span><span class="lang-vi">Mô hình kinh doanh cho nền tảng thú y AI kết nối nông dân với dịch vụ thú y số - thuê bao, đối tác và tích hợp chuỗi cung ứng.</span></p>
         <div class="tags"><span class="tag">AI platform</span><span class="tag">Business model</span></div>
       </div>
+    </div>
+
+    <div class="demo">
+      <div>
+        <span class="eb"><span class="lang-en">Live demo</span><span class="lang-vi">Bản demo</span></span>
+        <h4>DT-COSMOS - <span class="lang-en">digital twin agent simulator &amp; environment</span><span class="lang-vi">môi trường mô phỏng tác tử cho digital twin</span></h4>
+        <p>
+          <span class="lang-en">The lab's running simulation platform, coupling <b>GAMA</b> agent-based models to a FastAPI backend: grid-based predator-prey models; pedestrian movement and SIR spread over real OpenStreetMap street networks; outbreak detection and R(t) estimation from COVID data; real-time dengue simulation for Ho Chi Minh City with climate data, hotspot alerts and Bayesian calibration; EV-solar charging on the VinUniversity campus; and SAVANT, a value-chain twin for anchovy fish sauce.</span>
+          <span class="lang-vi">Nền tảng mô phỏng đang chạy của lab, ghép mô hình tác tử <b>GAMA</b> với backend FastAPI: mô hình thú-mồi trên lưới; di chuyển của người đi bộ và lan truyền SIR trên mạng đường thực từ OpenStreetMap; phát hiện ổ dịch và ước lượng R(t) từ dữ liệu COVID; mô phỏng sốt xuất huyết thời gian thực cho TP. Hồ Chí Minh với dữ liệu khí hậu, cảnh báo điểm nóng và hiệu chỉnh Bayes; sạc xe điện bằng năng lượng mặt trời tại khuôn viên VinUniversity; và SAVANT - digital twin chuỗi giá trị nước mắm cá cơm.</span>
+        </p>
+        <div class="tags">
+          <span class="tag">GAMA</span><span class="tag">FastAPI</span><span class="tag">GIS / SIR</span>
+          <span class="tag">Dengue</span><span class="tag">EV-Solar</span><span class="tag">SAVANT</span>
+        </div>
+      </div>
+      <a class="cta" href="https://longbv-dt-cosmos.hf.space/" target="_blank" rel="noopener">
+        <span class="lang-en">Open the demo</span><span class="lang-vi">Mở bản demo</span> ↗
+      </a>
     </div>
 
     <div class="vision-goal">

@@ -261,6 +261,30 @@
   .spirit-img{display:flex;justify-content:center;padding:20px;}
   .spirit-img img{max-width:100%;height:auto;max-height:360px;border-radius:12px;}
 
+  /* LIVE DEMO */
+  .demo-panel{
+    display:grid;grid-template-columns:1fr auto;gap:34px;align-items:center;
+    background:var(--navy);border-radius:20px;padding:34px 38px;color:#d3dae6;
+  }
+  .demo-panel .eb{
+    display:inline-block;color:#5fd7bd;font-weight:700;font-size:12px;
+    letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;
+  }
+  .demo-panel h3{margin:0 0 12px;color:#fff;font-size:25px;font-weight:800;line-height:1.25;}
+  .demo-panel p{margin:0 0 18px;font-size:16.5px;line-height:1.7;color:#c2cbda;}
+  .demo-panel p b{color:#5fd7bd;}
+  .demo-panel .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .demo-panel .tags span{
+    font-size:12.5px;font-weight:700;color:#8fe8d4;
+    background:rgba(14,168,140,0.18);padding:5px 11px;border-radius:20px;
+  }
+  .demo-panel a.cta{
+    display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;
+    font-weight:800;font-size:15.5px;padding:14px 26px;border-radius:28px;
+    text-decoration:none;white-space:nowrap;transition:transform .2s, background .2s;
+  }
+  .demo-panel a.cta:hover{transform:translateY(-2px);background:var(--teal-dark);}
+
   /* FOOTER */
   footer{background:var(--soft);color:var(--muted);padding:44px 0 30px;border-top:1px solid var(--line);}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
@@ -274,6 +298,7 @@
     .threads{grid-template-columns:1fr;}
     .connect-grid{grid-template-columns:1fr;}
     .spirit{grid-template-columns:1fr;}
+    .demo-panel{grid-template-columns:1fr;gap:22px;padding:28px 24px;}
     .spirit-text{padding:34px 24px 10px;}
     .hero h1{font-size:38px;}
     h2.sec-title{font-size:30px;}
@@ -291,6 +316,7 @@
     <div class="navlinks">
       <a href="#objective"><span class="lang-en">Objective</span><span class="lang-vi">Mục tiêu</span></a>
       <a href="#directions"><span class="lang-en">Research Directions</span><span class="lang-vi">Hướng nghiên cứu</span></a>
+      <a href="#demo"><span class="lang-en">Demo</span><span class="lang-vi">Demo</span></a>
       <a href="#groups"><span class="lang-en">Research Groups</span><span class="lang-vi">Nhóm nghiên cứu</span></a>
       <a href="#people"><span class="lang-en">People</span><span class="lang-vi">Nhân sự</span></a>
       <a href="#connect"><span class="lang-en">Connect</span><span class="lang-vi">Kết nối</span></a>
@@ -419,6 +445,37 @@
         <span class="tag">Nhà máy thông minh</span>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="lang-en">
+      <div class="kicker">Live Demo</div>
+      <h2 class="sec-title">COSMOS: Try the Platform</h2>
+      <p class="sec-desc">The research directions above are not only on paper - they run on a shared simulation platform you can open in the browser.</p>
+    </div>
+    <div class="lang-vi">
+      <div class="kicker">Bản demo</div>
+      <h2 class="sec-title">COSMOS: Dùng thử nền tảng</h2>
+      <p class="sec-desc">Các hướng nghiên cứu ở trên không chỉ nằm trên giấy - chúng chạy trên một nền tảng mô phỏng dùng chung, mở được ngay trên trình duyệt.</p>
+    </div>
+
+    <div class="demo-panel">
+      <div>
+        <span class="eb"><span class="lang-en">Live demo</span><span class="lang-vi">Bản demo</span></span>
+        <h3>DT-COSMOS - <span class="lang-en">digital twin agent simulator &amp; environment</span><span class="lang-vi">môi trường mô phỏng tác tử cho digital twin</span></h3>
+        <p class="lang-en">The lab's running simulation platform, coupling <b>GAMA</b> agent-based models to a FastAPI backend: grid-based predator-prey models; pedestrian movement and SIR spread over real OpenStreetMap street networks; outbreak detection and R(t) estimation from COVID data; real-time dengue simulation for Ho Chi Minh City with climate data, hotspot alerts and Bayesian calibration; EV-solar charging on the VinUniversity campus; and SAVANT, a value-chain twin for anchovy fish sauce.</p>
+        <p class="lang-vi">Nền tảng mô phỏng đang chạy của lab, ghép mô hình tác tử <b>GAMA</b> với backend FastAPI: mô hình thú-mồi trên lưới; di chuyển của người đi bộ và lan truyền SIR trên mạng đường thực từ OpenStreetMap; phát hiện ổ dịch và ước lượng R(t) từ dữ liệu COVID; mô phỏng sốt xuất huyết thời gian thực cho TP. Hồ Chí Minh với dữ liệu khí hậu, cảnh báo điểm nóng và hiệu chỉnh Bayes; sạc xe điện bằng năng lượng mặt trời tại khuôn viên VinUniversity; và SAVANT - digital twin chuỗi giá trị nước mắm cá cơm.</p>
+        <div class="tags">
+          <span>GAMA</span><span>FastAPI</span><span>GIS / SIR</span>
+          <span>Dengue</span><span>EV-Solar</span><span>SAVANT</span>
+        </div>
+      </div>
+      <a class="cta" href="https://longbv-dt-cosmos.hf.space/" target="_blank" rel="noopener">
+        <span class="lang-en">Open the demo</span><span class="lang-vi">Mở bản demo</span> ↗
+      </a>
     </div>
   </div>
 </section>
