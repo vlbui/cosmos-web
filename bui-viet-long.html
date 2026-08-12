@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Bùi Việt Long - COSMOS Lab, VinUniversity</title>
+<style>
+  :root{
+    --navy:#10225c;
+    --navy-2:#1b2e70;
+    --teal:#17b899;
+    --teal-dark:#0e9d81;
+    --amber:#e8a23d;
+    --ink:#182036;
+    --muted:#556074;
+    --paper:#f4f7fb;
+    --card:#ffffff;
+    --line:#e3e8f1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Calibri, Arial, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:18px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  body.lang-en .lang-vi{display:none !important;}
+  body.lang-vi .lang-en{display:none !important;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,64,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px;}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:.3px;flex:none;text-decoration:none;}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--teal);display:inline-block;}
+  .navlinks{display:flex;gap:24px;flex:1;justify-content:center;}
+  .navlinks a{color:#c9cfe8;text-decoration:none;font-size:15.5px;font-weight:600;transition:color .2s;white-space:nowrap;}
+  .navlinks a:hover{color:#fff;}
+  .lang-switch{display:flex;gap:4px;background:rgba(255,255,255,0.08);padding:4px;border-radius:20px;flex:none;}
+  .lang-switch button{border:none;background:transparent;color:#c9cfe8;font-weight:800;font-size:12.5px;padding:6px 14px;border-radius:16px;cursor:pointer;transition:.2s;font-family:inherit;}
+  .lang-switch button.active{background:var(--teal);color:#04231d;}
+
+  /* HERO */
+  .hero{position:relative;background:#0a0f30;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(1200px 500px at 80% -10%, rgba(27,200,167,0.22), transparent 60%),
+               radial-gradient(900px 500px at 0% 120%, rgba(27,46,112,0.65), transparent 60%);
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center;padding:72px 28px 66px;}
+  .portrait{
+    width:250px;height:300px;border-radius:20px;object-fit:cover;object-position:center 22%;
+    border:4px solid rgba(27,200,167,0.55);box-shadow:0 22px 50px rgba(0,0,0,0.45);
+    background:#1b2e70;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;
+    background:rgba(27,200,167,0.12);border:1px solid rgba(27,200,167,0.35);
+    padding:7px 14px;border-radius:30px;margin-bottom:20px;
+  }
+  .hero h1{color:#fff;font-size:46px;line-height:1.14;margin:0 0 8px;font-weight:800;letter-spacing:.2px;}
+  .hero .role{color:#cfd4ea;font-size:20px;margin:0 0 18px;font-weight:600;}
+  .hero .role b{color:var(--teal);}
+  .hero p.lead{color:#c3c9e4;font-size:18px;max-width:620px;margin:0 0 24px;}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
+  .stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:12px 18px;}
+  .stat .n{color:#fff;font-size:24px;font-weight:800;line-height:1;}
+  .stat .l{color:#9aa3c9;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;margin-top:6px;}
+  .links{display:flex;gap:10px;flex-wrap:wrap;}
+  .links a{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14.5px;font-weight:700;
+    color:#04231d;background:var(--teal);padding:9px 16px;border-radius:24px;transition:.2s;
+  }
+  .links a.ghost{background:rgba(255,255,255,0.08);color:#dfe4f7;border:1px solid rgba(255,255,255,0.18);}
+  .links a:hover{transform:translateY(-2px);}
+
+  /* SECTIONS */
+  section{padding:76px 0;}
+  section.alt{background:#fff;}
+  .kicker{color:var(--teal-dark);font-weight:700;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px;}
+  h2.sec-title{font-size:36px;margin:0 0 14px;color:var(--navy);font-weight:800;max-width:760px;line-height:1.2;}
+  p.sec-desc{color:var(--muted);font-size:18px;max-width:760px;margin:0 0 42px;}
+
+  .bio p{font-size:19px;color:#37414f;max-width:860px;margin:0 0 18px;}
+  .bio b{color:var(--navy);}
+
+  /* RESEARCH CARDS */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:transform .2s, box-shadow .2s;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(11,18,64,0.08);}
+  .card .num{width:44px;height:44px;border-radius:11px;background:var(--navy);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin-bottom:18px;}
+  .card h3{font-size:21px;margin:0 0 12px;color:var(--navy);font-weight:800;line-height:1.3;}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:16.5px;}
+  .card .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .card .tag{font-size:13px;font-weight:700;color:var(--teal-dark);background:rgba(23,184,153,0.1);padding:5px 11px;border-radius:20px;}
+
+  /* VISION */
+  .vision-text p{font-size:19px;color:#37414f;max-width:900px;margin:0 0 18px;}
+  .vision-text b{color:var(--navy);}
+  .lab-link{display:inline-block;margin-top:18px;font-weight:700;color:var(--teal-dark);text-decoration:none;font-size:16px;}
+  .lab-link:hover{text-decoration:underline;}
+  .vision-goal{background:var(--navy);color:#cfd6ee;border-radius:18px;padding:30px 34px;margin-top:40px;font-size:18px;max-width:900px;}
+  .vision-goal b{color:var(--teal);}
+  .subhead{font-size:20px;color:var(--navy);font-weight:800;margin:38px 0 14px;}
+
+  /* TIMELINE */
+  .tl{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);}
+  .tl:last-child{border-bottom:none;}
+  .tl .when{font-weight:800;color:var(--teal-dark);font-size:15.5px;letter-spacing:.3px;}
+  .tl .where{color:var(--muted);font-size:14.5px;font-weight:600;margin-top:3px;}
+  .tl h4{margin:0 0 4px;font-size:19.5px;color:var(--navy);font-weight:800;line-height:1.35;}
+  .tl .org{color:var(--muted);font-size:16px;margin:0 0 8px;font-style:italic;}
+  .tl ul{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:16.5px;}
+  .tl ul li{margin-bottom:5px;}
+  .tl .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .tl .tag{font-size:13px;font-weight:700;color:var(--teal-dark);background:rgba(23,184,153,0.1);padding:5px 11px;border-radius:20px;}
+
+  /* PUBLICATIONS */
+  .pubfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  .pubfilter button{border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:22px;cursor:pointer;transition:.15s;}
+  .pubfilter button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .pub{display:grid;grid-template-columns:66px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .pub .yr{font-weight:800;color:var(--teal-dark);font-size:17px;}
+  .pub h4{margin:0 0 6px;font-size:18.5px;color:var(--navy);font-weight:700;line-height:1.4;}
+  .pub .meta{color:var(--muted);font-size:15px;margin:0 0 8px;}
+  .pub .venue{font-style:italic;}
+  .pub .pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 10px;border-radius:14px;}
+  .pub .doi{margin-left:10px;font-size:13.5px;font-weight:700;color:var(--teal-dark);text-decoration:none;}
+  .pub .doi:hover{text-decoration:underline;}
+  .pub .cites{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:700;color:var(--muted);background:#eef1f7;padding:3px 10px;border-radius:14px;}
+  .pill.idm{background:rgba(23,184,153,0.14);color:var(--teal-dark);}
+  .pill.spa{background:rgba(27,46,112,0.12);color:var(--navy-2);}
+  .pill.dh{background:rgba(232,162,61,0.16);color:#a9701a;}
+
+  /* TALKS */
+  .talk{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .talk:last-child{border-bottom:none;}
+  .talk .dt{font-weight:800;color:var(--teal-dark);font-size:15px;}
+  .talk h4{margin:0 0 4px;font-size:17.5px;color:var(--navy);font-weight:700;line-height:1.4;}
+  .talk p{margin:0;color:var(--muted);font-size:15.5px;}
+
+  /* NETWORK */
+  .netcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(16,34,92,0.06);}
+  #coauthorNet{height:560px;width:100%;border-radius:12px;background:#0a0f30;}
+  #worldmap{width:100%;border-radius:12px;background:#0a0f30;overflow:hidden;}
+  #worldmap svg{display:block;width:100%;height:auto;}
+  #skillbars{padding:10px 6px 4px;}
+  .bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:14.5px;}
+  .bar-row .nm{width:250px;text-align:right;color:#37414f;font-weight:600;flex:none;line-height:1.25;}
+  .bar-row .track{flex:1;background:#eef1f7;border-radius:6px;height:22px;overflow:hidden;}
+  .bar-row .fill{height:100%;border-radius:6px;transition:width .8s ease;}
+  .bar-row .val{width:66px;color:var(--muted);font-weight:800;flex:none;font-size:13px;}
+  .netcard.light{background:#fff;}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin:16px 6px 4px;}
+  .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:600;}
+  .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;}
+
+  /* REFEREES */
+  .ref{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:22px 24px;}
+  .ref h4{margin:0 0 4px;font-size:18.5px;color:var(--navy);font-weight:800;}
+  .ref p{margin:0 0 6px;color:var(--muted);font-size:16px;}
+  .ref a{color:var(--teal-dark);font-weight:700;text-decoration:none;font-size:15.5px;}
+  .ref a:hover{text-decoration:underline;}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#c9cfe8;padding:52px 0 40px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;}
+  footer a{color:var(--teal);text-decoration:none;font-weight:600;}
+  footer .small{font-size:14px;color:#8a93bd;max-width:560px;}
+
+  @media(max-width:820px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:26px;padding-top:48px;}
+    .hero h1{font-size:36px;}
+    .links,.stats{justify-content:center;}
+    .cards3,.cards2{grid-template-columns:1fr;}
+    .tl,.talk{grid-template-columns:1fr;gap:8px;}
+    .bar-row .nm{width:130px;}
+    .navlinks{display:none;}
+    h2.sec-title{font-size:29px;}
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="cosmos-lab-intro.html"><span class="dot"></span>COSMOS&nbsp;·&nbsp;People</a>
+    <div class="navlinks">
+      <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
+      <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
+      <a href="#experience"><span class="lang-en">Experience</span><span class="lang-vi">Kinh nghiệm</span></a>
+      <a href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
+      <a href="#network"><span class="lang-en">Network</span><span class="lang-vi">Mạng lưới</span></a>
+      <a href="cosmos-lab-intro.html"><span class="lang-en">COSMOS Lab</span><span class="lang-vi">COSMOS Lab</span></a>
+    </div>
+    <div class="lang-switch">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="vi">VI</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <img class="portrait" alt="Bùi Việt Long"
+         src="bui-viet-long.jpg"
+         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%231b2e70%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%2317b899%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3EBVL%3C/text%3E%3C/svg%3E';">
+    <div>
+      <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory · VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory · VinUniversity</span></span>
+      <h1>Bùi Việt Long</h1>
+      <p class="role">
+        <span class="lang-en"><b>Postgraduate Researcher</b>, COSMOS Lab, VinUniversity · <b>Researcher</b>, Hanoi Medical University</span>
+        <span class="lang-vi"><b>Nghiên cứu viên sau đại học</b>, COSMOS Lab, VinUniversity · <b>Nghiên cứu viên</b>, Đại học Y Hà Nội</span>
+      </p>
+      <p class="lead">
+        <span class="lang-en">Public-health scientist and infectious-disease modeller working at the intersection of mathematical modelling, spatial epidemiology and digital health - building the evidence base for strategic tuberculosis control and digital-twin surveillance in Vietnam.</span>
+        <span class="lang-vi">Nhà khoa học y tế công cộng và mô hình hóa bệnh truyền nhiễm, làm việc ở giao điểm của mô hình toán học, dịch tễ học không gian và y tế số - xây dựng bằng chứng cho kiểm soát lao chiến lược và giám sát bằng digital twin tại Việt Nam.</span>
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n">13</div><div class="l"><span class="lang-en">Indexed works</span><span class="lang-vi">Công trình</span></div></div>
+        <div class="stat"><div class="n">113</div><div class="l"><span class="lang-en">Citations</span><span class="lang-vi">Trích dẫn</span></div></div>
+        <div class="stat"><div class="n">5</div><div class="l"><span class="lang-en">h-index</span><span class="lang-vi">Chỉ số h</span></div></div>
+        <div class="stat"><div class="n">4</div><div class="l"><span class="lang-en">i10-index</span><span class="lang-vi">Chỉ số i10</span></div></div>
+        <div class="stat"><div class="n">15+</div><div class="l"><span class="lang-en">Years in public health</span><span class="lang-vi">Năm trong YTCC</span></div></div>
+      </div>
+      <div class="links">
+        <a href="https://scholar.google.com/citations?user=6wWPwMYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="ghost" href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
+        <a class="ghost" href="#research"><span class="lang-en">Research directions</span><span class="lang-vi">Hướng nghiên cứu</span></a>
+        <a class="ghost" href="#experience"><span class="lang-en">Experience</span><span class="lang-vi">Kinh nghiệm</span></a>
+        <a class="ghost" href="cosmos-lab-intro.html">COSMOS Lab</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap bio">
+    <div class="kicker"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></div>
+    <h2 class="sec-title"><span class="lang-en">Digital transformation as an instrument of public health</span><span class="lang-vi">Chuyển đổi số như một công cụ của y tế công cộng</span></h2>
+    <p>
+      <span class="lang-en">Bui Viet Long is a postgraduate researcher at the <b>COSMOS Research Laboratory</b>, VinUniversity, and a researcher at <b>Hanoi Medical University</b>, where he is developing a Digital Health curriculum. He completed his PhD at the School of Public Health and Preventive Medicine, <b>Monash University</b> (Melbourne), with a thesis on strategic tuberculosis control in Vietnam through mathematical modelling.</span>
+      <span class="lang-vi">Bùi Việt Long là nghiên cứu viên sau đại học tại <b>COSMOS Research Laboratory</b>, VinUniversity, đồng thời là nghiên cứu viên tại <b>Đại học Y Hà Nội</b>, nơi anh đang phát triển chương trình đào tạo Y tế số. Anh hoàn thành chương trình Tiến sĩ tại School of Public Health and Preventive Medicine, <b>Đại học Monash</b> (Melbourne), với luận án về kiểm soát lao chiến lược tại Việt Nam bằng phương pháp mô hình toán học.</span>
+    </p>
+    <p>
+      <span class="lang-en">His core interest is in leveraging digital transformation - including artificial intelligence, data analytics, cloud computing and <b>digital-twin frameworks</b> - to drive innovation and address complex challenges across industries and public services. He is driven by the potential of digital transformation to streamline processes, generate actionable insights, strengthen evidence-based decision-making, and accelerate progress toward the <b>Sustainable Development Goals</b>, with a strong focus on modernizing systems and improving outcomes at scale.</span>
+      <span class="lang-vi">Mối quan tâm cốt lõi của anh là khai thác chuyển đổi số - bao gồm trí tuệ nhân tạo, phân tích dữ liệu, điện toán đám mây và <b>khung digital twin</b> - để thúc đẩy đổi mới và giải quyết các thách thức phức hợp trong nhiều ngành và dịch vụ công. Anh tin vào tiềm năng của chuyển đổi số trong việc tinh gọn quy trình, tạo ra hiểu biết có thể hành động, củng cố ra quyết định dựa trên bằng chứng và đẩy nhanh tiến độ hướng tới các <b>Mục tiêu Phát triển Bền vững</b>, với trọng tâm là hiện đại hóa hệ thống và cải thiện kết quả ở quy mô lớn.</span>
+    </p>
+    <p>
+      <span class="lang-en">Before returning to research he spent more than a decade in Vietnam's health and innovation system: managing national hospital information systems at the <b>Ministry of Health</b>, leading monitoring and evaluation for Global Fund-supported tuberculosis programmes, and running environmental innovation projects at the <b>Vietnam Climate Innovation Center</b>. That trajectory - from national data systems, to programme evaluation, to mathematical modelling - shapes how he works: models are built to be used by the programmes that need them.</span>
+      <span class="lang-vi">Trước khi quay lại nghiên cứu, anh có hơn một thập kỷ làm việc trong hệ thống y tế và đổi mới sáng tạo của Việt Nam: quản lý hệ thống thông tin bệnh viện quốc gia tại <b>Bộ Y tế</b>, phụ trách theo dõi - đánh giá cho các chương trình chống lao do Quỹ Toàn cầu tài trợ, và điều hành các dự án đổi mới môi trường tại <b>Trung tâm Đổi mới sáng tạo ứng phó với biến đổi khí hậu Việt Nam</b>. Hành trình đó - từ hệ thống dữ liệu quốc gia, tới đánh giá chương trình, rồi mô hình toán học - định hình cách anh làm việc: mô hình được xây dựng để chương trình thực sự sử dụng được.</span>
+    </p>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Research Directions</span><span class="lang-vi">Hướng nghiên cứu</span></div>
+    <h2 class="sec-title"><span class="lang-en">Three connected research pillars</span><span class="lang-vi">Ba trụ cột nghiên cứu liên kết</span></h2>
+    <p class="sec-desc"><span class="lang-en">From transmission models and spatial statistics to deployable digital-health systems.</span><span class="lang-vi">Từ mô hình lan truyền và thống kê không gian tới hệ thống y tế số triển khai được.</span></p>
+    <div class="cards3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3><span class="lang-en">Infectious Disease Modelling</span><span class="lang-vi">Mô hình bệnh truyền nhiễm</span></h3>
+        <p><span class="lang-en">Compartmental and agent-based models of <i>Mycobacterium tuberculosis</i> transmission, calibrated with Bayesian inference and MCMC, used to evaluate control strategies and quantify service disruption.</span><span class="lang-vi">Mô hình khoang và mô hình tác tử cho lan truyền <i>Mycobacterium tuberculosis</i>, hiệu chỉnh bằng suy luận Bayes và MCMC, dùng để đánh giá chiến lược kiểm soát và định lượng gián đoạn dịch vụ.</span></p>
+        <div class="tags"><span class="tag">Compartmental models</span><span class="tag">Agent-based</span><span class="tag">Bayesian / MCMC</span></div>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3><span class="lang-en">Spatial Epidemiology &amp; Geostatistics</span><span class="lang-vi">Dịch tễ học không gian &amp; Địa thống kê</span></h3>
+        <p><span class="lang-en">Bayesian spatio-temporal modelling and geographically weighted regression at local-area resolution, mapping disease burden, access to care and small-area risk.</span><span class="lang-vi">Mô hình Bayes không gian - thời gian và hồi quy trọng số địa lý ở độ phân giải cấp huyện/xã, lập bản đồ gánh nặng bệnh tật, khả năng tiếp cận dịch vụ và nguy cơ theo vùng nhỏ.</span></p>
+        <div class="tags"><span class="tag">Bayesian spatio-temporal</span><span class="tag">GWR</span><span class="tag">QGIS</span></div>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3><span class="lang-en">Digital Health &amp; Digital Twins</span><span class="lang-vi">Y tế số &amp; Digital Twin</span></h3>
+        <p><span class="lang-en">Interoperable health data (FHIR, HL7), big-data surveillance, and LLM-assisted digital twins for infectious-disease surveillance and decision support.</span><span class="lang-vi">Dữ liệu y tế liên thông (FHIR, HL7), giám sát dựa trên dữ liệu lớn, và digital twin hỗ trợ bằng mô hình ngôn ngữ lớn cho giám sát bệnh truyền nhiễm và hỗ trợ quyết định.</span></p>
+        <div class="tags"><span class="tag">FHIR / HL7</span><span class="tag">LLM-assisted</span><span class="tag">Surveillance</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Current work at COSMOS Lab</span><span class="lang-vi">Công việc hiện tại tại COSMOS Lab</span></h3>
+    <div class="cards3">
+      <div class="card">
+        <div class="num">A</div>
+        <h3><span class="lang-en">TB modelling framework</span><span class="lang-vi">Khung mô hình bệnh lao</span></h3>
+        <p><span class="lang-en">A modelling framework for strategic TB prevention and care in Vietnam, linking transmission dynamics to programme-level decisions.</span><span class="lang-vi">Khung mô hình cho dự phòng và chăm sóc lao chiến lược tại Việt Nam, nối động lực lan truyền với các quyết định ở cấp chương trình.</span></p>
+        <div class="tags"><span class="tag">Proposal in development</span></div>
+      </div>
+      <div class="card">
+        <div class="num">B</div>
+        <h3><span class="lang-en">LLM-assisted digital twin</span><span class="lang-vi">Digital twin hỗ trợ bằng LLM</span></h3>
+        <p><span class="lang-en">A digital twin for infectious-disease surveillance in which large language models help ingest, reconcile and interpret heterogeneous data streams.</span><span class="lang-vi">Digital twin cho giám sát bệnh truyền nhiễm, trong đó mô hình ngôn ngữ lớn hỗ trợ thu nhận, đối chiếu và diễn giải các luồng dữ liệu không đồng nhất.</span></p>
+        <div class="tags"><span class="tag">Proposal in development</span></div>
+      </div>
+      <div class="card">
+        <div class="num">C</div>
+        <h3>Farm2Vet</h3>
+        <p><span class="lang-en">Commercial business models for an AI veterinary platform connecting farmers to digital vet services - subscriptions, partnerships and supply-chain integration.</span><span class="lang-vi">Mô hình kinh doanh cho nền tảng thú y AI kết nối nông dân với dịch vụ thú y số - thuê bao, đối tác và tích hợp chuỗi cung ứng.</span></p>
+        <div class="tags"><span class="tag">AI platform</span><span class="tag">Business model</span></div>
+      </div>
+    </div>
+
+    <div class="vision-goal">
+      <span class="lang-en">The connecting thread is a single conviction: that <b>continuous data, credible models and usable decision support</b> belong in the same system. Each pillar contributes one part - the model that explains, the map that localizes, and the platform that delivers - toward evidence-based public health at national scale.</span>
+      <span class="lang-vi">Sợi dây kết nối là một niềm tin duy nhất: <b>dữ liệu liên tục, mô hình đáng tin cậy và hỗ trợ quyết định dùng được</b> phải nằm trong cùng một hệ thống. Mỗi trụ cột đóng góp một phần - mô hình để giải thích, bản đồ để định vị, nền tảng để chuyển giao - hướng tới y tế công cộng dựa trên bằng chứng ở quy mô quốc gia.</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Education &amp; Career</span><span class="lang-vi">Học vấn &amp; Sự nghiệp</span></div>
+    <h2 class="sec-title"><span class="lang-en">From national health data systems to mathematical modelling</span><span class="lang-vi">Từ hệ thống dữ liệu y tế quốc gia tới mô hình toán học</span></h2>
+    <p class="sec-desc"><span class="lang-en">Sixteen years across the Ministry of Health, international TB programmes, climate innovation, and academic research in three countries.</span><span class="lang-vi">Mười sáu năm trải qua Bộ Y tế, các chương trình chống lao quốc tế, đổi mới sáng tạo khí hậu và nghiên cứu học thuật tại ba quốc gia.</span></p>
+
+    <h3 class="subhead"><span class="lang-en">Academic qualifications</span><span class="lang-vi">Học vấn</span></h3>
+    <div class="tline">
+      <div class="tl">
+        <div>
+          <div class="when">05/2022 - 04/2026</div>
+          <div class="where">Melbourne, Australia</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Doctor of Philosophy</span><span class="lang-vi">Tiến sĩ</span></h4>
+          <p class="org">School of Public Health and Preventive Medicine, Monash University</p>
+          <ul>
+            <li><span class="lang-en"><b>Thesis:</b> Strategic tuberculosis control in Vietnam: a mathematical modelling approach.</span><span class="lang-vi"><b>Luận án:</b> Kiểm soát lao chiến lược tại Việt Nam: tiếp cận mô hình toán học.</span></li>
+            <li><span class="lang-en"><b>Supervisors:</b> A/Prof James Trauer, Dr. Romain Ragonnet, Prof. Greg Fox.</span><span class="lang-vi"><b>Người hướng dẫn:</b> PGS. James Trauer, TS. Romain Ragonnet, GS. Greg Fox.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">2016 - 2017</div>
+          <div class="where">Jerusalem, Israel</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Master of Public Health</span><span class="lang-vi">Thạc sĩ Y tế công cộng</span></h4>
+          <p class="org">Hebrew University - Hadassah School of Public Health</p>
+          <ul>
+            <li><span class="lang-en"><b>Thesis:</b> Epidemiology and geographical distribution of tuberculosis in Nam Dinh Province, Viet Nam (2012-2015).</span><span class="lang-vi"><b>Luận văn:</b> Dịch tễ học và phân bố địa lý của bệnh lao tại tỉnh Nam Định, Việt Nam (2012-2015).</span></li>
+            <li><span class="lang-en"><b>GPA:</b> 87.4/100 - ranked 3rd of 21 students.</span><span class="lang-vi"><b>Điểm trung bình:</b> 87,4/100 - xếp thứ 3 trong 21 học viên.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">2005 - 2009</div>
+          <div class="where">Hanoi, Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Bachelor of Public Health</span><span class="lang-vi">Cử nhân Y tế công cộng</span></h4>
+          <p class="org">Hanoi School of Public Health</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Work experience</span><span class="lang-vi">Kinh nghiệm công tác</span></h3>
+    <div class="tline">
+      <div class="tl">
+        <div>
+          <div class="when">Jan 2026 - <span class="lang-en">current</span><span class="lang-vi">nay</span></div>
+          <div class="where">Hanoi, Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Researcher</span><span class="lang-vi">Nghiên cứu viên</span></h4>
+          <p class="org"><span class="lang-en">Hanoi Medical University</span><span class="lang-vi">Đại học Y Hà Nội</span></p>
+          <ul>
+            <li><span class="lang-en">Developing the Digital Health curriculum.</span><span class="lang-vi">Phát triển chương trình đào tạo Y tế số.</span></li>
+          </ul>
+          <div class="tags"><span class="tag">Digital health education</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">Oct 2025 - <span class="lang-en">current</span><span class="lang-vi">nay</span></div>
+          <div class="where">Hanoi, Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Postgraduate Researcher</span><span class="lang-vi">Nghiên cứu viên sau đại học</span></h4>
+          <p class="org">VinUniversity - COSMOS Research Laboratory</p>
+          <ul>
+            <li><span class="lang-en">Developing a proposal on a TB modelling framework for strategic TB prevention and care in Vietnam.</span><span class="lang-vi">Xây dựng đề xuất về khung mô hình bệnh lao cho dự phòng và chăm sóc lao chiến lược tại Việt Nam.</span></li>
+            <li><span class="lang-en">Developing a proposal on LLM-assisted digital twins for infectious-disease surveillance.</span><span class="lang-vi">Xây dựng đề xuất về digital twin hỗ trợ bằng LLM cho giám sát bệnh truyền nhiễm.</span></li>
+            <li><span class="lang-en">Designing commercial business models for Farm2Vet, an AI veterinary platform connecting farmers to digital vet services - exploring revenue strategies through subscriptions, partnerships and supply-chain integration.</span><span class="lang-vi">Thiết kế mô hình kinh doanh cho Farm2Vet, nền tảng thú y AI kết nối nông dân với dịch vụ thú y số - khai thác chiến lược doanh thu qua thuê bao, đối tác và tích hợp chuỗi cung ứng.</span></li>
+          </ul>
+          <div class="tags"><span class="tag">TB modelling</span><span class="tag">Digital twin</span><span class="tag">Farm2Vet</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">Jun 2020 - Apr 2022</div>
+          <div class="where">Hanoi, Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Project Manager</span><span class="lang-vi">Quản lý dự án</span></h4>
+          <p class="org"><span class="lang-en">Vietnam Climate Innovation Center, Ministry of Science &amp; Technology</span><span class="lang-vi">Trung tâm Đổi mới sáng tạo ứng phó với biến đổi khí hậu Việt Nam, Bộ Khoa học &amp; Công nghệ</span></p>
+          <ul>
+            <li><span class="lang-en">Supported 6 environmental innovation initiatives aimed at greenhouse-gas emission reduction and sustainability.</span><span class="lang-vi">Hỗ trợ 6 sáng kiến đổi mới môi trường hướng tới giảm phát thải khí nhà kính và phát triển bền vững.</span></li>
+            <li><span class="lang-en">Developed and maintained strategic partnerships among government agencies (Ministry of Agriculture, National Innovation Center), experts and entrepreneurs.</span><span class="lang-vi">Xây dựng và duy trì quan hệ đối tác chiến lược giữa các cơ quan nhà nước (Bộ Nông nghiệp, Trung tâm Đổi mới sáng tạo Quốc gia), chuyên gia và doanh nhân.</span></li>
+            <li><span class="lang-en">Facilitated collaborations and identified opportunities for commercialization and innovation.</span><span class="lang-vi">Thúc đẩy hợp tác và xác định cơ hội thương mại hóa, đổi mới sáng tạo.</span></li>
+          </ul>
+          <div class="tags"><span class="tag">Climate innovation</span><span class="tag">Partnerships</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">Oct 2011 - Aug 2021</div>
+          <div class="where">Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Monitoring &amp; Evaluation Officer</span><span class="lang-vi">Cán bộ Theo dõi &amp; Đánh giá</span></h4>
+          <p class="org"><span class="lang-en">Center for Community Health Support, Vietnam Union for Science &amp; Technology Associations</span><span class="lang-vi">Trung tâm Hỗ trợ Sức khỏe Cộng đồng, Liên hiệp các Hội Khoa học &amp; Kỹ thuật Việt Nam</span></p>
+          <ul>
+            <li><span class="lang-en">Led monitoring and evaluation for Global Fund-supported TB programmes across multiple provinces.</span><span class="lang-vi">Phụ trách theo dõi - đánh giá cho các chương trình chống lao do Quỹ Toàn cầu tài trợ tại nhiều tỉnh.</span></li>
+            <li><span class="lang-en">Supported scale-up of palliative care for MDR-TB and public-private mix models in TB detection.</span><span class="lang-vi">Hỗ trợ mở rộng chăm sóc giảm nhẹ cho lao kháng đa thuốc và mô hình phối hợp công - tư trong phát hiện lao.</span></li>
+          </ul>
+          <div class="tags"><span class="tag">Global Fund</span><span class="tag">MDR-TB</span><span class="tag">PPM</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div>
+          <div class="when">Aug 2009 - Oct 2011</div>
+          <div class="where">Hanoi, Vietnam</div>
+        </div>
+        <div>
+          <h4><span class="lang-en">Hospital Information Manager</span><span class="lang-vi">Quản lý thông tin bệnh viện</span></h4>
+          <p class="org"><span class="lang-en">Administration of Medical Services, Ministry of Health</span><span class="lang-vi">Cục Quản lý Khám chữa bệnh, Bộ Y tế</span></p>
+          <ul>
+            <li><span class="lang-en">Oversaw national hospital data reporting systems.</span><span class="lang-vi">Giám sát hệ thống báo cáo dữ liệu bệnh viện toàn quốc.</span></li>
+            <li><span class="lang-en">Developed pilot projects for electronic medical records and telemedicine.</span><span class="lang-vi">Phát triển các dự án thí điểm về bệnh án điện tử và khám chữa bệnh từ xa.</span></li>
+            <li><span class="lang-en">Developed surveillance systems for non-communicable diseases.</span><span class="lang-vi">Phát triển hệ thống giám sát bệnh không lây nhiễm.</span></li>
+          </ul>
+          <div class="tags"><span class="tag">EMR</span><span class="tag">Telemedicine</span><span class="tag">NCD surveillance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></div>
+    <h2 class="sec-title"><span class="lang-en">Peer-reviewed work</span><span class="lang-vi">Công trình bình duyệt</span></h2>
+    <p class="sec-desc"><span class="lang-en">Seven peer-reviewed publications, all as first author, across TB modelling, spatial epidemiology and digital health - together with preprints and a doctoral thesis. Citation counts from Google Scholar, August 2026. Filter by theme:</span><span class="lang-vi">Bảy công bố bình duyệt, đều là tác giả chính, trải trên mô hình bệnh lao, dịch tễ học không gian và y tế số - cùng các bản tiền ấn phẩm và luận án tiến sĩ. Số trích dẫn lấy từ Google Scholar, tháng 8/2026. Lọc theo chủ đề:</span></p>
+    <div class="pubfilter">
+      <button data-f="all" class="active"><span class="lang-en">All</span><span class="lang-vi">Tất cả</span></button>
+      <button data-f="idm"><span class="lang-en">Disease Modelling</span><span class="lang-vi">Mô hình bệnh</span></button>
+      <button data-f="spa"><span class="lang-en">Spatial Epidemiology</span><span class="lang-vi">Dịch tễ không gian</span></button>
+      <button data-f="dh"><span class="lang-en">Digital Health</span><span class="lang-vi">Y tế số</span></button>
+    </div>
+    <div id="publist">
+
+      <div class="pub" data-f="idm"><div class="yr">2025</div><div>
+        <h4>Impact of case detection and COVID-19-related disruptions on tuberculosis in Vietnam: a modeling analysis</h4>
+        <p class="meta"><b>Bui VL</b>, Ragonnet R, Hughes AE, Shipman DS, McBryde ES, Nguyen BH, Do HN, Ha TS, Fox GJ, Trauer JM · <span class="venue">The Journal of Infectious Diseases 232(4):e682-e690</span></p>
+        <span class="pill idm">Disease Modelling</span><span class="cites">2 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1093/infdis/jiaf406" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="spa"><div class="yr">2025</div><div>
+        <h4>Bayesian spatio-temporal modelling of tuberculosis in Vietnam: insights from a local-area analysis</h4>
+        <p class="meta"><b>Bui LV</b>, Ragonnet R, Hughes AE, Nguyen HB, Do NH, McBryde ES, Sexton J, Nguyen TP, Shipman DS, Fox GJ, Trauer JM · <span class="venue">Epidemiology &amp; Infection 153:e34</span></p>
+        <span class="pill spa">Spatial Epidemiology</span><span class="cites">5 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1017/S0950268825000214" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="idm"><div class="yr">2024</div><div>
+        <h4>Agent-based modelling of <i>Mycobacterium tuberculosis</i> transmission: a systematic review</h4>
+        <p class="meta"><b>Bui VL</b>, Hughes AE, Ragonnet R, Meehan MT, Henderson A, McBryde ES, Trauer JM · <span class="venue">BMC Infectious Diseases 24:1394</span></p>
+        <span class="pill idm">Disease Modelling</span><span class="cites">11 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1186/s12879-024-10245-y" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="dh"><div class="yr">2021</div><div>
+        <h4>The contribution of digital health in the response to COVID-19 in Vietnam</h4>
+        <p class="meta"><b>Bui LV</b>, Ha ST, Nguyen HN, Nguyen TT, Nguyen TP, Tran K, Tran TV, Nguyen TH, Tran TH, Pham ND, Bui HM · <span class="venue">Frontiers in Public Health 9:672732</span></p>
+        <span class="pill dh">Digital Health</span><span class="cites">31 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.3389/fpubh.2021.672732" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="idm"><div class="yr">2020</div><div>
+        <h4>Estimation of the incubation period of COVID-19 in Vietnam</h4>
+        <p class="meta"><b>Bui LV</b>, Nguyen HT, Levine H, Nguyen HN, Nguyen TA, Nguyen TP, et al. · <span class="venue">PLoS ONE 15(12):e0243889</span></p>
+        <span class="pill idm">Disease Modelling</span><span class="cites">21 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1371/journal.pone.0243889" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="dh"><div class="yr">2020</div><div>
+        <h4>Big data for public health surveillance in Vietnam: challenges and opportunities <span style="font-weight:600;color:var(--muted);font-size:15px">· book chapter</span></h4>
+        <p class="meta"><b>Bui L</b>, Ha TS, Nguyen NH, Sukhbaatar K, Bui MH. In: <span class="venue">Soft Computing for Biomedical Applications and Related Topics. Studies in Computational Intelligence vol 899. Cham: Springer; p. 197-204</span></p>
+        <span class="pill dh">Digital Health</span><span class="cites">3 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1007/978-3-030-49536-7_17" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+      <div class="pub" data-f="spa"><div class="yr">2018</div><div>
+        <h4>Use of geographically weighted Poisson regression to examine the effect of distance on tuberculosis incidence: a case study in Nam Dinh, Vietnam</h4>
+        <p class="meta"><b>Bui LV</b>, Mor Z, Chemtob D, Ha ST, Levine H · <span class="venue">PLoS ONE 13(11):e0207068</span></p>
+        <span class="pill spa">Spatial Epidemiology</span><span class="cites">29 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1371/journal.pone.0207068" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Preprints &amp; thesis</span><span class="lang-vi">Tiền ấn phẩm &amp; luận án</span></h3>
+    <div>
+      <div class="pub"><div class="yr">2026</div><div>
+        <h4>The epidemiological transition in Vietnam, 1990-2023: a Global Burden of Disease 2023 analysis</h4>
+        <p class="meta"><b>Bui VL</b>, Nguyen ND · <span class="venue">medRxiv preprint</span></p>
+        <span class="cites">1 <span class="lang-en">citation</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1101/2026.04.23.26351624" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+      <div class="pub"><div class="yr">2025</div><div>
+        <h4>Strategic tuberculosis control in Viet Nam: a mathematical modelling approach</h4>
+        <p class="meta"><span class="lang-en">Doctoral thesis</span><span class="lang-vi">Luận án tiến sĩ</span> · <span class="venue">Monash University</span></p>
+      </div></div>
+      <div class="pub"><div class="yr">2020</div><div>
+        <h4>Early estimation of the reproduction number of COVID-19 in Vietnam</h4>
+        <p class="meta"><b>Bui L</b>, Thanh TN, Ngoc HN · <span class="venue">medRxiv preprint</span></p>
+        <span class="cites">7 <span class="lang-en">citations</span><span class="lang-vi">trích dẫn</span></span><a class="doi" href="https://doi.org/10.1101/2020.03.28.20046136" target="_blank" rel="noopener">doi ↗</a>
+      </div></div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Conference presentations</span><span class="lang-vi">Báo cáo hội nghị</span></h3>
+    <div>
+      <div class="talk">
+        <div class="dt">Mar 2025</div>
+        <div>
+          <h4>Impact of COVID-19 on tuberculosis case detection in Viet Nam: a modelling analysis</h4>
+          <p><span class="lang-en">Australian NHMRC Centre for Research Excellence in Tuberculosis Symposium, Melbourne.</span><span class="lang-vi">Hội nghị Trung tâm Nghiên cứu Xuất sắc về Bệnh lao NHMRC, Melbourne, Úc.</span></p>
+        </div>
+      </div>
+      <div class="talk">
+        <div class="dt">Apr 2024</div>
+        <div>
+          <h4>Agent-based modelling of TB transmission: a systematic review</h4>
+          <p><span class="lang-en">Asia-Pacific Conference, International Union Against Tuberculosis and Lung Disease.</span><span class="lang-vi">Hội nghị châu Á - Thái Bình Dương, Hiệp hội Chống lao và Bệnh phổi Quốc tế.</span></p>
+        </div>
+      </div>
+      <div class="talk">
+        <div class="dt">Oct 2019</div>
+        <div>
+          <h4>Geographically weighted regression and TB incidence</h4>
+          <p><span class="lang-en">World Conference on Lung Health, International Union Against Tuberculosis and Lung Disease.</span><span class="lang-vi">Hội nghị Thế giới về Sức khỏe Phổi, Hiệp hội Chống lao và Bệnh phổi Quốc tế.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section id="network">
+  <div class="wrap">
+    <div class="kicker"><span class="lang-en">Collaboration &amp; Skills</span><span class="lang-vi">Hợp tác &amp; Kỹ năng</span></div>
+    <h2 class="sec-title"><span class="lang-en">A research network across three countries</span><span class="lang-vi">Mạng lưới nghiên cứu qua ba quốc gia</span></h2>
+    <p class="sec-desc"><span class="lang-en">Built from the <b>13 works indexed on Google Scholar (2018-2026)</b> and the training history in this profile: a Vietnamese research base, a TB modelling network in Australia, and an epidemiology network in Israel.</span><span class="lang-vi">Dựng từ <b>13 công trình được lập chỉ mục trên Google Scholar (2018-2026)</b> và quá trình đào tạo trong hồ sơ này: nền tảng nghiên cứu tại Việt Nam, mạng lưới mô hình bệnh lao tại Úc và mạng lưới dịch tễ học tại Israel.</span></p>
+
+    <h3 class="subhead"><span class="lang-en">① Citations per year</span><span class="lang-vi">① Trích dẫn theo năm</span></h3>
+    <div class="netcard">
+      <div id="citechart"></div>
+      <div class="legend">
+        <span><i style="background:#17b899"></i><span class="lang-en">113 total citations · h-index 5 · i10-index 4 (Google Scholar, Aug 2026)</span><span class="lang-vi">113 trích dẫn · chỉ số h 5 · chỉ số i10 4 (Google Scholar, 8/2026)</span></span>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">② Training &amp; collaboration footprint</span><span class="lang-vi">② Dấu chân đào tạo &amp; hợp tác</span></h3>
+    <div class="netcard">
+      <div id="worldmap"></div>
+      <div class="legend" id="maplegend"></div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">③ Co-author network</span><span class="lang-vi">③ Mạng đồng tác giả</span></h3>
+    <div class="netcard">
+      <div id="coauthorNet"></div>
+      <div class="legend">
+        <span><i style="background:#17b899"></i><span class="lang-en">Disease modelling</span><span class="lang-vi">Mô hình bệnh</span></span>
+        <span><i style="background:#6f8cff"></i><span class="lang-en">Spatial epidemiology</span><span class="lang-vi">Dịch tễ không gian</span></span>
+        <span><i style="background:#e8a23d"></i><span class="lang-en">Digital health</span><span class="lang-vi">Y tế số</span></span>
+        <span><i style="background:#0a0f30;border:2px dashed #ffffff"></i><span class="lang-en">PhD supervisor</span><span class="lang-vi">Người hướng dẫn</span></span>
+        <span><i style="background:#ffffff;border:2px solid #17b899"></i><span class="lang-en">Bui VL (center)</span><span class="lang-vi">Bùi Việt Long (trung tâm)</span></span>
+        <span><span class="lang-en">Shown: co-authors with 2+ joint works · 17 further co-authors have one joint work each.</span><span class="lang-vi">Hiển thị: đồng tác giả có từ 2 công trình chung · 17 đồng tác giả khác có 1 công trình chung.</span></span>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">④ Technical skills</span><span class="lang-vi">④ Kỹ năng chuyên môn</span></h3>
+    <div class="netcard light">
+      <div id="skillbars"></div>
+      <div class="legend" id="skilllegend"></div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Skills in detail</span><span class="lang-vi">Chi tiết kỹ năng</span></h3>
+    <div class="cards2">
+      <div class="card">
+        <div class="num">1</div>
+        <h3><span class="lang-en">Modelling &amp; Programming</span><span class="lang-vi">Mô hình hóa &amp; Lập trình</span></h3>
+        <p><span class="lang-en">Infectious disease modelling (compartmental, agent-based) in Python, R and Julia; Bayesian inference and MCMC.</span><span class="lang-vi">Mô hình bệnh truyền nhiễm (mô hình khoang, mô hình tác tử) bằng Python, R và Julia; suy luận Bayes và MCMC.</span></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">Julia</span><span class="tag">MCMC</span></div>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3><span class="lang-en">Statistical &amp; Spatial Analysis</span><span class="lang-vi">Phân tích thống kê &amp; không gian</span></h3>
+        <p><span class="lang-en">Advanced data analysis, visualization and mapping (R, Python, QGIS); spatial modelling and geostatistical mapping.</span><span class="lang-vi">Phân tích dữ liệu nâng cao, trực quan hóa và lập bản đồ (R, Python, QGIS); mô hình không gian và bản đồ địa thống kê.</span></p>
+        <div class="tags"><span class="tag">QGIS</span><span class="tag">Geostatistics</span><span class="tag">Spatial modelling</span></div>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3><span class="lang-en">Digital Health</span><span class="lang-vi">Y tế số</span></h3>
+        <p><span class="lang-en">Data interoperability and standards (FHIR, HL7); applications of digital technologies in public health surveillance and disease management.</span><span class="lang-vi">Liên thông dữ liệu và tiêu chuẩn (FHIR, HL7); ứng dụng công nghệ số trong giám sát y tế công cộng và quản lý bệnh tật.</span></p>
+        <div class="tags"><span class="tag">FHIR</span><span class="tag">HL7</span><span class="tag">Surveillance systems</span></div>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3><span class="lang-en">Reproducible Research</span><span class="lang-vi">Nghiên cứu tái lập được</span></h3>
+        <p><span class="lang-en">Version control with Git/GitHub; workflows in Jupyter, Markdown, Quarto and LaTeX; scientific writing, data management and collaborative documentation.</span><span class="lang-vi">Quản lý phiên bản với Git/GitHub; quy trình làm việc với Jupyter, Markdown, Quarto và LaTeX; viết khoa học, quản lý dữ liệu và tài liệu hóa cộng tác.</span></p>
+        <div class="tags"><span class="tag">Git / GitHub</span><span class="tag">Quarto</span><span class="tag">LaTeX</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="lang-en">Referees</span><span class="lang-vi">Người tham chiếu</span></h3>
+    <div class="cards2">
+      <div class="ref">
+        <h4>A/Prof. James Trauer</h4>
+        <p><span class="lang-en">Head, Epidemiological Modelling Unit, Monash University</span><span class="lang-vi">Trưởng Đơn vị Mô hình Dịch tễ học, Đại học Monash</span></p>
+        <a href="mailto:james.trauer@monash.edu">james.trauer@monash.edu</a>
+      </div>
+      <div class="ref">
+        <h4>Prof. Greg Fox</h4>
+        <p><span class="lang-en">Interim Director, Sydney Southeast Asia Centre · Research Leader, Woolcock Institute of Medical Research</span><span class="lang-vi">Quyền Giám đốc, Sydney Southeast Asia Centre · Trưởng nhóm nghiên cứu, Viện Nghiên cứu Y học Woolcock</span></p>
+        <a href="mailto:gregory.fox@sydney.edu.au">gregory.fox@sydney.edu.au</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="color:#fff;font-weight:800;font-size:19px;margin-bottom:6px">Bùi Việt Long</div>
+      <div class="small">
+        <span class="lang-en">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hanoi, Vietnam</span>
+        <span class="lang-vi">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hà Nội, Việt Nam</span>
+        <br><br>
+        <span class="lang-en" style="color:#66709c">Biography and career details compiled from the CV (Viet Long Bui, 2026). Publication metadata, citation counts, the citation-per-year chart and the co-author network are taken from the <a href="https://scholar.google.com/citations?user=6wWPwMYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a> (accessed August 2026) and verified against publisher DOIs. Portrait, contact email and ORCID still need to be added before publishing.</span>
+        <span class="lang-vi" style="color:#66709c">Tiểu sử và thông tin sự nghiệp tổng hợp từ CV (Bùi Việt Long, 2026). Siêu dữ liệu công bố, số trích dẫn, biểu đồ trích dẫn theo năm và mạng đồng tác giả lấy từ <a href="https://scholar.google.com/citations?user=6wWPwMYAAAAJ&amp;hl=en" target="_blank" rel="noopener">hồ sơ Google Scholar</a> (truy cập tháng 8/2026) và được đối chiếu với DOI của nhà xuất bản. Ảnh chân dung, email liên hệ và ORCID cần được bổ sung trước khi công bố.</span>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <a href="cosmos-lab-intro.html">← <span class="lang-en">Back to COSMOS Lab</span><span class="lang-vi">Về COSMOS Lab</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Language toggle
+  var saved='en';
+  try{ saved=localStorage.getItem('cosmos-lang')||'en'; }catch(e){}
+  function setLang(l){
+    document.body.className='lang-'+l;
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.classList.toggle('active',b.dataset.lang===l);});
+    try{ localStorage.setItem('cosmos-lang',l); }catch(e){}
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+  setLang(saved);
+
+  // Publication filter
+  document.querySelectorAll('.pubfilter button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.pubfilter button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var f=b.dataset.f;
+      document.querySelectorAll('#publist .pub').forEach(function(p){
+        p.style.display=(f==='all'||p.dataset.f===f)?'grid':'none';
+      });
+    });
+  });
+
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e;}
+
+  // ===== Co-authorship network - dependency-free SVG =====
+  var C={idm:'#17b899', spa:'#6f8cff', dh:'#e8a23d'};
+  // Co-authors with 2+ joint works, counted from the 13 Google Scholar-indexed works
+  var authors=[
+    // [name, group, jointWorks, role]
+    ['R. Ragonnet','idm',3,'sup'],['J. M. Trauer','idm',3,'sup'],['G. J. Fox','idm',2,'sup'],
+    ['A. E. Hughes','spa',3,''],['E. S. McBryde','idm',3,''],['D. S. Shipman','idm',2,''],
+    ['B. H. Nguyen','idm',2,''],['H. N. Do','idm',2,''],
+    ['T. S. Ha','dh',4,''],['T. P. Nguyen','dh',3,''],['H. N. Nguyen','dh',3,''],
+    ['H. Levine','spa',2,''],['M. H. Bui','dh',2,'']
+  ];
+  var W=1000,H=560,cx=500,cy=280,n=authors.length;
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',height:'100%'});
+  svg.style.display='block';
+  var eg=el('g',{}), ng=el('g',{});
+  svg.appendChild(eg);svg.appendChild(ng);
+  var pos=[];
+  authors.forEach(function(a,i){
+    var ang=(-90 + i*(360/n))*Math.PI/180;
+    var r=205 + (i%2?34:0);
+    pos.push({x:cx+r*Math.cos(ang),y:cy+r*Math.sin(ang),ang:ang,a:a});
+  });
+  pos.forEach(function(p){
+    var at={x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:C[p.a[1]],
+      'stroke-opacity':0.28,'stroke-width':1+p.a[2]*0.7};
+    if(p.a[3]==='sup'){at['stroke-dasharray']='6 5';at['stroke-opacity']=0.5;}
+    p.edge=el('line',at);
+    eg.appendChild(p.edge);
+  });
+  pos.forEach(function(p){
+    var sup=(p.a[3]==='sup');
+    var rad=(sup?11:7)+p.a[2]*2.1, right=Math.cos(p.ang)>=-0.15;
+    var g=el('g',{}); g.style.cursor='default';
+    var c=el('circle',{cx:p.x,cy:p.y,r:rad,fill:C[p.a[1]],
+      stroke:sup?'#ffffff':'#0a0f30','stroke-width':sup?2.5:2});
+    if(sup)c.setAttribute('stroke-dasharray','4 3');
+    var ti=el('title',{});
+    ti.textContent=p.a[0]+' - '+p.a[2]+' joint publication(s)'+(sup?' · PhD supervisor':'');
+    c.appendChild(ti);
+    var vert=Math.abs(Math.cos(p.ang))<0.3, up=Math.sin(p.ang)<0;
+    var lbl=el('text',vert
+      ?{x:p.x,y:p.y+(up?-(rad+9):rad+18),'text-anchor':'middle',
+        fill:'#dfe4f7','font-size':13,'font-family':"'Segoe UI',Arial,sans-serif"}
+      :{x:p.x+(right?rad+6:-(rad+6)),y:p.y+4,'text-anchor':right?'start':'end',
+        fill:'#dfe4f7','font-size':13,'font-family':"'Segoe UI',Arial,sans-serif"});
+    lbl.textContent=p.a[0];
+    g.appendChild(c);g.appendChild(lbl);
+    g.addEventListener('mouseenter',function(){
+      p.edge.setAttribute('stroke-opacity',0.95);p.edge.setAttribute('stroke-width',2+p.a[2]);
+      c.setAttribute('r',rad+2);lbl.setAttribute('font-weight',700);lbl.setAttribute('fill','#ffffff');});
+    g.addEventListener('mouseleave',function(){
+      p.edge.setAttribute('stroke-opacity',p.a[3]==='sup'?0.5:0.28);p.edge.setAttribute('stroke-width',1+p.a[2]*0.7);
+      c.setAttribute('r',rad);lbl.setAttribute('font-weight',400);lbl.setAttribute('fill','#dfe4f7');});
+    ng.appendChild(g);
+  });
+  var cg=el('g',{});
+  cg.appendChild(el('circle',{cx:cx,cy:cy,r:44,fill:'#0a0f30',stroke:'#17b899','stroke-width':4}));
+  var l1=el('text',{x:cx,y:cy-4,'text-anchor':'middle',fill:'#fff','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l1.textContent='Bùi Việt';
+  var l2=el('text',{x:cx,y:cy+14,'text-anchor':'middle',fill:'#17b899','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l2.textContent='Long';
+  cg.appendChild(l1);cg.appendChild(l2);ng.appendChild(cg);
+  document.getElementById('coauthorNet').appendChild(svg);
+
+  // ===== Citations per year (Google Scholar, Aug 2026) =====
+  (function(){
+    var data=[[2018,1],[2019,1],[2020,6],[2021,20],[2022,18],[2023,17],[2024,12],[2025,22],[2026,14]];
+    var CW=1000,CH=300,padL=46,padR=20,padT=26,padB=42;
+    var max=22, iw=CW-padL-padR, ih=CH-padT-padB;
+    var bw=iw/data.length;
+    var svg=el('svg',{viewBox:'0 0 '+CW+' '+CH,width:'100%'});
+    svg.style.display='block';
+    // gridlines
+    [0,5,10,15,20].forEach(function(v){
+      var y=padT+ih-(v/max)*ih;
+      svg.appendChild(el('line',{x1:padL,y1:y,x2:CW-padR,y2:y,stroke:'#ffffff','stroke-opacity':0.08}));
+      var t=el('text',{x:padL-10,y:y+5,'text-anchor':'end',fill:'#8a93bd','font-size':13,'font-family':"'Segoe UI',Arial,sans-serif"});
+      t.textContent=v; svg.appendChild(t);
+    });
+    data.forEach(function(d,i){
+      var h=(d[1]/max)*ih, x=padL+i*bw+bw*0.22, y=padT+ih-h, w=bw*0.56;
+      var r=el('rect',{x:x,y:padT+ih,width:w,height:0,rx:5,fill:'#17b899','fill-opacity':0.85});
+      r.style.transition='y .7s ease, height .7s ease';
+      var ti=el('title',{});ti.textContent=d[0]+': '+d[1]+' citations';r.appendChild(ti);
+      svg.appendChild(r);
+      setTimeout(function(){ r.setAttribute('y',y);r.setAttribute('height',h); },120+i*45);
+      var v=el('text',{x:x+w/2,y:y-8,'text-anchor':'middle',fill:'#eef1ff','font-size':14,'font-weight':700,'font-family':"'Segoe UI',Arial,sans-serif"});
+      v.textContent=d[1];svg.appendChild(v);
+      var lb=el('text',{x:x+w/2,y:CH-14,'text-anchor':'middle',fill:'#9aa3c9','font-size':14,'font-family':"'Segoe UI',Arial,sans-serif"});
+      lb.textContent=d[0];svg.appendChild(lb);
+    });
+    var host=document.getElementById('citechart');
+    host.style.background='#0a0f30';host.style.borderRadius='12px';host.style.padding='8px 4px';
+    host.appendChild(svg);
+  })();
+
+  // ===== Country colours (shared) =====
+  var CC={VN:'#17b899',AU:'#6f8cff',IL:'#e8a23d'};
+
+  // ===== Training & collaboration footprint =====
+  var WORLD="M0,485L10,484L19,484L44,486L95,487L73,482L69,476L91,474L74,470L61,464L83,464L94,459L114,458L133,456L156,457L177,456L191,457L213,458L215,456L221,452L240,454L258,453L276,454L292,455L311,452L310,446L313,439L318,433L329,429L341,426L330,429L326,435L319,440L327,446L331,453L321,459L299,463L294,465L283,470L306,475L337,480L362,477L394,476L419,472L400,470L417,464L438,461L456,457L463,452L476,449L488,449L505,448L522,444L534,445L551,444L566,446L583,444L597,441L610,443L625,439L639,436L651,433L663,437L678,437L694,442L692,446L697,450L705,444L718,441L730,437L744,434L757,437L772,437L786,432L800,436L816,433L829,437L845,435L860,435L875,433L882,436L901,436L913,440L931,441L947,445L965,447L974,451L961,457L954,463L964,469L945,474L959,480L981,484ZM639,288L638,294L635,307L625,320L621,309L622,301L627,294L634,288L639,288ZM899,288L904,295L910,304L917,311L925,320L926,332L920,344L917,354L904,357L895,357L886,349L882,346L878,347L869,339L850,339L839,344L829,347L820,343L820,335L817,326L817,323L816,315L821,310L830,306L838,302L844,297L848,291L853,288L861,288L868,284L873,283L880,284L876,291L885,297L892,296L893,286L896,280L899,287ZM873,253L887,256L905,264L911,272L919,279L909,276L898,275L886,273L878,263L869,259L866,254L873,253ZM892,147L877,157L867,158L859,158L877,151L889,137L892,147ZM0,58L23,64L17,71L3,67L996,71L998,77L973,84L953,86L949,96L936,108L936,89L953,76L931,86L904,85L884,101L890,111L875,129L862,133L857,138L857,143L854,154L850,145L846,144L846,140L837,140L828,141L836,145L832,151L839,164L836,172L819,187L807,193L796,193L802,208L792,226L785,216L776,220L781,231L787,238L790,246L779,237L775,228L773,220L771,205L763,202L756,191L751,189L745,190L731,201L722,208L719,223L711,221L704,206L696,192L687,181L663,179L649,176L636,166L636,173L640,179L642,177L644,183L656,178L658,183L666,187L661,193L657,198L652,203L645,207L632,212L625,215L620,211L619,205L614,196L607,184L602,178L597,170L594,173L593,173L599,186L604,198L614,210L620,217L624,221L636,218L642,217L637,231L620,249L612,257L608,268L610,275L613,289L604,299L598,309L599,316L591,323L588,331L578,341L569,344L556,347L551,344L547,333L541,321L536,305L534,291L538,281L537,274L533,264L525,251L526,240L520,238L510,233L495,237L482,237L470,233L463,225L459,220L454,216L452,209L455,197L453,189L458,182L465,172L474,161L484,151L497,151L515,148L528,147L530,151L532,158L546,163L556,160L566,161L580,164L589,163L597,161L600,154L596,148L582,150L573,140L593,133L615,135L607,127L609,119L597,121L594,127L592,122L582,125L578,133L573,138L568,139L565,141L565,146L559,144L554,138L552,133L543,127L538,124L534,126L545,134L551,139L546,142L544,140L536,135L525,127L509,130L500,139L494,148L483,149L476,145L475,138L474,130L495,129L487,115L505,108L519,101L524,97L527,90L530,94L530,100L545,99L559,97L567,92L568,85L573,82L558,76L566,67L548,80L544,94L531,87L514,78L546,60L578,52L601,58L594,65L603,71L617,65L621,60L633,64L652,61L667,57L689,58L690,50L701,53L701,66L708,58L707,48L715,49L735,45L758,40L781,36L798,38L813,42L815,46L842,45L860,52L884,51L925,53L951,57L972,57ZM248,57L260,61L274,59L262,65L248,73L237,86L255,93L271,99L280,100L285,89L290,77L307,80L319,84L332,95L345,102L329,111L306,117L322,115L332,119L318,129L314,126L303,132L304,135L299,136L295,138L291,142L290,145L288,145L285,154L275,161L276,172L275,180L270,171L262,166L252,167L248,169L234,170L230,178L228,188L234,198L246,198L254,190L257,195L255,199L255,203L254,206L257,206L263,206L267,207L268,211L267,217L269,222L274,226L280,224L289,224L294,219L302,216L300,223L305,218L311,221L321,220L331,224L338,231L347,233L357,238L360,250L377,256L397,263L402,275L392,288L387,308L374,316L365,328L354,342L341,346L342,351L327,360L319,364L319,371L315,381L308,391L303,397L291,393L290,380L295,370L296,353L302,334L305,305L289,291L279,272L275,261L276,255L279,247L284,243L285,234L282,227L277,227L275,228L270,227L268,225L264,223L262,220L258,215L256,213L250,212L239,206L228,205L215,200L207,193L205,187L196,177L188,170L183,162L184,169L188,174L193,183L194,187L188,178L180,173L179,168L172,157L165,154L156,142L155,129L158,117L153,111L141,101L129,91L109,84L89,83L79,81L74,86L60,94L42,99L55,93L61,87L52,87L43,83L43,75L53,72L46,71L43,65L43,62L47,56L69,52L84,54L108,56L131,57L146,55L163,56L180,61L198,60L213,61L233,60L232,55L243,56ZM183,47L199,51L209,51L216,58L189,59L176,55L172,54L173,48ZM260,47L281,49L302,53L320,62L315,66L320,74L316,78L292,70L295,68L292,60L279,56L254,52L260,47ZM310,19L315,23L297,29L288,33L284,37L251,36L256,32L266,27L249,24L263,20L288,19ZM425,18L423,22L456,22L451,27L440,37L443,45L433,48L432,53L430,58L399,67L386,74L371,81L355,69L358,58L348,55L347,52L337,41L306,38L297,32L323,24L353,23L370,20Z";
+  var countries=[
+    ['VN','Vietnam',16.0,106.0,13,'Research base · Ministry of Health, HSPH, Hanoi Medical University, VinUniversity · co-authors on all 13 works'],
+    ['AU','Australia',-25.0,134.0,4,'PhD · Monash University, James Cook University, University of Sydney · 4 works'],
+    ['IL','Israel',31.5,34.8,2,'MPH · Hebrew University-Hadassah, Israel Ministry of Health · 2 works']
+  ];
+  (function(){
+    var MW=1000,MH=500;
+    var mx=function(lon){return (lon+180)/360*MW;}, my=function(lat){return (90-lat)/180*MH;};
+    var svg=el('svg',{viewBox:'0 0 '+MW+' '+MH});
+    var defs=el('defs',{});
+    defs.innerHTML='<radialGradient id="oc2" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#12224f"/><stop offset="100%" stop-color="#0a0f30"/></radialGradient>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect',{x:0,y:0,width:MW,height:MH,fill:'url(#oc2)'}));
+    for(var gy=-60;gy<=60;gy+=30){svg.appendChild(el('line',{x1:0,y1:my(gy),x2:MW,y2:my(gy),stroke:'#ffffff','stroke-opacity':0.05}));}
+    for(var gx=-120;gx<=120;gx+=30){svg.appendChild(el('line',{x1:mx(gx),y1:0,x2:mx(gx),y2:MH,stroke:'#ffffff','stroke-opacity':0.05}));}
+    svg.appendChild(el('path',{d:WORLD,fill:'#1c2c5c',stroke:'#2c3d74','stroke-width':0.6}));
+    var home=countries[0];
+    var hx=mx(home[3]),hy=my(home[2]);
+    countries.slice(1).forEach(function(c){
+      var x=mx(c[3]),y=my(c[2]);
+      var cxp=(hx+x)/2, cyp=(hy+y)/2 - Math.min(120, 40+Math.abs(hx-x)*0.18);
+      svg.appendChild(el('path',{d:'M'+hx+','+hy+'Q'+cxp+','+cyp+' '+x+','+y,fill:'none',
+        stroke:CC[c[0]]||'#8a93bd','stroke-opacity':0.6,'stroke-width':0.8+Math.sqrt(c[4])*1.4}));
+    });
+    countries.forEach(function(c){
+      var x=mx(c[3]),y=my(c[2]),r=8+Math.sqrt(c[4])*4.2,isHome=(c[0]==='VN');
+      var g=el('g',{});
+      var circ=el('circle',{cx:x,cy:y,r:r,fill:CC[c[0]]||'#8a93bd','fill-opacity':0.9,
+        stroke:isHome?'#ffffff':'#0a0f30','stroke-width':isHome?3:1.2});
+      var ti=el('title',{});ti.textContent=c[1]+' - '+c[5];
+      circ.appendChild(ti);g.appendChild(circ);
+      var tx=el('text',{x:x,y:y-r-6,'text-anchor':'middle',fill:'#eef1ff','font-size':16,'font-weight':700,'font-family':"'Segoe UI',Arial,sans-serif"});
+      tx.textContent=c[1]+' · '+c[4];
+      g.appendChild(tx);
+      svg.appendChild(g);
+    });
+    document.getElementById('worldmap').appendChild(svg);
+    var ml=document.getElementById('maplegend');
+    countries.forEach(function(c){
+      var s=document.createElement('span');
+      s.innerHTML='<i style="background:'+(CC[c[0]]||'#8a93bd')+'"></i>'+c[1]+' ('+c[4]+')';
+      ml.appendChild(s);
+    });
+  })();
+
+  // ===== Technical skills =====
+  (function(){
+    var skills=[
+      ['Infectious disease modelling','idm','Compartmental & agent-based',5],
+      ['Bayesian inference &amp; MCMC','idm','Calibration & uncertainty',5],
+      ['R','spa','Analysis, mapping, reporting',5],
+      ['Python','idm','Modelling & data pipelines',5],
+      ['Spatial modelling &amp; geostatistics','spa','GWR, spatio-temporal models',5],
+      ['QGIS &amp; cartography','spa','Small-area mapping',4],
+      ['Julia','idm','High-performance simulation',3],
+      ['FHIR / HL7 interoperability','dh','Health data standards',4],
+      ['Digital health surveillance','dh','System design & deployment',5],
+      ['Git / GitHub','dh','Reproducible workflows',4],
+      ['Quarto, Jupyter, LaTeX','dh','Scientific writing & reporting',5],
+      ['Monitoring &amp; evaluation','dh','Programme-level M&E',5]
+    ];
+    var LV=['','Familiar','Working','Proficient','Advanced','Expert'];
+    var host=document.getElementById('skillbars');
+    skills.forEach(function(s){
+      var row=document.createElement('div');row.className='bar-row';
+      var col={idm:'#17b899',spa:'#6f8cff',dh:'#e8a23d'}[s[1]];
+      row.innerHTML='<div class="nm">'+s[0]+'</div>'+
+        '<div class="track"><div class="fill" style="width:0;background:'+col+'"></div></div>'+
+        '<div class="val">'+LV[s[3]]+'</div>';
+      row.title=s[2];
+      host.appendChild(row);
+      var f=row.querySelector('.fill');
+      setTimeout(function(){ f.style.width=(s[3]/5*100).toFixed(1)+'%'; },80);
+    });
+    var sl=document.getElementById('skilllegend');
+    [['#17b899','Modelling &amp; programming'],['#6f8cff','Statistical &amp; spatial'],['#e8a23d','Digital health &amp; reproducibility']].forEach(function(p){
+      var s=document.createElement('span');
+      s.innerHTML='<i style="background:'+p[0]+'"></i>'+p[1];
+      sl.appendChild(s);
+    });
+  })();
+</script>
+</body>
+</html>
