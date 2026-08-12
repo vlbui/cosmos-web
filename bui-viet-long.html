@@ -143,13 +143,6 @@
   /* NETWORK */
   .netcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(16,34,92,0.06);}
   #coauthorNet{height:560px;width:100%;border-radius:12px;background:#0a0f30;}
-  #skillbars{padding:10px 6px 4px;}
-  .bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:14.5px;}
-  .bar-row .nm{width:250px;text-align:right;color:#37414f;font-weight:600;flex:none;line-height:1.25;}
-  .bar-row .track{flex:1;background:#eef1f7;border-radius:6px;height:22px;overflow:hidden;}
-  .bar-row .fill{height:100%;border-radius:6px;transition:width .8s ease;}
-  .bar-row .val{width:66px;color:var(--muted);font-weight:800;flex:none;font-size:13px;}
-  .netcard.light{background:#fff;}
   .legend{display:flex;gap:22px;flex-wrap:wrap;margin:16px 6px 4px;}
   .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:600;}
   .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;}
@@ -167,7 +160,6 @@
     .links,.stats{justify-content:center;}
     .cards3,.cards2{grid-template-columns:1fr;}
     .talk{grid-template-columns:1fr;gap:8px;}
-    .bar-row .nm{width:130px;}
     .navlinks{display:none;}
     h2.sec-title{font-size:29px;}
   }
@@ -232,8 +224,8 @@
     <div class="kicker"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></div>
     <h2 class="sec-title"><span class="lang-en">Digital transformation as an instrument of public health</span><span class="lang-vi">Chuyển đổi số như một công cụ của y tế công cộng</span></h2>
     <p>
-      <span class="lang-en">Bui Viet Long is a postgraduate researcher at the <b>COSMOS Research Laboratory</b>, VinUniversity, and a researcher at <b>Hanoi Medical University</b>, where he is developing a Digital Health curriculum. He completed his PhD at the School of Public Health and Preventive Medicine, <b>Monash University</b> (Melbourne), with a thesis on strategic tuberculosis control in Vietnam through mathematical modelling.</span>
-      <span class="lang-vi">Bùi Việt Long là nghiên cứu viên sau đại học tại <b>COSMOS Research Laboratory</b>, VinUniversity, đồng thời là nghiên cứu viên tại <b>Đại học Y Hà Nội</b>, nơi anh đang phát triển chương trình đào tạo Y tế số. Anh hoàn thành chương trình Tiến sĩ tại School of Public Health and Preventive Medicine, <b>Đại học Monash</b> (Melbourne), với luận án về kiểm soát lao chiến lược tại Việt Nam bằng phương pháp mô hình toán học.</span>
+      <span class="lang-en">Bui Viet Long is a postgraduate researcher at the <b>COSMOS Research Laboratory</b>, VinUniversity, and a researcher at <b>Hanoi Medical University</b>. He completed his PhD at the School of Public Health and Preventive Medicine, <b>Monash University</b> (Melbourne), with a thesis on strategic tuberculosis control in Vietnam through mathematical modelling.</span>
+      <span class="lang-vi">Bùi Việt Long là nghiên cứu viên sau đại học tại <b>COSMOS Research Laboratory</b>, VinUniversity, đồng thời là nghiên cứu viên tại <b>Đại học Y Hà Nội</b>. Anh hoàn thành chương trình Tiến sĩ tại School of Public Health and Preventive Medicine, <b>Đại học Monash</b> (Melbourne), với luận án về kiểm soát lao chiến lược tại Việt Nam bằng phương pháp mô hình toán học.</span>
     </p>
     <p>
       <span class="lang-en">His core interest is in leveraging digital transformation - including artificial intelligence, data analytics, cloud computing and <b>digital-twin frameworks</b> - to drive innovation and address complex challenges across industries and public services. He is driven by the potential of digital transformation to streamline processes, generate actionable insights, strengthen evidence-based decision-making, and accelerate progress toward the <b>Sustainable Development Goals</b>, with a strong focus on modernizing systems and improving outcomes at scale.</span>
@@ -386,11 +378,10 @@
 <!-- NETWORK -->
 <section id="network">
   <div class="wrap">
-    <div class="kicker"><span class="lang-en">Collaboration &amp; Skills</span><span class="lang-vi">Hợp tác &amp; Kỹ năng</span></div>
+    <div class="kicker"><span class="lang-en">Collaboration Network</span><span class="lang-vi">Mạng lưới hợp tác</span></div>
     <h2 class="sec-title"><span class="lang-en">A research network across three countries</span><span class="lang-vi">Mạng lưới nghiên cứu qua ba quốc gia</span></h2>
     <p class="sec-desc"><span class="lang-en">Built from the <b>13 works indexed on Google Scholar (2018-2026)</b>: a Vietnamese research base, a TB modelling network in Australia, and an epidemiology network in Israel.</span><span class="lang-vi">Dựng từ <b>13 công trình được lập chỉ mục trên Google Scholar (2018-2026)</b>: nền tảng nghiên cứu tại Việt Nam, mạng lưới mô hình bệnh lao tại Úc và mạng lưới dịch tễ học tại Israel.</span></p>
 
-    <h3 class="subhead"><span class="lang-en">① Co-author network</span><span class="lang-vi">① Mạng đồng tác giả</span></h3>
     <div class="netcard">
       <div id="coauthorNet"></div>
       <div class="legend">
@@ -401,12 +392,6 @@
         <span><i style="background:#ffffff;border:2px solid #17b899"></i><span class="lang-en">Bui VL (center)</span><span class="lang-vi">Bùi Việt Long (trung tâm)</span></span>
         <span><span class="lang-en">Shown: co-authors with 2+ joint works · 17 further co-authors have one joint work each.</span><span class="lang-vi">Hiển thị: đồng tác giả có từ 2 công trình chung · 17 đồng tác giả khác có 1 công trình chung.</span></span>
       </div>
-    </div>
-
-    <h3 class="subhead"><span class="lang-en">② Technical skills</span><span class="lang-vi">② Kỹ năng chuyên môn</span></h3>
-    <div class="netcard light">
-      <div id="skillbars"></div>
-      <div class="legend" id="skilllegend"></div>
     </div>
 
   </div>
@@ -518,43 +503,6 @@
   var l2=el('text',{x:cx,y:cy+14,'text-anchor':'middle',fill:'#17b899','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l2.textContent='Long';
   cg.appendChild(l1);cg.appendChild(l2);ng.appendChild(cg);
   document.getElementById('coauthorNet').appendChild(svg);
-
-  // ===== Technical skills =====
-  (function(){
-    var skills=[
-      ['Infectious disease modelling','idm','Compartmental & agent-based',5],
-      ['Bayesian inference &amp; MCMC','idm','Calibration & uncertainty',5],
-      ['R','spa','Analysis, mapping, reporting',5],
-      ['Python','idm','Modelling & data pipelines',5],
-      ['Spatial modelling &amp; geostatistics','spa','GWR, spatio-temporal models',5],
-      ['QGIS &amp; cartography','spa','Small-area mapping',4],
-      ['Julia','idm','High-performance simulation',3],
-      ['FHIR / HL7 interoperability','dh','Health data standards',4],
-      ['Digital health surveillance','dh','System design & deployment',5],
-      ['Git / GitHub','dh','Reproducible workflows',4],
-      ['Quarto, Jupyter, LaTeX','dh','Scientific writing & reporting',5],
-      ['Monitoring &amp; evaluation','dh','Programme-level M&E',5]
-    ];
-    var LV=['','Familiar','Working','Proficient','Advanced','Expert'];
-    var host=document.getElementById('skillbars');
-    skills.forEach(function(s){
-      var row=document.createElement('div');row.className='bar-row';
-      var col={idm:'#17b899',spa:'#6f8cff',dh:'#e8a23d'}[s[1]];
-      row.innerHTML='<div class="nm">'+s[0]+'</div>'+
-        '<div class="track"><div class="fill" style="width:0;background:'+col+'"></div></div>'+
-        '<div class="val">'+LV[s[3]]+'</div>';
-      row.title=s[2];
-      host.appendChild(row);
-      var f=row.querySelector('.fill');
-      setTimeout(function(){ f.style.width=(s[3]/5*100).toFixed(1)+'%'; },80);
-    });
-    var sl=document.getElementById('skilllegend');
-    [['#17b899','Modelling &amp; programming'],['#6f8cff','Statistical &amp; spatial'],['#e8a23d','Digital health &amp; reproducibility']].forEach(function(p){
-      var s=document.createElement('span');
-      s.innerHTML='<i style="background:'+p[0]+'"></i>'+p[1];
-      sl.appendChild(s);
-    });
-  })();
 </script>
 </body>
 </html>
