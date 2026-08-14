@@ -220,6 +220,17 @@
   .modal-body .lbl{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal-dark);margin:0 0 8px;}
   .modal-body p.desc{font-size:17px;line-height:1.7;color:var(--ink);margin:0 0 24px;}
   .modal-body p.people{font-size:16px;line-height:1.7;color:var(--muted);margin:0;}
+  #mFocusWrap, #mProductsWrap{margin-top:24px;padding-top:24px;border-top:1px dashed var(--line);}
+  .modal-body ul.focus-list{margin:0;padding:0;list-style:none;}
+  .modal-body ul.focus-list li{position:relative;padding-left:20px;font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:9px;}
+  .modal-body ul.focus-list li:last-child{margin-bottom:0;}
+  .modal-body ul.focus-list li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal);}
+  .modal-body .products{display:flex;flex-direction:column;gap:14px;}
+  .modal-body .product-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--soft);}
+  .modal-body .product-card h5{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--navy);}
+  .modal-body .product-card p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--muted);}
+  .modal-body .product-card a{font-size:13px;font-weight:700;color:var(--teal-dark);text-decoration:none;}
+  .modal-body .product-card a:hover{text-decoration:underline;}
   .modal-close{
     position:absolute;top:18px;right:20px;z-index:2;
     width:38px;height:38px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
@@ -516,7 +527,7 @@
         <div>
           <h4>Digital Twin for Green Transportation</h4>
           <p class="theme"><b>Smart Mobility and Digital Cities</b> - intelligent transportation systems, low-emission mobility and urban digital twins.</p>
-          <p class="members">AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui and interns</p>
+          <p class="members">An Minh Ngoc (Leader), HQ Nghi, Nguyen Huu Truong, Nguyen Thanh Quang, Nguyen Toan Thang, Alex Bayen, Laurent El Ghaoui and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
@@ -524,7 +535,7 @@
         <div>
           <h4>Digital Twin for Green Transportation</h4>
           <p class="theme"><b>Giao thông thông minh và đô thị số</b> - hệ thống giao thông thông minh, di chuyển phát thải thấp và digital twin đô thị.</p>
-          <p class="members">AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui và các thực tập sinh</p>
+          <p class="members">An Minh Ngọc (Trưởng nhóm), HQ Nghi, Nguyễn Hữu Trường, Nguyễn Thành Quang, Nguyễn Toàn Thắng, Alex Bayen, Laurent El Ghaoui và các thực tập sinh</p>
         </div>
       </div>
 
@@ -533,7 +544,7 @@
         <div>
           <h4>Digital Twin for Fishery Management</h4>
           <p class="theme"><b>Sustainable Fisheries and Ecosystem Intelligence</b> - agent-based modeling, ecological simulation and optimization for natural resource management.</p>
-          <p class="members">NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen and interns</p>
+          <p class="members">NH Tri, P Auger, Ali Mousaoui, Nguyen Thi Tra My, NC Thanh, Nguyen Trong Nguyen, Tran Thi Quynh Anh and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
@@ -541,7 +552,7 @@
         <div>
           <h4>Digital Twin for Fishery Management</h4>
           <p class="theme"><b>Ngư nghiệp bền vững và trí tuệ hệ sinh thái</b> - mô hình tác tử, mô phỏng sinh thái và tối ưu hóa cho quản lý tài nguyên thiên nhiên.</p>
-          <p class="members">NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen và các thực tập sinh</p>
+          <p class="members">NH Tri, P Auger, Ali Mousaoui, Nguyễn Thị Trà My, NC Thanh, Nguyễn Trọng Nguyên, Trần Thị Quỳnh Anh và các thực tập sinh</p>
         </div>
       </div>
 
@@ -567,7 +578,7 @@
         <div>
           <h4>Digital Twin for Disaster Management &amp; Readiness</h4>
           <p class="theme"><b>Climate Resilience and Disaster Digital Twins</b> - flooding, erosion, coastal monitoring, environmental sensing and disaster risk management.</p>
-          <p class="members">DN Quang, TTH Phuong, Issac and interns</p>
+          <p class="members">DN Quang, Tran Thi Hoai Phuong, Nguyen Viet Hoang, Issac and interns</p>
         </div>
       </div>
       <div class="group lang-vi">
@@ -575,7 +586,7 @@
         <div>
           <h4>Digital Twin for Disaster Management &amp; Readiness</h4>
           <p class="theme"><b>Thích ứng khí hậu và digital twin phòng chống thiên tai</b> - ngập lụt, xói lở, giám sát vùng ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</p>
-          <p class="members">DN Quang, TTH Phuong, Issac và các thực tập sinh</p>
+          <p class="members">DN Quang, Trần Thị Hoài Phương, Nguyễn Việt Hoàng, Issac và các thực tập sinh</p>
         </div>
       </div>
 
@@ -644,6 +655,40 @@
         <div>
           <h4>TS. Bùi Việt Long</h4>
           <p>Nghiên cứu viên sau đại học - Mô hình bệnh truyền nhiễm, dịch tễ học không gian &amp; y tế số.</p>
+          <span class="more-hint">Xem hồ sơ →</span>
+        </div>
+      </a>
+
+      <a class="group wide lang-en" href="tran-thi-hoai-phuong.html" style="text-decoration:none;color:inherit;">
+        <div class="gi">TP</div>
+        <div>
+          <h4>MSc. Tran Thi Hoai Phuong</h4>
+          <p>PhD Student - Coastal &amp; disaster digital twins, shoreline change forecasting from satellite and video monitoring.</p>
+          <span class="more-hint">View profile →</span>
+        </div>
+      </a>
+      <a class="group wide lang-vi" href="tran-thi-hoai-phuong.html" style="text-decoration:none;color:inherit;">
+        <div class="gi">TP</div>
+        <div>
+          <h4>ThS. Trần Thị Hoài Phương</h4>
+          <p>Nghiên cứu sinh - Digital twin cho ven biển &amp; thiên tai, dự báo biến động đường bờ từ ảnh vệ tinh và camera giám sát.</p>
+          <span class="more-hint">Xem hồ sơ →</span>
+        </div>
+      </a>
+
+      <a class="group wide lang-en" href="nguyen-thi-tra-my.html" style="text-decoration:none;color:inherit;">
+        <div class="gi">TM</div>
+        <div>
+          <h4>Nguyen Thi Tra My</h4>
+          <p>PhD Student - Digital twins for fishery &amp; ecosystem management, applied mathematics and AI-based modeling.</p>
+          <span class="more-hint">View profile →</span>
+        </div>
+      </a>
+      <a class="group wide lang-vi" href="nguyen-thi-tra-my.html" style="text-decoration:none;color:inherit;">
+        <div class="gi">TM</div>
+        <div>
+          <h4>Nguyễn Thị Trà My</h4>
+          <p>Nghiên cứu sinh - Digital twin cho quản lý ngư nghiệp &amp; hệ sinh thái, toán ứng dụng và mô hình hóa dựa trên AI.</p>
           <span class="more-hint">Xem hồ sơ →</span>
         </div>
       </a>
@@ -752,6 +797,14 @@
       <p class="desc" id="mDesc"></p>
       <p class="lbl" id="mLblTeam">Members</p>
       <p class="people" id="mPeople"></p>
+      <div id="mFocusWrap" style="display:none">
+        <p class="lbl" id="mLblFocus">Current work</p>
+        <ul class="focus-list" id="mFocus"></ul>
+      </div>
+      <div id="mProductsWrap" style="display:none">
+        <p class="lbl" id="mLblProducts">Demo products</p>
+        <div class="products" id="mProducts"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -776,17 +829,33 @@
       '1': {
         title:'Digital Twin for Smart Charging',
         en:{ desc:"This group builds digital twin models of EV charging infrastructure - forecasting charging demand, optimizing charging schedules, and balancing load across the power grid, so cities can scale up electric mobility without overloading the electricity system.", people:"TTC Giang, TT Duc, Luca, DBK Linh and interns" },
-        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho hạ tầng sạc xe điện - dự báo nhu cầu sạc, tối ưu lịch sạc và cân bằng tải trên lưới điện, giúp thành phố mở rộng giao thông điện mà không gây quá tải hệ thống điện.", people:"TTC Giang, TT Duc, Luca, DBK Linh và các thực tập sinh" }
+        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho hạ tầng sạc xe điện - dự báo nhu cầu sạc, tối ưu lịch sạc và cân bằng tải trên lưới điện, giúp thành phố mở rộng giao thông điện mà không gây quá tải hệ thống điện.", people:"TTC Giang, TT Duc, Luca, DBK Linh và các thực tập sinh" },
+        products:[
+          { title:'EV-Solar Charging Simulator – VinUniversity Campus', demo:'https://longbv-dt-cosmos.hf.space/ev', en:"A live simulation of EV charging combined with solar generation on the VinUniversity campus, modeling charging demand, solar supply and grid load to test smart charging schedules.", vi:"Mô phỏng trực tiếp việc sạc xe điện kết hợp phát điện mặt trời tại khuôn viên VinUniversity - mô hình hóa nhu cầu sạc, nguồn điện mặt trời và tải lưới điện để thử nghiệm lịch sạc thông minh." }
+        ]
       },
       '2': {
         title:'Digital Twin for Green Transportation',
-        en:{ desc:"Focused on smart, low-emission mobility, this group models traffic flow, congestion, and emissions across the city to design greener transport systems, guided by international advisors Prof. Alex Bayen and Prof. Laurent El Ghaoui.", people:"AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui and interns" },
-        vi:{ desc:"Tập trung vào giao thông thông minh, phát thải thấp, nhóm mô phỏng dòng giao thông, ùn tắc và khí thải trên toàn thành phố để thiết kế hệ thống giao thông xanh hơn, dưới sự cố vấn của GS. Alex Bayen và GS. Laurent El Ghaoui.", people:"AM Ngoc, HQ Nghi, NH Truong, NT Quang, Alex Bayen, Laurent El Ghaoui và các thực tập sinh" }
+        en:{ desc:"Focused on smart, low-emission mobility, this group models traffic flow, congestion, and emissions across the city to design greener transport systems, guided by international advisors Prof. Alex Bayen and Prof. Laurent El Ghaoui.", people:"An Minh Ngoc (Leader), HQ Nghi, Nguyen Huu Truong, Nguyen Thanh Quang, Nguyen Toan Thang, Alex Bayen, Laurent El Ghaoui and interns" },
+        vi:{ desc:"Tập trung vào giao thông thông minh, phát thải thấp, nhóm mô phỏng dòng giao thông, ùn tắc và khí thải trên toàn thành phố để thiết kế hệ thống giao thông xanh hơn, dưới sự cố vấn của GS. Alex Bayen và GS. Laurent El Ghaoui.", people:"An Minh Ngọc (Trưởng nhóm), HQ Nghi, Nguyễn Hữu Trường, Nguyễn Thành Quang, Nguyễn Toàn Thắng, Alex Bayen, Laurent El Ghaoui và các thực tập sinh" },
+        focus:{
+          en:["Vehicle-flow navigation at intersections using multi-agent models","A three-player game-theory model for the state–enterprise–university problem","Game theory research"],
+          vi:["Điều hướng các dòng phương tiện tại ngã tư dựa trên mô hình đa tác tử","Mô hình 3 nhà trong lý thuyết trò chơi giải quyết bài toán nhà nước - doanh nghiệp - trường đại học","Nghiên cứu lý thuyết trò chơi"]
+        },
+        products:[
+          { title:'Digital Twin for Bus Network – Khánh Hòa', github:'https://github.com/hqnghi88/BusKhanhHoa', en:"Simulates and visualizes Khánh Hòa's bus network — routes, stops, vehicles and operations — with a multi-agent model plus Web + GIS, built from route, stop-location and GPS data.", vi:"Mô phỏng và trực quan hóa mạng lưới xe buýt tỉnh Khánh Hòa - tuyến, điểm dừng, phương tiện và vận hành - bằng mô hình đa tác tử kết hợp Web + GIS, xây dựng từ dữ liệu tuyến, điểm dừng và GPS." },
+          { title:'Digital Twin for Sa Pa', github:'https://github.com/peterjanmie/TaPhin_Manager', en:"Models Sa Pa's urban space and road network to simulate and analyze traffic and tourism-area activity, combining a multi-agent model with GIS on map, road-network and traffic data.", vi:"Mô phỏng không gian đô thị và mạng lưới đường Sa Pa để phân tích các hoạt động giao thông và khu du lịch, kết hợp mô hình đa tác tử với GIS trên dữ liệu bản đồ, mạng lưới đường và giao thông." },
+          { title:'Digital Twin for Sin Suối Hồ', github:'https://github.com/peterjanmie/TaPhin_Manager', en:"Digitizes the space and infrastructure of Sin Suối Hồ, visualizing local objects and simulating related activity with a multi-agent + GIS model built from spatial, map and terrain data.", vi:"Số hóa không gian và hạ tầng khu vực Sin Suối Hồ, trực quan hóa các đối tượng và mô phỏng các hoạt động liên quan bằng mô hình đa tác tử + GIS, xây dựng từ dữ liệu không gian, bản đồ và địa hình." }
+        ]
       },
       '3': {
         title:'Digital Twin for Fishery Management',
-        en:{ desc:"This group develops digital twin models of fish populations and marine ecosystems to support sustainable harvesting and protect biodiversity, combining mathematical biology with real fishery data.", people:"NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen and interns" },
-        vi:{ desc:"Nhóm phát triển mô hình digital twin cho quần thể cá và hệ sinh thái biển nhằm hỗ trợ khai thác bền vững và bảo vệ đa dạng sinh học, kết hợp sinh học toán học với dữ liệu ngư nghiệp thực tế.", people:"NH Tri, P Auger, Ali Mousaoui, NTT My, NC Thanh, NT Nguyen và các thực tập sinh" }
+        en:{ desc:"This group develops digital twin models of fish populations and marine ecosystems to support sustainable harvesting and protect biodiversity, combining mathematical biology with real fishery data.", people:"NH Tri, P Auger, Ali Mousaoui, Nguyen Thi Tra My, NC Thanh, Nguyen Trong Nguyen, Tran Thi Quynh Anh and interns" },
+        vi:{ desc:"Nhóm phát triển mô hình digital twin cho quần thể cá và hệ sinh thái biển nhằm hỗ trợ khai thác bền vững và bảo vệ đa dạng sinh học, kết hợp sinh học toán học với dữ liệu ngư nghiệp thực tế.", people:"NH Tri, P Auger, Ali Mousaoui, Nguyễn Thị Trà My, NC Thanh, Nguyễn Trọng Nguyên, Trần Thị Quỳnh Anh và các thực tập sinh" },
+        focus:{
+          en:["Digital-twin platforms for fisheries and ecosystem management","AI methods applied to health data and formal mathematics","High-performance simulation of population dynamics"],
+          vi:["Nền tảng digital twin cho quản lý ngư nghiệp và hệ sinh thái","Ứng dụng AI trong dữ liệu y tế và toán học hình thức","Mô phỏng hiệu năng cao cho động lực học quần thể"]
+        }
       },
       '4': {
         title:'Digital Twin for Public Health & Environmental Health',
@@ -795,8 +864,12 @@
       },
       '5': {
         title:'Digital Twin for Disaster Management & Readiness',
-        en:{ desc:"This group builds digital twin models of natural hazards - urban and river flooding, riverbank and coastal erosion, and the environmental conditions behind them - simulating rainfall, drainage, water flow and sediment transport to provide early warnings and help cities and provinces prepare for climate risk rather than react to it.", people:"DN Quang, TTH Phuong, Issac and interns" },
-        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho các loại hình thiên tai - ngập lụt đô thị và lũ sông, xói lở bờ sông và bờ biển, cùng các điều kiện môi trường đứng sau - mô phỏng mưa, thoát nước, dòng chảy và vận chuyển bùn cát để đưa ra cảnh báo sớm, giúp địa phương chủ động chuẩn bị trước rủi ro khí hậu thay vì chỉ ứng phó khi sự việc đã xảy ra.", people:"DN Quang, TTH Phuong, Issac và các thực tập sinh" }
+        en:{ desc:"This group builds digital twin models of natural hazards - urban and river flooding, riverbank and coastal erosion, and the environmental conditions behind them - simulating rainfall, drainage, water flow and sediment transport to provide early warnings and help cities and provinces prepare for climate risk rather than react to it.", people:"DN Quang, Tran Thi Hoai Phuong, Nguyen Viet Hoang, Issac and interns" },
+        vi:{ desc:"Nhóm xây dựng mô hình digital twin cho các loại hình thiên tai - ngập lụt đô thị và lũ sông, xói lở bờ sông và bờ biển, cùng các điều kiện môi trường đứng sau - mô phỏng mưa, thoát nước, dòng chảy và vận chuyển bùn cát để đưa ra cảnh báo sớm, giúp địa phương chủ động chuẩn bị trước rủi ro khí hậu thay vì chỉ ứng phó khi sự việc đã xảy ra.", people:"DN Quang, Trần Thị Hoài Phương, Nguyễn Việt Hoàng, Issac và các thực tập sinh" },
+        focus:{
+          en:["Shoreline-change forecasting","Coastal digital twin and bathymetry mapping","Flood-risk and reservoir-operations modeling"],
+          vi:["Dự báo biến động đường bờ","Digital twin ven biển và lập bản đồ địa hình đáy biển","Mô hình hóa rủi ro lũ lụt và vận hành hồ chứa"]
+        }
       },
       '6': {
         title:'Digital Twin for Governance & Sustainable Development',
@@ -805,8 +878,8 @@
       }
     };
     var LBL = {
-      en:{ about:'About the group', team:'Members', hint:'View details →' },
-      vi:{ about:'Giới thiệu nhóm', team:'Thành viên', hint:'Xem chi tiết →' }
+      en:{ about:'About the group', team:'Members', hint:'View details →', focus:'Current work', products:'Demo products', github:'View on GitHub →', demo:'Open live demo →' },
+      vi:{ about:'Giới thiệu nhóm', team:'Thành viên', hint:'Xem chi tiết →', focus:'Công việc hiện tại', products:'Sản phẩm demo', github:'Xem trên GitHub →', demo:'Mở bản demo →' }
     };
 
     var overlay = document.getElementById('groupModal');
@@ -821,6 +894,57 @@
       document.getElementById('mLblTeam').textContent = lab.team;
       document.getElementById('mDesc').textContent = d.desc;
       document.getElementById('mPeople').textContent = d.people;
+
+      var focusWrap = document.getElementById('mFocusWrap');
+      var focusList = document.getElementById('mFocus');
+      var focusItems = g.focus && g.focus[L];
+      focusList.innerHTML = '';
+      if(focusItems && focusItems.length){
+        document.getElementById('mLblFocus').textContent = lab.focus;
+        focusItems.forEach(function(item){
+          var li = document.createElement('li');
+          li.textContent = item;
+          focusList.appendChild(li);
+        });
+        focusWrap.style.display = '';
+      } else {
+        focusWrap.style.display = 'none';
+      }
+
+      var productsWrap = document.getElementById('mProductsWrap');
+      var productsHost = document.getElementById('mProducts');
+      productsHost.innerHTML = '';
+      if(g.products && g.products.length){
+        document.getElementById('mLblProducts').textContent = lab.products;
+        g.products.forEach(function(p){
+          var card = document.createElement('div');
+          card.className = 'product-card';
+          var h5 = document.createElement('h5');
+          h5.textContent = p.title;
+          var desc = document.createElement('p');
+          desc.textContent = p[L];
+          card.appendChild(h5);
+          card.appendChild(desc);
+          if(p.demo){
+            var ad = document.createElement('a');
+            ad.href = p.demo; ad.target = '_blank'; ad.rel = 'noopener';
+            ad.textContent = lab.demo;
+            ad.style.marginRight = p.github ? '16px' : '0';
+            card.appendChild(ad);
+          }
+          if(p.github){
+            var a = document.createElement('a');
+            a.href = p.github; a.target = '_blank'; a.rel = 'noopener';
+            a.textContent = lab.github;
+            card.appendChild(a);
+          }
+          productsHost.appendChild(card);
+        });
+        productsWrap.style.display = '';
+      } else {
+        productsWrap.style.display = 'none';
+      }
+
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
