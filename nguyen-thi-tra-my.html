@@ -3,33 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d16">
 <title>Nguyen Thi Tra My - COSMOS Lab, VinUniversity</title>
 <style>
   :root{
-    /* brand */
-    --teal:#0f9e86;
-    --teal-dark:#0a7d69;
-    --teal-soft:rgba(15,158,134,.10);
-    --amber:#c9791b;
-    /* neutrals - light & airy */
-    --navy:#1d2a3d;
-    --navy-2:#33415a;
-    --ink:#1f2836;
-    --muted:#647087;
-    --paper:#f7f9fc;
-    --card:#ffffff;
-    --line:#e6eaf1;
+    /* brand - brightened so the teal still reads on dark surfaces */
+    --teal:#1fbf9f;
+    /* kept the --teal-dark name for compatibility: on a dark ground the
+       "strong" accent has to be the LIGHTER tint, not the darker one */
+    --teal-dark:#5fe0c2;
+    --teal-soft:rgba(31,191,159,.14);
+    --amber:#e8a23d;
+    /* neutrals - dark & cinematic */
+    --navy:#eef3fa;
+    --navy-2:#b9c6d8;
+    --ink:#dae3f0;
+    --muted:#8d9bb2;
+    --paper:#080d16;
+    --card:#111c2e;
+    --line:#1f2c42;
     /* spacing scale */
-    --sec-y:clamp(34px,5vw,52px);
+    --sec-y:clamp(44px,6vw,76px);
     --gutter:clamp(16px,4vw,24px);
     --gap:18px;
     /* shape + depth */
     --r-sm:10px;
     --r:14px;
     --r-lg:18px;
-    --sh-sm:0 1px 2px rgba(20,30,50,.05);
-    --sh:0 4px 16px rgba(20,30,50,.06);
-    --sh-lg:0 12px 32px rgba(20,30,50,.09);
+    --sh-sm:0 1px 2px rgba(0,0,0,.4);
+    --sh:0 6px 20px rgba(0,0,0,.45);
+    --sh-lg:0 18px 44px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
@@ -54,8 +58,8 @@
   /* NAV */
   nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,0.82);
-    backdrop-filter:saturate(1.6) blur(12px);
+    background:rgba(8,13,22,0.72);
+    backdrop-filter:saturate(1.4) blur(14px);
     border-bottom:1px solid var(--line);
   }
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px;}
@@ -66,60 +70,60 @@
   .navlinks a:hover{color:var(--teal-dark);}
   .lang-switch{display:flex;gap:2px;background:var(--paper);border:1px solid var(--line);padding:3px;border-radius:99px;flex:none;}
   .lang-switch button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12px;min-height:36px;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.2s;font-family:inherit;}
-  .lang-switch button.active{background:var(--teal);color:#fff;}
+  .lang-switch button.active{background:var(--teal);color:#04211a;}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
   .hero::before{
     content:"";position:absolute;inset:0;
-    background:radial-gradient(900px 420px at 82% -12%, rgba(15,158,134,0.13), transparent 62%),
-               radial-gradient(760px 420px at -4% 112%, rgba(51,65,90,0.08), transparent 60%),
-               linear-gradient(180deg,#f2f7fb 0%,#ffffff 72%);
+    background:radial-gradient(900px 460px at 82% -12%, rgba(31,191,159,0.20), transparent 62%),
+               radial-gradient(760px 420px at -4% 112%, rgba(111,140,255,0.10), transparent 60%),
+               linear-gradient(180deg,#0b131f 0%,#080d16 76%);
   }
   .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:210px 1fr;gap:clamp(22px,4vw,40px);align-items:center;padding:clamp(28px,5vw,52px) var(--gutter);}
   .portrait{
     width:100%;max-width:210px;aspect-ratio:5/6;height:auto;object-fit:cover;object-position:center 22%;
-    border-radius:var(--r-lg);border:5px solid #fff;box-shadow:var(--sh-lg);
-    background:#e8edf5;
+    border-radius:var(--r-lg);border:4px solid rgba(255,255,255,0.10);box-shadow:var(--sh-lg);
+    background:#16223a;
   }
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;
     color:var(--teal-dark);font-weight:700;font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;
-    background:var(--teal-soft);border:1px solid rgba(15,158,134,0.22);
+    background:rgba(31,191,159,.12);border:1px solid rgba(95,224,194,0.30);
     padding:6px 12px;border-radius:99px;margin-bottom:14px;
   }
-  .hero h1{color:var(--navy);font-size:clamp(28px,5.2vw,42px);line-height:1.12;margin:0 0 8px;font-weight:800;letter-spacing:-.5px;}
+  .hero h1{color:#ffffff;font-size:clamp(30px,5.6vw,50px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-1.1px;text-wrap:balance;}
   .hero .role{color:var(--navy-2);font-size:clamp(15px,2vw,18px);margin:0 0 12px;font-weight:600;}
   .hero .role b{color:var(--teal-dark);}
   .hero p.lead{color:var(--muted);font-size:clamp(15px,1.9vw,17px);max-width:620px;margin:0 0 18px;}
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);}
   .stat .n{color:var(--navy);font-size:21px;font-weight:800;line-height:1;}
   .stat .l{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase;margin-top:5px;}
   .links{display:flex;gap:8px;flex-wrap:wrap;}
   .links a{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;
     text-decoration:none;font-size:14px;font-weight:700;
-    color:#fff;background:var(--teal);padding:9px 16px;border-radius:99px;transition:.2s;
+    color:#04211a;background:var(--teal);padding:9px 16px;border-radius:99px;transition:.2s;
   }
-  .links a.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .links a.ghost{background:var(--card);color:var(--navy);border:1px solid var(--line);}
   .links a:hover{transform:translateY(-1px);box-shadow:var(--sh);}
 
   /* SECTIONS */
   section{padding:var(--sec-y) 0;}
   section.alt{background:var(--card);}
   .kicker{color:var(--teal-dark);font-weight:700;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px;}
-  h2.sec-title{font-size:clamp(22px,3.4vw,30px);margin:0 0 10px;color:var(--navy);font-weight:800;max-width:760px;line-height:1.22;letter-spacing:-.4px;}
+  h2.sec-title{font-size:clamp(25px,4.2vw,40px);margin:0 0 12px;color:var(--navy);font-weight:800;max-width:22ch;line-height:1.12;letter-spacing:-.9px;text-wrap:balance;}
   p.sec-desc{color:var(--muted);font-size:clamp(15px,1.9vw,17px);max-width:760px;margin:0 0 26px;}
 
-  .bio p{font-size:clamp(15.5px,2vw,17.5px);color:#3c4657;max-width:860px;margin:0 0 14px;}
+  .bio p{font-size:clamp(15.5px,2vw,17.5px);color:var(--ink);max-width:860px;margin:0 0 14px;}
   .bio b{color:var(--navy);}
 
   /* CARDS */
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);}
   .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--sh-sm);transition:transform .18s, box-shadow .18s, border-color .18s;}
-  .card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:rgba(15,158,134,0.35);}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:rgba(95,224,194,0.42);}
   .card .num{width:38px;height:38px;border-radius:10px;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px;}
   .card h3{font-size:18px;margin:0 0 10px;color:var(--navy);font-weight:700;line-height:1.3;}
   .card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;}
@@ -152,7 +156,7 @@
   footer a:hover{text-decoration:underline;}
   footer .small{font-size:13.5px;color:var(--muted);max-width:560px;}
   footer .fname{color:var(--navy);font-weight:800;font-size:17px;margin-bottom:6px;}
-  footer .fnote{color:#94a0b5;}
+  footer .fnote{color:#7b899f;}
 
   @media(max-width:900px){
     .cards3,.cards2{grid-template-columns:1fr;}
@@ -207,7 +211,7 @@
   <div class="wrap">
     <img class="portrait" alt="Nguyen Thi Tra My"
          src="nguyen-thi-tra-my.jpg"
-         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%23e8edf5%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%230f9e86%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ETM%3C/text%3E%3C/svg%3E';">
+         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%2316223a%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%230f9e86%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ETM%3C/text%3E%3C/svg%3E';">
     <div>
       <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory · VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory · VinUniversity</span></span>
       <h1>Nguyễn Thị Trà My</h1>

@@ -3,33 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d16">
 <title>Assoc. Prof. Nguyễn Ngọc Doanh - COSMOS Lab, VinUniversity</title>
 <style>
   :root{
-    /* brand */
-    --teal:#0f9e86;
-    --teal-dark:#0a7d69;
-    --teal-soft:rgba(15,158,134,.10);
-    --amber:#c9791b;
-    /* neutrals - light & airy */
-    --navy:#1d2a3d;
-    --navy-2:#33415a;
-    --ink:#1f2836;
-    --muted:#647087;
-    --paper:#f7f9fc;
-    --card:#ffffff;
-    --line:#e6eaf1;
+    /* brand - brightened so the teal still reads on dark surfaces */
+    --teal:#1fbf9f;
+    /* kept the --teal-dark name for compatibility: on a dark ground the
+       "strong" accent has to be the LIGHTER tint, not the darker one */
+    --teal-dark:#5fe0c2;
+    --teal-soft:rgba(31,191,159,.14);
+    --amber:#e8a23d;
+    /* neutrals - dark & cinematic */
+    --navy:#eef3fa;
+    --navy-2:#b9c6d8;
+    --ink:#dae3f0;
+    --muted:#8d9bb2;
+    --paper:#080d16;
+    --card:#111c2e;
+    --line:#1f2c42;
     /* spacing scale */
-    --sec-y:clamp(34px,5vw,52px);
+    --sec-y:clamp(44px,6vw,76px);
     --gutter:clamp(16px,4vw,24px);
     --gap:18px;
     /* shape + depth */
     --r-sm:10px;
     --r:14px;
     --r-lg:18px;
-    --sh-sm:0 1px 2px rgba(20,30,50,.05);
-    --sh:0 4px 16px rgba(20,30,50,.06);
-    --sh-lg:0 12px 32px rgba(20,30,50,.09);
+    --sh-sm:0 1px 2px rgba(0,0,0,.4);
+    --sh:0 6px 20px rgba(0,0,0,.45);
+    --sh-lg:0 18px 44px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
@@ -54,8 +58,8 @@
   /* NAV */
   nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,0.82);
-    backdrop-filter:saturate(1.6) blur(12px);
+    background:rgba(8,13,22,0.72);
+    backdrop-filter:saturate(1.4) blur(14px);
     border-bottom:1px solid var(--line);
   }
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px;}
@@ -66,75 +70,59 @@
   .navlinks a:hover{color:var(--teal-dark);}
   .lang-switch{display:flex;gap:2px;background:var(--paper);border:1px solid var(--line);padding:3px;border-radius:99px;flex:none;}
   .lang-switch button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12px;min-height:36px;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.2s;font-family:inherit;}
-  .lang-switch button.active{background:var(--teal);color:#fff;}
+  .lang-switch button.active{background:var(--teal);color:#04211a;}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
   .hero::before{
     content:"";position:absolute;inset:0;
-    background:radial-gradient(900px 420px at 82% -12%, rgba(15,158,134,0.13), transparent 62%),
-               radial-gradient(760px 420px at -4% 112%, rgba(51,65,90,0.08), transparent 60%),
-               linear-gradient(180deg,#f2f7fb 0%,#ffffff 72%);
+    background:radial-gradient(900px 460px at 82% -12%, rgba(31,191,159,0.20), transparent 62%),
+               radial-gradient(760px 420px at -4% 112%, rgba(111,140,255,0.10), transparent 60%),
+               linear-gradient(180deg,#0b131f 0%,#080d16 76%);
   }
   .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:210px 1fr;gap:clamp(22px,4vw,40px);align-items:center;padding:clamp(28px,5vw,52px) var(--gutter);}
   .portrait{
     width:100%;max-width:210px;aspect-ratio:5/6;height:auto;object-fit:cover;object-position:center 22%;
-    border-radius:var(--r-lg);border:5px solid #fff;box-shadow:var(--sh-lg);
-    background:#e8edf5;
+    border-radius:var(--r-lg);border:4px solid rgba(255,255,255,0.10);box-shadow:var(--sh-lg);
+    background:#16223a;
   }
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;
     color:var(--teal-dark);font-weight:700;font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;
-    background:var(--teal-soft);border:1px solid rgba(15,158,134,0.22);
+    background:rgba(31,191,159,.12);border:1px solid rgba(95,224,194,0.30);
     padding:6px 12px;border-radius:99px;margin-bottom:14px;
   }
-  .hero h1{color:var(--navy);font-size:clamp(28px,5.2vw,42px);line-height:1.12;margin:0 0 8px;font-weight:800;letter-spacing:-.5px;}
+  .hero h1{color:#ffffff;font-size:clamp(30px,5.6vw,50px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-1.1px;text-wrap:balance;}
   .hero .role{color:var(--navy-2);font-size:clamp(15px,2vw,18px);margin:0 0 12px;font-weight:600;}
   .hero .role b{color:var(--teal-dark);}
   .hero p.lead{color:var(--muted);font-size:clamp(15px,1.9vw,17px);max-width:620px;margin:0 0 18px;}
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--sh-sm);}
   .stat .n{color:var(--navy);font-size:21px;font-weight:800;line-height:1;}
   .stat .l{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase;margin-top:5px;}
   .links{display:flex;gap:8px;flex-wrap:wrap;}
   .links a{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;
     text-decoration:none;font-size:14px;font-weight:700;
-    color:#fff;background:var(--teal);padding:9px 16px;border-radius:99px;transition:.2s;
+    color:#04211a;background:var(--teal);padding:9px 16px;border-radius:99px;transition:.2s;
   }
-  .links a.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .links a.ghost{background:var(--card);color:var(--navy);border:1px solid var(--line);}
   .links a:hover{transform:translateY(-1px);box-shadow:var(--sh);}
 
   /* SECTIONS */
   section{padding:var(--sec-y) 0;}
   section.alt{background:var(--card);}
   .kicker{color:var(--teal-dark);font-weight:700;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px;}
-  h2.sec-title{font-size:clamp(22px,3.4vw,30px);margin:0 0 10px;color:var(--navy);font-weight:800;max-width:760px;line-height:1.22;letter-spacing:-.4px;}
+  h2.sec-title{font-size:clamp(25px,4.2vw,40px);margin:0 0 12px;color:var(--navy);font-weight:800;max-width:22ch;line-height:1.12;letter-spacing:-.9px;text-wrap:balance;}
   p.sec-desc{color:var(--muted);font-size:clamp(15px,1.9vw,17px);max-width:760px;margin:0 0 26px;}
 
-  .bio p{font-size:clamp(15.5px,2vw,17.5px);color:#3c4657;max-width:860px;margin:0 0 14px;}
+  .bio p{font-size:clamp(15.5px,2vw,17.5px);color:var(--ink);max-width:860px;margin:0 0 14px;}
   .bio b{color:var(--navy);}
 
   /* CARDS */
-  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);}
-  .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--sh-sm);transition:transform .18s, box-shadow .18s, border-color .18s;}
-  .card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:rgba(15,158,134,0.35);}
-  .card .num{width:38px;height:38px;border-radius:10px;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px;}
-  .card h3{font-size:18px;margin:0 0 10px;color:var(--navy);font-weight:700;line-height:1.3;}
-  .card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;}
-  .card .tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .card .tag{font-size:12px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:4px 10px;border-radius:99px;}
-  .subhead{font-size:18px;color:var(--navy);font-weight:700;margin:28px 0 12px;}
 
   /* EDUCATION / TIMELINE */
-  .timeline{border-left:2px solid var(--line);padding-left:22px;margin-left:5px;}
-  .titem{position:relative;padding-bottom:22px;}
-  .titem:last-child{padding-bottom:0;}
-  .titem::before{content:"";position:absolute;left:-28px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--teal);border:3px solid var(--card);box-shadow:0 0 0 2px var(--teal);}
   .titem .yr{font-weight:800;color:var(--teal-dark);font-size:13px;letter-spacing:.3px;text-transform:uppercase;}
-  .titem h4{margin:3px 0 3px;font-size:17px;color:var(--navy);font-weight:700;}
-  .titem p{margin:0;color:var(--muted);font-size:15px;}
 
   /* PUBLICATIONS */
   .pub{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
@@ -152,11 +140,8 @@
   footer a:hover{text-decoration:underline;}
   footer .small{font-size:13.5px;color:var(--muted);max-width:560px;}
   footer .fname{color:var(--navy);font-weight:800;font-size:17px;margin-bottom:6px;}
-  footer .fnote{color:#94a0b5;}
+  footer .fnote{color:#7b899f;}
 
-  @media(max-width:900px){
-    .cards3,.cards2{grid-template-columns:1fr;}
-  }
   @media(max-width:820px){
     nav .wrap{height:auto;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;row-gap:8px;}
     .brand{order:1;}
@@ -174,63 +159,29 @@
     .pub{grid-template-columns:1fr;gap:2px;}
     .pub .yr{font-size:13px;}
     .links a{flex:1 1 auto;}
-    .timeline{padding-left:18px;}
-    .titem::before{left:-24px;}
-    .card{padding:20px 18px;}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
   }
 
   /* VISION */
-  .vision-text p{font-size:clamp(15.5px,2vw,17.5px);color:#3c4657;max-width:900px;margin:0 0 14px;}
-  .vision-text b{color:var(--navy);}
-  .grouplist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-  .grouprow{display:grid;grid-template-columns:38px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh-sm);}
-  .grouprow .gi{width:38px;height:38px;border-radius:10px;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;}
-  .grouprow h4{margin:0 0 3px;font-size:16px;color:var(--navy);font-weight:700;line-height:1.35;}
-  .grouprow p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5;}
-  .lab-link{display:inline-flex;align-items:center;min-height:38px;margin-top:14px;font-weight:700;color:var(--teal-dark);text-decoration:none;font-size:15px;}
-  .lab-link:hover{text-decoration:underline;}
   .vision-goal{
-    background:linear-gradient(135deg,#f0faf7,#f4f8fc);border:1px solid rgba(15,158,134,0.24);
-    color:#3c4657;border-radius:var(--r-lg);padding:22px 24px;margin-top:26px;font-size:16px;max-width:900px;
+    background:linear-gradient(135deg,rgba(31,191,159,.12),rgba(17,28,46,.92));border:1px solid rgba(95,224,194,0.28);
+    color:var(--ink);border-radius:var(--r-lg);padding:22px 24px;margin-top:26px;font-size:16px;max-width:900px;
   }
-  .vision-goal b{color:var(--teal-dark);}
 
   /* PUBLICATION EXTRAS */
   .pubfilter{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;}
-  .pubfilter button{border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-weight:700;font-size:13.5px;min-height:40px;padding:8px 15px;border-radius:99px;cursor:pointer;transition:.15s;}
-  .pubfilter button:hover{border-color:rgba(15,158,134,0.4);color:var(--teal-dark);}
-  .pubfilter button.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .pubfilter button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:700;font-size:13.5px;min-height:40px;padding:8px 15px;border-radius:99px;cursor:pointer;transition:.15s;}
+  .pubfilter button:hover{border-color:rgba(95,224,194,0.45);color:var(--teal-dark);}
+  .pubfilter button.active{background:var(--teal);color:#04211a;border-color:var(--teal);}
   .pill.bio{background:var(--teal-soft);color:var(--teal-dark);}
-  .pill.abm{background:rgba(51,65,90,0.10);color:var(--navy-2);}
-  .pill.dt{background:rgba(201,121,27,0.14);color:var(--amber);}
+  .pill.abm{background:rgba(185,198,216,0.14);color:var(--navy-2);}
+  .pill.dt{background:rgba(232,162,61,0.16);color:var(--amber);}
 
   /* NETWORK - dark data canvases framed in a light card */
-  .netcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh);}
-  .netcard.light{background:#fff;}
-  #coauthorNet{height:clamp(360px,58vw,540px);width:100%;border-radius:var(--r);background:#0a0f30;}
-  #worldmap{width:100%;border-radius:var(--r);background:#0a0f30;overflow:hidden;}
-  #worldmap svg{display:block;width:100%;height:auto;}
-  #affbars{padding:8px 5px 3px;}
-  .bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px;}
-  .bar-row .nm{width:min(250px,38vw);text-align:right;color:#3c4657;font-weight:600;flex:none;line-height:1.25;}
-  .bar-row .track{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;height:20px;overflow:hidden;}
-  .bar-row .fill{height:100%;border-radius:6px;transition:width .8s ease;}
-  .bar-row .val{width:28px;color:var(--muted);font-weight:800;flex:none;}
-  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 5px 3px;}
-  .legend span{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600;}
-  .legend i{width:13px;height:13px;border-radius:50%;display:inline-block;}
 
-  @media(max-width:900px){
-    .grouplist{grid-template-columns:1fr;}
-  }
-  @media(max-width:560px){
-    .bar-row{flex-wrap:wrap;gap:6px;}
-    .bar-row .nm{width:100%;text-align:left;font-size:13.5px;}
-    .bar-row .track{flex:1 1 auto;}
-  }
+
 </style>
 </head>
 <body class="lang-en">
@@ -240,10 +191,7 @@
     <a class="brand" href="index.html"><span class="dot"></span>COSMOS&nbsp;·&nbsp;People</a>
     <div class="navlinks">
       <a href="#about"><span class="lang-en">About</span><span class="lang-vi">Giới thiệu</span></a>
-      <a href="#vision"><span class="lang-en">Vision</span><span class="lang-vi">Tầm nhìn</span></a>
-      <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span></a>
       <a href="#publications"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></a>
-      <a href="#network"><span class="lang-en">Network</span><span class="lang-vi">Mạng lưới</span></a>
       <a href="index.html"><span class="lang-en">COSMOS Lab</span><span class="lang-vi">COSMOS Lab</span></a>
     </div>
     <div class="lang-switch">
@@ -258,7 +206,7 @@
   <div class="wrap">
     <img class="portrait" alt="Nguyễn Ngọc Doanh"
          src="https://vinuni.edu.vn/wp-content/uploads/2024/09/Nguyen-Ngoc-Doanh-Faculty-CBM.jpg"
-         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%23e8edf5%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%230f9e86%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ENND%3C/text%3E%3C/svg%3E';">
+         onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22300%22%3E%3Crect width=%22250%22 height=%22300%22 fill=%22%2316223a%22/%3E%3Ctext x=%22125%22 y=%22175%22 font-size=%2290%22 fill=%22%230f9e86%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22%3ENND%3C/text%3E%3C/svg%3E';">
     <div>
       <span class="eyebrow"><span class="lang-en">COSMOS Research Laboratory · VinUniversity</span><span class="lang-vi">COSMOS Research Laboratory · VinUniversity</span></span>
       <h1>Nguyễn Ngọc Doanh</h1>
@@ -273,7 +221,7 @@
       <div class="stats">
         <div class="stat"><div class="n">47+</div><div class="l"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span></div></div>
         <div class="stat"><div class="n">340+</div><div class="l"><span class="lang-en">Citations</span><span class="lang-vi">Trích dẫn</span></div></div>
-        <div class="stat"><div class="n">3</div><div class="l"><span class="lang-en">Research pillars</span><span class="lang-vi">Trụ cột NC</span></div></div>
+        
       </div>
       <div class="links">
         <a href="https://scholar.google.com/citations?user=IakvVIoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
@@ -299,144 +247,6 @@
       <span class="lang-en">Before VinUniversity he held research positions at the Vietnam Institute for Advanced Study in Mathematics (VIASM) and at UMMISCO / IRD in France, and was a lecturer at Thuyloi University. He is a long-standing member of the <b>GAMA</b> agent-based modeling community and collaborates internationally on aggregation methods, metapopulation theory, and robust optimization.</span>
       <span class="lang-vi">Trước khi về VinUniversity, ông từng nghiên cứu tại Viện Nghiên cứu cao cấp về Toán (VIASM) và tại UMMISCO / IRD (Pháp), và là giảng viên Trường Đại học Thủy lợi. Ông là thành viên lâu năm của cộng đồng mô hình tác tử <b>GAMA</b>, hợp tác quốc tế về phương pháp gộp biến, lý thuyết siêu quần thể và tối ưu bền vững.</span>
     </p>
-  </div>
-</section>
-
-<!-- VISION -->
-<section id="vision" class="alt">
-  <div class="wrap">
-    <div class="kicker"><span class="lang-en">Research Vision</span><span class="lang-vi">Tầm nhìn nghiên cứu</span></div>
-    <h2 class="sec-title"><span class="lang-en">Computational Intelligence for Digital Twin-enabled Sustainable Systems</span><span class="lang-vi">Trí tuệ tính toán cho các hệ thống bền vững vận hành bằng Digital Twin</span></h2>
-    <p class="sec-desc"><span class="lang-en">One computational platform, many societal challenges - a long-term interdisciplinary research program.</span><span class="lang-vi">Một nền tảng tính toán chung cho nhiều thách thức xã hội - một chương trình nghiên cứu liên ngành dài hạn.</span></p>
-
-    <div class="vision-text">
-      <p>
-        <span class="lang-en">His long-term research vision is to establish <b>Computational Intelligence for Digital Twin-enabled Sustainable Systems</b>, an interdisciplinary program that integrates artificial intelligence, digital twin technologies, multi-source sensing, simulation, optimization, Geographic Information Systems (GIS) and data science to support intelligent monitoring, prediction and decision-making for complex socio-environmental systems.</span>
-        <span class="lang-vi">Tầm nhìn nghiên cứu dài hạn của ông là xây dựng chương trình liên ngành <b>Trí tuệ tính toán cho các hệ thống bền vững vận hành bằng Digital Twin</b>, tích hợp trí tuệ nhân tạo, công nghệ digital twin, cảm biến đa nguồn, mô phỏng, tối ưu hóa, hệ thông tin địa lý (GIS) và khoa học dữ liệu nhằm hỗ trợ giám sát, dự báo và ra quyết định thông minh cho các hệ kinh tế - xã hội - môi trường phức hợp.</span>
-      </p>
-      <p>
-        <span class="lang-en">The central premise is that many of today's grand societal challenges - sustainable transportation, climate resilience, disaster management, fisheries sustainability, public health, tourism and digital governance - share a common computational foundation. Although these systems differ in their operational contexts, they all require the same scientific capabilities: continuous acquisition of heterogeneous data, dynamic digital representation of physical systems, predictive modeling of complex interactions, and intelligent decision support for adaptive management.</span>
-        <span class="lang-vi">Tiền đề trung tâm là phần lớn các thách thức xã hội lớn hiện nay - giao thông bền vững, thích ứng khí hậu, quản lý thiên tai, ngư nghiệp bền vững, y tế công cộng, du lịch và quản trị số - đều chia sẻ một nền tảng tính toán chung. Dù khác nhau về bối cảnh vận hành, các hệ này đều đòi hỏi cùng những năng lực khoa học: thu nhận liên tục dữ liệu không đồng nhất, biểu diễn số động của hệ vật lý, mô hình hóa dự báo các tương tác phức hợp, và hỗ trợ ra quyết định thông minh cho quản lý thích ứng.</span>
-      </p>
-      <p>
-        <span class="lang-en">Rather than developing isolated solutions for individual application domains, his research focuses on building a general computational intelligence framework that enables digital twin systems to <b>continuously synchronize with the physical world, learn from heterogeneous data streams, simulate future scenarios and recommend optimal interventions</b>. This platform-oriented perspective allows methodological advances to be transferred across domains while maintaining a coherent and scalable research agenda.</span>
-        <span class="lang-vi">Thay vì phát triển các giải pháp riêng lẻ cho từng lĩnh vực ứng dụng, nghiên cứu của ông tập trung xây dựng một khung trí tuệ tính toán tổng quát, cho phép hệ digital twin <b>đồng bộ liên tục với thế giới thực, học từ các luồng dữ liệu không đồng nhất, mô phỏng kịch bản tương lai và đề xuất can thiệp tối ưu</b>. Cách tiếp cận lấy nền tảng làm trung tâm giúp chuyển giao tiến bộ phương pháp giữa nhiều lĩnh vực mà vẫn giữ một chương trình nghiên cứu mạch lạc và mở rộng được.</span>
-      </p>
-    </div>
-
-    <h3 class="subhead"><span class="lang-en">Four interconnected scientific thrusts</span><span class="lang-vi">Bốn hướng khoa học liên kết</span></h3>
-    <div class="cards2">
-      <div class="card">
-        <div class="num">1</div>
-        <h3><span class="lang-en">Intelligent sensing &amp; data integration</span><span class="lang-vi">Cảm biến thông minh &amp; tích hợp dữ liệu</span></h3>
-        <p><span class="lang-en">Methodologies that combine satellite imagery, UAVs, IoT sensors, computer vision, GIS and numerical simulation into continuously updated digital twins.</span><span class="lang-vi">Phương pháp kết hợp ảnh vệ tinh, UAV, cảm biến IoT, thị giác máy tính, GIS và mô phỏng số thành các digital twin cập nhật liên tục.</span></p>
-        <div class="tags"><span class="tag">Remote sensing</span><span class="tag">UAV</span><span class="tag">IoT</span><span class="tag">GIS</span></div>
-      </div>
-      <div class="card">
-        <div class="num">2</div>
-        <h3><span class="lang-en">Computational models of system dynamics</span><span class="lang-vi">Mô hình tính toán cho động lực hệ thống</span></h3>
-        <p><span class="lang-en">Models that integrate AI, digital twins, agent-based modeling, optimization and physics-informed simulation to capture system dynamics and predict future behavior.</span><span class="lang-vi">Mô hình tích hợp AI, digital twin, mô hình tác tử, tối ưu hóa và mô phỏng gắn với quy luật vật lý để nắm bắt động lực hệ thống và dự báo hành vi tương lai.</span></p>
-        <div class="tags"><span class="tag">Agent-based modeling</span><span class="tag">Physics-informed</span></div>
-      </div>
-      <div class="card">
-        <div class="num">3</div>
-        <h3><span class="lang-en">Intelligence for decision-making</span><span class="lang-vi">Trí tuệ cho ra quyết định</span></h3>
-        <p><span class="lang-en">Algorithms for prediction, uncertainty quantification, optimization and adaptive decision-making, moving digital twins beyond visualization toward intelligent reasoning and autonomous decision support.</span><span class="lang-vi">Thuật toán cho dự báo, định lượng bất định, tối ưu hóa và ra quyết định thích ứng, đưa digital twin vượt khỏi mức trực quan hóa để tiến tới suy luận thông minh và hỗ trợ quyết định tự động.</span></p>
-        <div class="tags"><span class="tag">Uncertainty</span><span class="tag">Optimization</span><span class="tag">Decision support</span></div>
-      </div>
-      <div class="card">
-        <div class="num">4</div>
-        <h3><span class="lang-en">Translation into deployable solutions</span><span class="lang-vi">Chuyển giao thành giải pháp triển khai được</span></h3>
-        <p><span class="lang-en">Close collaboration with government agencies, industry partners and international research institutions, so that scientific advances generate tangible societal impact, technology transfer and interdisciplinary funding.</span><span class="lang-vi">Hợp tác chặt chẽ với cơ quan nhà nước, đối tác doanh nghiệp và viện nghiên cứu quốc tế, để tiến bộ khoa học tạo tác động xã hội cụ thể, chuyển giao công nghệ và tài trợ nghiên cứu liên ngành.</span></p>
-        <div class="tags"><span class="tag">Technology transfer</span><span class="tag">Policy impact</span></div>
-      </div>
-    </div>
-
-    <h3 class="subhead"><span class="lang-en">COSMOS Lab - a shared computational platform</span><span class="lang-vi">COSMOS Lab - một nền tảng tính toán dùng chung</span></h3>
-    <div class="vision-text">
-      <p>
-        <span class="lang-en">To realize this vision he is establishing the <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) as a multidisciplinary laboratory dedicated to AI-enabled digital twin technologies. Rather than organizing research around isolated application areas, the lab is structured around a shared computational platform where methodological innovations are jointly developed and then translated into domain-specific applications.</span>
-        <span class="lang-vi">Để hiện thực hóa tầm nhìn này, ông đang xây dựng <b>COSMOS Lab</b> (COmplex Socio-environMental systems: a computational intelligence approach to develop digital twin platfOrm for Sustainability science) như một phòng thí nghiệm đa ngành về công nghệ digital twin dựa trên AI. Thay vì tổ chức nghiên cứu theo từng lĩnh vực ứng dụng riêng lẻ, phòng thí nghiệm được tổ chức quanh một nền tảng tính toán dùng chung, nơi các đổi mới về phương pháp được phát triển chung rồi chuyển thành ứng dụng cho từng lĩnh vực.</span>
-      </p>
-    </div>
-    <div class="grouplist">
-      <div class="grouprow">
-        <div class="gi">1</div>
-        <div>
-          <h4>Smart Mobility and Digital Cities</h4>
-          <p><span class="lang-en">Intelligent transportation systems, sustainable mobility, urban digital twins and smart city infrastructure.</span><span class="lang-vi">Hệ thống giao thông thông minh, di chuyển bền vững, digital twin đô thị và hạ tầng thành phố thông minh.</span></p>
-        </div>
-      </div>
-      <div class="grouprow">
-        <div class="gi">2</div>
-        <div>
-          <h4>Climate Resilience and Disaster Digital Twins</h4>
-          <p><span class="lang-en">Digital twins for flood forecasting, coastal monitoring, environmental sensing and disaster risk management.</span><span class="lang-vi">Digital twin cho dự báo lũ, giám sát ven biển, quan trắc môi trường và quản lý rủi ro thiên tai.</span></p>
-        </div>
-      </div>
-      <div class="grouprow">
-        <div class="gi">3</div>
-        <div>
-          <h4>Sustainable Fisheries and Ecosystem Intelligence</h4>
-          <p><span class="lang-en">Agent-based modeling, ecological simulation, optimization and digital twins for fisheries and natural resource management.</span><span class="lang-vi">Mô hình tác tử, mô phỏng sinh thái, tối ưu hóa và digital twin cho ngư nghiệp và quản lý tài nguyên thiên nhiên.</span></p>
-        </div>
-      </div>
-      <div class="grouprow">
-        <div class="gi">4</div>
-        <div>
-          <h4>Digital Epidemiology and Public Health Intelligence</h4>
-          <p><span class="lang-en">Computational intelligence for disease surveillance, epidemiological modeling, population health and health system resilience.</span><span class="lang-vi">Trí tuệ tính toán cho giám sát dịch bệnh, mô hình dịch tễ, sức khỏe dân số và khả năng chống chịu của hệ thống y tế.</span></p>
-        </div>
-      </div>
-      <div class="grouprow">
-        <div class="gi">5</div>
-        <div>
-          <h4>Digital Governance and Sustainable Development</h4>
-          <p><span class="lang-en">Digital twin platforms for tourism, regional development, digital government, socio-economic monitoring and evidence-based policy support.</span><span class="lang-vi">Nền tảng digital twin cho du lịch, phát triển vùng, chính phủ số, giám sát kinh tế - xã hội và hỗ trợ chính sách dựa trên bằng chứng.</span></p>
-        </div>
-      </div>
-    </div>
-    <div class="vision-text" style="margin-top:22px">
-      <p>
-        <span class="lang-en">Although these groups address different societal challenges, they rest on a common scientific foundation. Multi-source sensing, machine learning, optimization, simulation, agent-based modeling, geospatial analytics and digital twin technologies are developed as <b>reusable computational building blocks</b> that can be adapted across domains, enabling knowledge transfer between groups and accelerating scalable solutions for sustainable development.</span>
-        <span class="lang-vi">Dù giải quyết những thách thức xã hội khác nhau, các nhóm đều dựa trên một nền tảng khoa học chung. Cảm biến đa nguồn, học máy, tối ưu hóa, mô phỏng, mô hình tác tử, phân tích không gian địa lý và công nghệ digital twin được phát triển thành <b>các khối tính toán dùng lại được</b>, có thể thích ứng cho nhiều lĩnh vực, giúp chuyển giao tri thức giữa các nhóm và đẩy nhanh những giải pháp mở rộng được cho phát triển bền vững.</span>
-      </p>
-      <a class="lab-link" href="index.html"><span class="lang-en">See the full COSMOS Lab programme →</span><span class="lang-vi">Xem toàn bộ chương trình COSMOS Lab →</span></a>
-    </div>
-
-    <div class="vision-goal">
-      <span class="lang-en">The long-term objective is to establish COSMOS Lab as a <b>leading research center in Asia for computational intelligence and digital twin-enabled sustainable systems</b>, positioning VinUniversity as an internationally recognized hub for interdisciplinary AI research addressing complex societal challenges through scalable computational technologies.</span>
-      <span class="lang-vi">Mục tiêu dài hạn là đưa COSMOS Lab trở thành <b>trung tâm nghiên cứu hàng đầu châu Á về trí tuệ tính toán và các hệ thống bền vững vận hành bằng digital twin</b>, đưa VinUniversity thành điểm đến được quốc tế công nhận cho nghiên cứu AI liên ngành, giải quyết các thách thức xã hội phức hợp bằng công nghệ tính toán mở rộng được.</span>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section id="research">
-  <div class="wrap">
-    <div class="kicker"><span class="lang-en">Research Directions</span><span class="lang-vi">Hướng nghiên cứu</span></div>
-    <h2 class="sec-title"><span class="lang-en">Three connected research pillars</span><span class="lang-vi">Ba trụ cột nghiên cứu liên kết</span></h2>
-    <p class="sec-desc"><span class="lang-en">From mathematical theory to deployable digital-twin platforms for cities.</span><span class="lang-vi">Từ lý thuyết toán học tới nền tảng digital twin triển khai được cho đô thị.</span></p>
-    <div class="cards3">
-      <div class="card">
-        <div class="num">1</div>
-        <h3><span class="lang-en">Agent-Based Modeling &amp; Complex Systems</span><span class="lang-vi">Mô hình tác tử &amp; Hệ phức hợp</span></h3>
-        <p><span class="lang-en">Multi-level agent-based models and serious simulation games (GAMA platform), and formal methods for linking individual-based models to dynamical systems.</span><span class="lang-vi">Mô hình tác tử đa cấp và trò chơi mô phỏng nghiêm túc (nền tảng GAMA), cùng phương pháp hình thức nối mô hình cá thể với hệ động lực.</span></p>
-        <div class="tags"><span class="tag">GAMA</span><span class="tag">Serious games</span><span class="tag">Multi-level ABM</span></div>
-      </div>
-      <div class="card">
-        <div class="num">2</div>
-        <h3><span class="lang-en">Mathematical Biology &amp; Fisheries</span><span class="lang-vi">Sinh học toán học &amp; Ngư nghiệp</span></h3>
-        <p><span class="lang-en">Metapopulation dynamics, aggregation of variables, emergence, and maximum sustainable yield in spatially connected predator-prey and fishing systems.</span><span class="lang-vi">Động lực siêu quần thể, gộp biến, hiện tượng trồi, và sản lượng bền vững tối đa trong hệ thú-mồi và đánh bắt liên kết không gian.</span></p>
-        <div class="tags"><span class="tag">Metapopulations</span><span class="tag">MSY</span><span class="tag">Emergence</span></div>
-      </div>
-      <div class="card">
-        <div class="num">3</div>
-        <h3><span class="lang-en">Digital Twins for Sustainable Cities</span><span class="lang-vi">Digital Twin cho đô thị bền vững</span></h3>
-        <p><span class="lang-en">Digital-twin frameworks and robust optimization for EV charging infrastructure, waste management, flood modeling, and environment-health coupling.</span><span class="lang-vi">Khung digital twin và tối ưu bền vững cho hạ tầng sạc xe điện, quản lý rác thải, mô hình lũ và gắn kết môi trường - sức khỏe.</span></p>
-        <div class="tags"><span class="tag">Digital twin</span><span class="tag">EV charging</span><span class="tag">Robust optimization</span></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -468,39 +278,6 @@
   </div>
 </section>
 
-<!-- NETWORK -->
-<section id="network">
-  <div class="wrap">
-    <div class="kicker"><span class="lang-en">Collaboration Network</span><span class="lang-vi">Mạng lưới hợp tác</span></div>
-    <h2 class="sec-title"><span class="lang-en">International collaboration, mapped from OpenAlex</span><span class="lang-vi">Hợp tác quốc tế, dựng từ OpenAlex</span></h2>
-    <p class="sec-desc"><span class="lang-en">Built live from <b>54 indexed works (2008-2026)</b> spanning <b>16 countries</b> and <b>40+ institutions</b>, aggregated from the OpenAlex catalog across his career (Thuyloi → IRD France → VinUniversity).</span><span class="lang-vi">Dựng trực tiếp từ <b>54 công trình (2008-2026)</b> trải trên <b>16 quốc gia</b> và hơn <b>40 cơ quan</b>, tổng hợp từ danh mục OpenAlex qua suốt sự nghiệp (Thủy lợi → IRD Pháp → VinUniversity).</span></p>
-
-    <h3 class="subhead"><span class="lang-en">① Collaboration map - by country</span><span class="lang-vi">① Bản đồ hợp tác - theo quốc gia</span></h3>
-    <div class="netcard">
-      <div id="worldmap"></div>
-      <div class="legend" id="maplegend"></div>
-    </div>
-
-    <h3 class="subhead"><span class="lang-en">② Top collaborating institutions - by affiliation</span><span class="lang-vi">② Cơ quan hợp tác hàng đầu - theo affiliation</span></h3>
-    <div class="netcard light">
-      <div id="affbars"></div>
-      <div class="legend" id="afflegend"></div>
-    </div>
-
-    <h3 class="subhead"><span class="lang-en">③ Co-author network</span><span class="lang-vi">③ Mạng đồng tác giả</span></h3>
-    <div class="netcard">
-      <div id="coauthorNet"></div>
-      <div class="legend">
-        <span><i style="background:#17b899"></i><span class="lang-en">Math Biology &amp; Fisheries</span><span class="lang-vi">Sinh học toán &amp; Ngư nghiệp</span></span>
-        <span><i style="background:#6f8cff"></i><span class="lang-en">Agent-Based Modeling</span><span class="lang-vi">Mô hình tác tử</span></span>
-        <span><i style="background:#e8a23d"></i><span class="lang-en">Digital Twins &amp; Optimization</span><span class="lang-vi">Digital Twin &amp; Tối ưu</span></span>
-        <span><i style="background:#ffffff;border:2px solid #17b899"></i><span class="lang-en">Doanh (center)</span><span class="lang-vi">Doanh (trung tâm)</span></span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div>
@@ -509,8 +286,8 @@
         <span class="lang-en">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hanoi, Vietnam</span>
         <span class="lang-vi">COSMOS Research Laboratory · Center for Environmental Intelligence · VinUniversity · Hà Nội, Việt Nam</span>
         <br><br>
-        <span class="lang-en fnote">Country map &amp; affiliation chart from OpenAlex (54 works, author IDs merged across career); other data from VinUni, dblp, ResearchGate, Google Scholar. Metrics are approximate - please verify email &amp; figures before publishing.</span>
-        <span class="lang-vi fnote">Bản đồ quốc gia &amp; biểu đồ affiliation lấy từ OpenAlex (54 công trình, gộp các author ID qua sự nghiệp); dữ liệu khác từ VinUni, dblp, ResearchGate, Google Scholar. Số liệu mang tính ước lượng - vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
+        <span class="lang-en fnote">Data compiled from VinUni, dblp, ResearchGate and Google Scholar. Metrics are approximate - please verify email &amp; figures before publishing.</span>
+        <span class="lang-vi fnote">Dữ liệu tổng hợp từ VinUni, dblp, ResearchGate và Google Scholar. Số liệu mang tính ước lượng - vui lòng xác minh email &amp; số liệu trước khi công bố.</span>
       </div>
     </div>
     <div style="text-align:right">
@@ -542,154 +319,6 @@
       });
     });
   });
-
-  // Co-authorship network - dependency-free SVG (no external library)
-  var C={bio:'#17b899', abm:'#6f8cff', dt:'#e8a23d'};
-  var authors=[
-    // [name, group, jointPapers]
-    ['P. Auger','bio',6],['T. Nguyen-Huu','bio',6],['A. Moussaoui','bio',2],
-    ['A. Drogoul','abm',3],['P. Taillandier','abm',2],['L. Biré','abm',1],
-    ['Q. N. Phung','abm',1],['D. A. Phung','abm',1],['T. T. C. Giang','abm',1],
-    ['L. El Ghaoui','dt',5],['L. Ambrosino','dt',4],['G. C. Calafiore','dt',3],
-    ['L. Do-Bui-Khanh','dt',4],['T. D. Tran','dt',2],['K. M. Nguyen','dt',2],
-    ['R. Zorgati','dt',1],['T. H. Nguyen','dt',2],['H. Q. Nghi','dt',2],
-    ['H. M. Hoang','dt',1],['H. T. M. Chu','dt',1]
-  ];
-  var NS='http://www.w3.org/2000/svg';
-  var W=1000,H=560,cx=500,cy=280,n=authors.length;
-  function el(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e;}
-  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',height:'100%'});
-  svg.style.display='block';
-  var eg=el('g',{}), ng=el('g',{});
-  svg.appendChild(eg);svg.appendChild(ng);
-  var pos=[];
-  authors.forEach(function(a,i){
-    var ang=(-90 + i*(360/n))*Math.PI/180;
-    var r=205 + (i%2?34:0);
-    pos.push({x:cx+r*Math.cos(ang),y:cy+r*Math.sin(ang),ang:ang,a:a});
-  });
-  pos.forEach(function(p){
-    p.edge=el('line',{x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:C[p.a[1]],
-      'stroke-opacity':0.28,'stroke-width':1+p.a[2]*0.7});
-    eg.appendChild(p.edge);
-  });
-  pos.forEach(function(p){
-    var rad=7+p.a[2]*2.1, right=Math.cos(p.ang)>=-0.15;
-    var g=el('g',{}); g.style.cursor='default';
-    var c=el('circle',{cx:p.x,cy:p.y,r:rad,fill:C[p.a[1]],stroke:'#0a0f30','stroke-width':2});
-    var ti=el('title',{}); ti.textContent=p.a[0]+' - '+p.a[2]+' joint paper(s)'; c.appendChild(ti);
-    var lbl=el('text',{x:p.x+(right?rad+6:-(rad+6)),y:p.y+4,'text-anchor':right?'start':'end',
-      fill:'#dfe4f7','font-size':13,'font-family':"'Segoe UI',Arial,sans-serif"});
-    lbl.textContent=p.a[0];
-    g.appendChild(c);g.appendChild(lbl);
-    g.addEventListener('mouseenter',function(){
-      p.edge.setAttribute('stroke-opacity',0.95);p.edge.setAttribute('stroke-width',2+p.a[2]);
-      c.setAttribute('r',rad+2);lbl.setAttribute('font-weight',700);lbl.setAttribute('fill','#ffffff');});
-    g.addEventListener('mouseleave',function(){
-      p.edge.setAttribute('stroke-opacity',0.28);p.edge.setAttribute('stroke-width',1+p.a[2]*0.7);
-      c.setAttribute('r',rad);lbl.setAttribute('font-weight',400);lbl.setAttribute('fill','#dfe4f7');});
-    ng.appendChild(g);
-  });
-  var cg=el('g',{});
-  cg.appendChild(el('circle',{cx:cx,cy:cy,r:44,fill:'#0a0f30',stroke:'#17b899','stroke-width':4}));
-  var l1=el('text',{x:cx,y:cy-4,'text-anchor':'middle',fill:'#fff','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l1.textContent='Nguyễn Ngọc';
-  var l2=el('text',{x:cx,y:cy+14,'text-anchor':'middle',fill:'#17b899','font-size':14,'font-weight':800,'font-family':"'Segoe UI',Arial,sans-serif"});l2.textContent='Doanh';
-  cg.appendChild(l1);cg.appendChild(l2);ng.appendChild(cg);
-  document.getElementById('coauthorNet').appendChild(svg);
-
-  // ===== Country colours (shared by map + affiliations) =====
-  var CC={VN:'#17b899',FR:'#6f8cff',JP:'#e8a23d',MA:'#e5658f',SN:'#b07cf0',ES:'#ef8f5b',MY:'#46c6d8',
-    CN:'#8a93bd',CM:'#8a93bd',HK:'#8a93bd',US:'#8a93bd',BJ:'#8a93bd',CG:'#8a93bd',DZ:'#8a93bd',ID:'#8a93bd',IT:'#8a93bd'};
-
-  // ===== Collaboration map by country (OpenAlex) =====
-  var WORLD="M0,485L10,484L19,484L44,486L95,487L73,482L69,476L91,474L74,470L61,464L83,464L94,459L114,458L133,456L156,457L177,456L191,457L213,458L215,456L221,452L240,454L258,453L276,454L292,455L311,452L310,446L313,439L318,433L329,429L341,426L330,429L326,435L319,440L327,446L331,453L321,459L299,463L294,465L283,470L306,475L337,480L362,477L394,476L419,472L400,470L417,464L438,461L456,457L463,452L476,449L488,449L505,448L522,444L534,445L551,444L566,446L583,444L597,441L610,443L625,439L639,436L651,433L663,437L678,437L694,442L692,446L697,450L705,444L718,441L730,437L744,434L757,437L772,437L786,432L800,436L816,433L829,437L845,435L860,435L875,433L882,436L901,436L913,440L931,441L947,445L965,447L974,451L961,457L954,463L964,469L945,474L959,480L981,484ZM639,288L638,294L635,307L625,320L621,309L622,301L627,294L634,288L639,288ZM899,288L904,295L910,304L917,311L925,320L926,332L920,344L917,354L904,357L895,357L886,349L882,346L878,347L869,339L850,339L839,344L829,347L820,343L820,335L817,326L817,323L816,315L821,310L830,306L838,302L844,297L848,291L853,288L861,288L868,284L873,283L880,284L876,291L885,297L892,296L893,286L896,280L899,287ZM873,253L887,256L905,264L911,272L919,279L909,276L898,275L886,273L878,263L869,259L866,254L873,253ZM892,147L877,157L867,158L859,158L877,151L889,137L892,147ZM0,58L23,64L17,71L3,67L996,71L998,77L973,84L953,86L949,96L936,108L936,89L953,76L931,86L904,85L884,101L890,111L875,129L862,133L857,138L857,143L854,154L850,145L846,144L846,140L837,140L828,141L836,145L832,151L839,164L836,172L819,187L807,193L796,193L802,208L792,226L785,216L776,220L781,231L787,238L790,246L779,237L775,228L773,220L771,205L763,202L756,191L751,189L745,190L731,201L722,208L719,223L711,221L704,206L696,192L687,181L663,179L649,176L636,166L636,173L640,179L642,177L644,183L656,178L658,183L666,187L661,193L657,198L652,203L645,207L632,212L625,215L620,211L619,205L614,196L607,184L602,178L597,170L594,173L593,173L599,186L604,198L614,210L620,217L624,221L636,218L642,217L637,231L620,249L612,257L608,268L610,275L613,289L604,299L598,309L599,316L591,323L588,331L578,341L569,344L556,347L551,344L547,333L541,321L536,305L534,291L538,281L537,274L533,264L525,251L526,240L520,238L510,233L495,237L482,237L470,233L463,225L459,220L454,216L452,209L455,197L453,189L458,182L465,172L474,161L484,151L497,151L515,148L528,147L530,151L532,158L546,163L556,160L566,161L580,164L589,163L597,161L600,154L596,148L582,150L573,140L593,133L615,135L607,127L609,119L597,121L594,127L592,122L582,125L578,133L573,138L568,139L565,141L565,146L559,144L554,138L552,133L543,127L538,124L534,126L545,134L551,139L546,142L544,140L536,135L525,127L509,130L500,139L494,148L483,149L476,145L475,138L474,130L495,129L487,115L505,108L519,101L524,97L527,90L530,94L530,100L545,99L559,97L567,92L568,85L573,82L558,76L566,67L548,80L544,94L531,87L514,78L546,60L578,52L601,58L594,65L603,71L617,65L621,60L633,64L652,61L667,57L689,58L690,50L701,53L701,66L708,58L707,48L715,49L735,45L758,40L781,36L798,38L813,42L815,46L842,45L860,52L884,51L925,53L951,57L972,57ZM248,57L260,61L274,59L262,65L248,73L237,86L255,93L271,99L280,100L285,89L290,77L307,80L319,84L332,95L345,102L329,111L306,117L322,115L332,119L318,129L314,126L303,132L304,135L299,136L295,138L291,142L290,145L288,145L285,154L275,161L276,172L275,180L270,171L262,166L252,167L248,169L234,170L230,178L228,188L234,198L246,198L254,190L257,195L255,199L255,203L254,206L257,206L263,206L267,207L268,211L267,217L269,222L274,226L280,224L289,224L294,219L302,216L300,223L305,218L311,221L321,220L331,224L338,231L347,233L357,238L360,250L377,256L397,263L402,275L392,288L387,308L374,316L365,328L354,342L341,346L342,351L327,360L319,364L319,371L315,381L308,391L303,397L291,393L290,380L295,370L296,353L302,334L305,305L289,291L279,272L275,261L276,255L279,247L284,243L285,234L282,227L277,227L275,228L270,227L268,225L264,223L262,220L258,215L256,213L250,212L239,206L228,205L215,200L207,193L205,187L196,177L188,170L183,162L184,169L188,174L193,183L194,187L188,178L180,173L179,168L172,157L165,154L156,142L155,129L158,117L153,111L141,101L129,91L109,84L89,83L79,81L74,86L60,94L42,99L55,93L61,87L52,87L43,83L43,75L53,72L46,71L43,65L43,62L47,56L69,52L84,54L108,56L131,57L146,55L163,56L180,61L198,60L213,61L233,60L232,55L243,56ZM183,47L199,51L209,51L216,58L189,59L176,55L172,54L173,48ZM260,47L281,49L302,53L320,62L315,66L320,74L316,78L292,70L295,68L292,60L279,56L254,52L260,47ZM310,19L315,23L297,29L288,33L284,37L251,36L256,32L266,27L249,24L263,20L288,19ZM425,18L423,22L456,22L451,27L440,37L443,45L433,48L432,53L430,58L399,67L386,74L371,81L355,69L358,58L348,55L347,52L337,41L306,38L297,32L323,24L353,23L370,20Z";
-  var countries=[
-    ['VN','Vietnam',16.0,106.0,44],['FR','France',46.6,2.5,35],['JP','Japan',36.5,138.0,4],
-    ['MA','Morocco',31.8,-7.0,3],['SN','Senegal',14.5,-14.5,3],['ES','Spain',40.2,-3.7,3],
-    ['MY','Malaysia',3.5,102.0,2],['CN','China',35.0,103.0,1],['CM','Cameroon',5.7,12.5,1],
-    ['HK','Hong Kong',22.3,114.2,1],['US','United States',39.0,-98.0,1],['BJ','Benin',9.5,2.3,1],
-    ['CG','Congo',-1.0,15.5,1],['DZ','Algeria',28.0,2.6,1],['ID','Indonesia',-2.0,118.0,1],['IT','Italy',42.5,12.5,1]
-  ];
-  (function(){
-    var MW=1000,MH=500;
-    var mx=function(lon){return (lon+180)/360*MW;}, my=function(lat){return (90-lat)/180*MH;};
-    var svg=el('svg',{viewBox:'0 0 '+MW+' '+MH});
-    // ocean gradient
-    var defs=el('defs',{});
-    defs.innerHTML='<radialGradient id="oc" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#12224f"/><stop offset="100%" stop-color="#0a0f30"/></radialGradient>';
-    svg.appendChild(defs);
-    svg.appendChild(el('rect',{x:0,y:0,width:MW,height:MH,fill:'url(#oc)'}));
-    // graticule
-    for(var gy=-60;gy<=60;gy+=30){var ln=el('line',{x1:0,y1:my(gy),x2:MW,y2:my(gy),stroke:'#ffffff','stroke-opacity':0.05});svg.appendChild(ln);}
-    for(var gx=-120;gx<=120;gx+=30){var lnv=el('line',{x1:mx(gx),y1:0,x2:mx(gx),y2:MH,stroke:'#ffffff','stroke-opacity':0.05});svg.appendChild(lnv);}
-    // land
-    svg.appendChild(el('path',{d:WORLD,fill:'#1c2c5c',stroke:'#2c3d74','stroke-width':0.6}));
-    var home=countries[0];
-    var hx=mx(home[3]),hy=my(home[2]);
-    // arcs from Vietnam
-    countries.slice(1).forEach(function(c){
-      var x=mx(c[3]),y=my(c[2]);
-      var cxp=(hx+x)/2, cyp=(hy+y)/2 - Math.min(120, 40+Math.abs(hx-x)*0.18);
-      var p=el('path',{d:'M'+hx+','+hy+'Q'+cxp+','+cyp+' '+x+','+y,fill:'none',
-        stroke:CC[c[0]]||'#8a93bd','stroke-opacity':0.55,'stroke-width':0.8+Math.sqrt(c[4])});
-      svg.appendChild(p);
-    });
-    // bubbles
-    countries.forEach(function(c){
-      var x=mx(c[3]),y=my(c[2]),r=6+Math.sqrt(c[4])*3.4,home=(c[0]==='VN');
-      var g=el('g',{});
-      var circ=el('circle',{cx:x,cy:y,r:r,fill:CC[c[0]]||'#8a93bd','fill-opacity':0.9,
-        stroke:home?'#ffffff':'#0a0f30','stroke-width':home?3:1.2});
-      var ti=el('title',{});ti.textContent=c[1]+' - '+c[4]+(c[4]>1?' works':' work')+' involving a local institution';
-      circ.appendChild(ti);g.appendChild(circ);
-      if(c[4]>=4 || c[0]==='US'){
-        var lx=x, ly=y - r - 4;
-        var tx=el('text',{x:lx,y:ly,'text-anchor':'middle',fill:'#eef1ff','font-size':15,'font-weight':700,'font-family':"'Segoe UI',Arial,sans-serif"});
-        tx.textContent=c[1]+' · '+c[4];
-        g.appendChild(tx);
-      }
-      svg.appendChild(g);
-    });
-    document.getElementById('worldmap').appendChild(svg);
-    // map legend (all countries, ranked)
-    var ml=document.getElementById('maplegend');
-    countries.forEach(function(c){
-      var s=document.createElement('span');
-      s.innerHTML='<i style="background:'+(CC[c[0]]||'#8a93bd')+'"></i>'+c[1]+' ('+c[4]+')';
-      ml.appendChild(s);
-    });
-  })();
-
-  // ===== Top institutions by affiliation (OpenAlex) =====
-  (function(){
-    var insts=[
-      ['UMMISCO - IRD / Sorbonne','FR',31],['Institut de Recherche pour le Développement (IRD)','FR',29],
-      ['Hanoi Univ. of Science &amp; Technology','VN',21],['Thuyloi University','VN',21],
-      ['Sorbonne Université','FR',18],['VinUniversity','VN',12],
-      ['Université Toulouse III - Paul Sabatier','FR',6],['IRIT - Toulouse','FR',6],
-      ['Institut Polytechnique de Bordeaux','FR',6],['CNRS','FR',4],['INRAE','FR',4],
-      ['Vietnam Academy of Science &amp; Technology','VN',4],['Ritsumeikan University','JP',3],
-      ['Cadi Ayyad University','MA',3],['Can Tho University','VN',3],['RMIT Vietnam','VN',3]
-    ];
-    var max=insts[0][2];
-    var host=document.getElementById('affbars');
-    insts.forEach(function(it){
-      var row=document.createElement('div');row.className='bar-row';
-      var col=CC[it[1]]||'#8a93bd';
-      row.innerHTML='<div class="nm">'+it[0]+'</div>'+
-        '<div class="track"><div class="fill" style="width:0;background:'+col+'"></div></div>'+
-        '<div class="val">'+it[2]+'</div>';
-      host.appendChild(row);
-      var f=row.querySelector('.fill');
-      setTimeout(function(){ f.style.width=(it[2]/max*100).toFixed(1)+'%'; },80);
-    });
-    var afl=document.getElementById('afflegend');
-    [['VN','Vietnam'],['FR','France'],['JP','Japan'],['MA','Morocco']].forEach(function(p){
-      var s=document.createElement('span');
-      s.innerHTML='<i style="background:'+CC[p[0]]+'"></i>'+p[1];
-      afl.appendChild(s);
-    });
-  })();
 </script>
 </body>
 </html>
